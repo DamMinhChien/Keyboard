@@ -33,7 +33,7 @@ final class KeyboardViewController: UIInputViewController {
     private let store = SettingsStore()
     private lazy var clipStore = ClipboardStore(defaults: store.rawDefaults)
     private lazy var emojiStore = RecentEmojiStore(defaults: store.rawDefaults)
-    private let composer = Composer(mode: .telex)
+    private let composer = ComposerAdapter(mode: .telex)
     private let haptic = UIImpactFeedbackGenerator(style: .light)
 
     private var model: KeyboardModel!

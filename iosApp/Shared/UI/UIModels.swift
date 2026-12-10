@@ -1,4 +1,5 @@
 import SwiftUI
+import KeyboardCore
 
 /// Mọi thứ giao diện bàn phím báo cho controller. Giao diện không tự sửa văn bản.
 enum KeyAction {
@@ -111,31 +112,21 @@ struct QuickTile {
     let active: Bool
 }
 
+/// Nhãn và trạng thái bật của từng ô do Kotlin quyết định (`quickTiles`); biểu tượng SF Symbol là phần riêng của iOS.
 func quickTiles(_ s: KeyboardSettings) -> [QuickTile] {
-    QuickTileId.allCases.map { id in
-        switch id {
-        case .theme: return QuickTile(id: id, label: "Chủ đề", symbol: "paintpalette", active: false)
-        case .sound: return QuickTile(id: id, label: "Âm thanh", symbol: "speaker.wave.2", active: s.soundOn)
-        case .vibrate: return QuickTile(id: id, label: "Rung", symbol: "iphone.radiowaves.left.and.right", active: s.vibrateOn)
-        case .numberRow: return QuickTile(id: id, label: "Hàng số", symbol: "number", active: s.showNumberRow)
-        case .specialKeys: return QuickTile(id: id, label: "Ký tự đặc biệt", symbol: "textformat.abc", active: s.showSpecialKeys)
-        case .layout:
-            return QuickTile(id: id, label: "Bố cục: " + s.layout.label, symbol: "keyboard", active: s.layout != .qwerty)
-        case .language:
-            return QuickTile(id: id, label: "Ngôn ngữ: " + (s.inputMode == .english ? "English" : "Tiếng Việt"),
-                             symbol: "globe", active: false)
-        case .oneHanded:
-            let suffix: String
-            switch s.oneHandedMode {
-            case .off: suffix = ""
-            case .left: suffix = ": Trái"
-            case .right: suffix = ": Phải"
-            }
-            return QuickTile(id: id, label: "Một tay" + suffix, symbol: "hand.raised", active: s.oneHandedMode != .off)
-        case .height:
-            return QuickTile(id: id, label: "Chiều cao: \(s.keyboardHeightPercent)%", symbol: "arrow.up.and.down",
-                             active: s.keyboardHeightPercent != 100)
-        }
+    let symbols: [String: String] = [
+        "THEME": "paintpalette", "SOUND": "speaker.wave.2", "VIBRATE": "iphone.radiowaves.left.and.right",
+        "NUMBER_ROW": "number", "SPECIAL_KEYS": "textformat.abc", "LAYOUT": "keyboard", "LANGUAGE": "globe",
+        "ONE_HANDED": "hand.raised", "HEIGHT": "arrow.up.and.down",
+    ]
+    let ids: [String: QuickTileId] = [
+        "THEME": .theme, "SOUND": .sound, "VIBRATE": .vibrate, "NUMBER_ROW": .numberRow, "SPECIAL_KEYS": .specialKeys,
+        "LAYOUT": .layout, "LANGUAGE": .language, "ONE_HANDED": .oneHanded, "HEIGHT": .height,
+    ]
+    // Ô "Khác" (mở app) không có trên iOS nên bị bỏ qua.
+    return QuickSettingTilesKt.quickTiles(settings: s.core).compactMap { tile in
+        guard let id = ids[tile.id.name] else { return nil }
+        return QuickTile(id: id, label: tile.label, symbol: symbols[tile.id.name] ?? "square", active: tile.active)
     }
 }
 
