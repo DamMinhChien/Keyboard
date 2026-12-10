@@ -52,7 +52,7 @@ fun ClipThumbnail(cache: ThumbnailCache, uri: String, modifier: Modifier = Modif
             bitmap = it.asImageBitmap(),
             contentDescription = "Ảnh đã sao chép",
             modifier = modifier,
-            contentScale = ContentScale.Crop,
+            contentScale = ContentScale.Fit,
         )
     }
 }

@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.ime
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -66,6 +67,8 @@ fun thumbnailSampleSize(width: Int, height: Int, target: Int): Int {
     return sample
 }
 
+private const val TAG = "ClipImage"
+
 /** Kho tệp ảnh của bảng tạm: `filesDir/clips/<uuid>.<đuôi>`, thư mục riêng của app. */
 class ClipImageStore(private val context: Context) {
     val dir: File by lazy { File(context.filesDir, "clips").also { it.mkdirs() } }
@@ -76,22 +79,42 @@ class ClipImageStore(private val context: Context) {
     fun exists(fileUri: String): Boolean = fileFor(fileUri)?.isFile == true
 
     /**
-     * Chép ảnh từ [source] vào thư mục riêng, trả URI tệp mới; null nếu không đọc được, quá 5 MB hoặc mime lạ.
-     * Chạy việc đọc tệp: gọi ngoài luồng chính.
+     * Mở luồng đọc ảnh từ [source]. PHẢI gọi ngay trong callback đổi clipboard (luồng chính): quyền đọc URI
+     * của clip bị thu hồi khi app nguồn đặt clip khác, luồng đã mở vẫn đọc tiếp được. Null nếu không mở được.
      */
-    fun save(source: Uri, mime: String?): String? {
-        val ext = imageExtensionForMime(mime) ?: return null
+    fun open(source: Uri): InputStream? = try {
+        context.contentResolver.openInputStream(source)
+    } catch (e: SecurityException) {
+        Log.w(TAG, "không mở được ảnh: SecurityException")
+        null
+    } catch (e: IOException) {
+        Log.w(TAG, "không mở được ảnh: IOException")
+        null
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "không mở được ảnh: " + e.javaClass.simpleName)
+        null
+    }
+
+    /**
+     * Chép ảnh từ [input] (đã mở bằng [open]) vào thư mục riêng, trả URI tệp mới; null nếu quá 5 MB,
+     * mime lạ hoặc đọc lỗi. Đóng [input]. Chạy việc đọc tệp: gọi ngoài luồng chính.
+     */
+    fun saveFrom(input: InputStream, mime: String?): String? {
+        val ext = imageExtensionForMime(mime)
+        if (ext == null) {
+            input.close()
+            Log.w(TAG, "bỏ ảnh: mime không hỗ trợ ($mime)")
+            return null
+        }
         val file = File(dir, "${UUID.randomUUID()}.$ext")
         return try {
-            val input = context.contentResolver.openInputStream(source) ?: return null
             val ok = input.use { i -> file.outputStream().use { o -> copyLimited(i, o, MAX_CLIP_IMAGE_BYTES) } }
             if (ok) Uri.fromFile(file).toString() else { file.delete(); null }
-        } catch (e: SecurityException) {
-            file.delete(); null
         } catch (e: IOException) {
+            Log.w(TAG, "không chép được ảnh: IOException")
             file.delete(); null
         } catch (e: RuntimeException) {
-            // Nguồn clip là app khác, lỗi lạ cũng chỉ bỏ ảnh này.
+            Log.w(TAG, "không chép được ảnh: " + e.javaClass.simpleName)
             file.delete(); null
         }
     }

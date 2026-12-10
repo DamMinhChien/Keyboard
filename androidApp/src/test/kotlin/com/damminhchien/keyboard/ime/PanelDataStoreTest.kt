@@ -8,6 +8,13 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class PanelDataStoreTest {
+    @Test fun lastClipTimestamp_defaultsToZeroAndRoundTrips() {
+        val store = PanelDataStore(MapSettings())
+        assertEquals(0L, store.loadLastClipTimestamp())
+        store.saveLastClipTimestamp(1_700_000_000_123L)
+        assertEquals(1_700_000_000_123L, store.loadLastClipTimestamp())
+    }
+
     @Test fun emptyByDefault() {
         val store = PanelDataStore(MapSettings())
         assertTrue(store.loadClipboard().items.isEmpty())

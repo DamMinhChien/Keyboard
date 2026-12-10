@@ -56,6 +56,7 @@ fun ClipboardPanel(
     items: List<ClipItem>,
     historyEnabled: Boolean,
     retention: ClipRetention,
+    notice: String?,
     height: Dp,
     onAction: (KeyAction) -> Unit,
     imageContent: @Composable (uri: String, modifier: Modifier) -> Unit,
@@ -86,7 +87,15 @@ fun ClipboardPanel(
                 }
             },
         )
-        if (!historyEnabled) {
+        if (notice != null) {
+            Text(
+                notice,
+                color = theme.accentColor(),
+                fontSize = 12.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+        } else if (!historyEnabled) {
             Text(
                 "Lịch sử bảng tạm đang tắt trong Cài đặt",
                 color = textColor.copy(alpha = 0.7f),

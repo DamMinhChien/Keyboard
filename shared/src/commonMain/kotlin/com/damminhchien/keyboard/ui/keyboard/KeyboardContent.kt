@@ -130,6 +130,7 @@ private fun PanelBody(
             items = ui.clipboard,
             historyEnabled = ui.settings.clipboardHistory,
             retention = ui.settings.clipboardRetention,
+            notice = ui.notice,
             height = height,
             onAction = onAction,
             imageContent = imageContent,

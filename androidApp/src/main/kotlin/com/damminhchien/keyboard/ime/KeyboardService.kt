@@ -16,7 +16,6 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
-import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -78,6 +77,8 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private var voiceState by mutableStateOf<VoiceUiState>(VoiceUiState.Idle)
     private var currentEnterKind by mutableStateOf(EnterKind.NEWLINE)
     private var landscape by mutableStateOf(false)
+    private var notice by mutableStateOf<String?>(null)
+    private val noticeHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var lastEditAt = 0L
     private var lastBackspaceFeedbackAt = 0L
 
@@ -119,6 +120,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                     selecting = selecting,
                     landscape = landscape,
                     enterKind = currentEnterKind,
+                    notice = notice,
                 )
                 KeyboardContent(
                     uiState = uiState,
@@ -179,6 +181,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     override fun onWindowShown() {
         super.onWindowShown()
         lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+        watcher.catchUp()
         watcher.startSweeping()
     }
 
@@ -390,12 +393,19 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         if (n > 0) ic.deleteSurroundingText(n, 0) else sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
     }
 
+    /** Hiện thông báo ngắn trong bảng đang mở rồi tự tắt sau 4 giây. */
+    private fun showNotice(text: String) {
+        notice = text
+        noticeHandler.removeCallbacksAndMessages(null)
+        noticeHandler.postDelayed({ notice = null }, 4000L)
+    }
+
     /** Chạm mục ảnh trong bảng tạm: chèn thẳng vào ô nhập nếu nhận ảnh, không thì đưa vào clipboard. */
     private fun pasteImage(fileUri: String) {
         val file = images.fileFor(fileUri)?.takeIf { it.isFile }
         val mime = file?.let { mimeForExtension(it.extension) }
         if (file == null || mime == null) {
-            Toast.makeText(this, "Không tìm thấy ảnh này nữa", Toast.LENGTH_SHORT).show()
+            showNotice("Không tìm thấy ảnh này nữa")
             return
         }
         val contentUri = try {
@@ -416,11 +426,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         }
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
         cm.setPrimaryClip(ClipData.newUri(contentResolver, "Ảnh", contentUri))
-        Toast.makeText(
-            this,
-            "Ô nhập này không nhận ảnh. Đã đưa ảnh vào clipboard, hãy dán thủ công.",
-            Toast.LENGTH_LONG,
-        ).show()
+        showNotice("Ô nhập này không nhận ảnh. Đã đưa ảnh vào clipboard, hãy dán thủ công.")
     }
 
     private fun typeSpace(ic: InputConnection) {

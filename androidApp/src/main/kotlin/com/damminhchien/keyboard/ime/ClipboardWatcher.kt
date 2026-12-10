@@ -107,11 +107,23 @@ class ClipboardWatcher(
         if (lost.isNotEmpty()) worker.execute { lost.forEach(images::delete) }
     }
 
-    private fun onClipChanged() {
-        val s = store.settings.value
-        if (!s.clipboardHistory) return
+    /**
+     * Bàn phím hiện: bắt kịp clip được chép lúc tiến trình bàn phím chưa chạy (listener không báo được).
+     * Chỉ nhận clip mới hơn clip đã xử lý lần trước, để mở bàn phím nhiều lần không làm mục cũ "mới" lại.
+     */
+    fun catchUp() {
         val clip = runCatching { clipboard.primaryClip }.getOrNull() ?: return
         if (clip.itemCount == 0) return
+        if (clip.description.timestamp <= panelData.loadLastClipTimestamp()) return
+        onClipChanged()
+    }
+
+    private fun onClipChanged() {
+        val s = store.settings.value
+        val clip = runCatching { clipboard.primaryClip }.getOrNull() ?: return
+        if (clip.itemCount == 0) return
+        panelData.saveLastClipTimestamp(clip.description.timestamp)
+        if (!s.clipboardHistory) return
         val description = clip.description
         // Nguồn đánh dấu nhạy cảm (mật khẩu, mã OTP của trình quản lý mật khẩu...): không lưu.
         if (description.extras?.getBoolean(EXTRA_IS_SENSITIVE, false) == true) return
@@ -132,8 +144,10 @@ class ClipboardWatcher(
         val key = source.toString()
         if (key == lastImageSource) return
         lastImageSource = key
+        // Mở luồng đọc NGAY (luồng chính): app nguồn hay đặt clip khác liền sau, lúc đó quyền đọc URI bị thu hồi.
+        val input = images.open(source) ?: return
         worker.execute {
-            val saved = images.save(source, mime) ?: return@execute
+            val saved = images.saveFrom(input, mime) ?: return@execute
             handler.post { onImageSaved(saved, store.settings.value) }
         }
     }

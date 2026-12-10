@@ -30,4 +30,6 @@ data class KeyboardUiState(
     val landscape: Boolean = false,
     /** Biểu tượng phím Enter theo ô nhập hiện tại. Caps lock nằm ở keyboardState.shift == CAPS. */
     val enterKind: EnterKind = EnterKind.NEWLINE,
+    /** Thông báo ngắn hiện trong bảng đang mở (Toast bị hệ thống chặn khi app chưa có quyền thông báo). */
+    val notice: String? = null,
 )
