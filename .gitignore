@@ -59,3 +59,16 @@ apm_modules/
 
 # MCP cục bộ: có thể chứa token plain text
 .mcp.json
+
+# ==========================================
+# Bí mật ký app: tuyệt đối không commit (mật khẩu nằm trong .env, mẫu ở .env.example)
+# ==========================================
+.env
+*.jks
+*.keystore
+keystore/
+keystore.properties
+
+# Ảnh mẫu tham khảo và file nháp cục bộ của agent
+docs/*.jpg
+.superpowers/

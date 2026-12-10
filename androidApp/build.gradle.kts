@@ -6,6 +6,16 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// Khóa ký bản release đọc từ .env ở gốc repo (không commit) hoặc biến môi trường; thiếu thì release không ký.
+val signingEnv: Map<String, String> = rootProject.file(".env").takeIf { it.exists() }
+    ?.readLines()
+    ?.map { it.trim() }
+    ?.filter { it.isNotEmpty() && !it.startsWith("#") && "=" in it }
+    ?.associate { it.substringBefore("=") to it.substringAfter("=") }
+    .orEmpty()
+
+fun signingValue(key: String): String? = signingEnv[key] ?: System.getenv(key)
+
 configure<ApplicationExtension> {
     namespace = "com.damminhchien.keyboard"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -17,6 +27,17 @@ configure<ApplicationExtension> {
         versionCode = libs.versions.android.versionCode.get().toInt()
         versionName = libs.versions.android.versionName.get()
     }
+    val keystorePath = signingValue("KEYSTORE_FILE")
+    if (keystorePath != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = rootProject.file(keystorePath)
+                storePassword = signingValue("KEYSTORE_PASSWORD")
+                keyAlias = signingValue("KEY_ALIAS")
+                keyPassword = signingValue("KEY_PASSWORD")
+            }
+        }
+    }
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -25,6 +46,7 @@ configure<ApplicationExtension> {
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
