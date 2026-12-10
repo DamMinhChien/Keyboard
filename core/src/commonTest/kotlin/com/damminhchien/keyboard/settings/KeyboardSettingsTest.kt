@@ -151,3 +151,20 @@ class KeyboardSettingsClipboardTest {
         assertEquals(true, s.keyPreview)
     }
 }
+
+class KeyboardSettingsRecentThemesTest {
+    @Test fun selecting_putsThemeFirstWithoutDuplicates() {
+        val ids = com.damminhchien.keyboard.theme.Themes.all.map { it.id }
+        val s = KeyboardSettings().withThemeSelected(ids[1]).withThemeSelected(ids[2]).withThemeSelected(ids[1])
+        assertEquals(listOf(ids[1], ids[2]), s.recentThemeIds)
+        assertEquals(ids[1], s.themeId)
+    }
+
+    @Test fun recent_isCappedAndSurvivesRoundTrip() {
+        val ids = com.damminhchien.keyboard.theme.Themes.all.map { it.id }
+        var s = KeyboardSettings()
+        ids.take(MAX_RECENT_THEMES + 3).forEach { s = s.withThemeSelected(it) }
+        assertEquals(MAX_RECENT_THEMES, s.recentThemeIds.size)
+        assertEquals(s.recentThemeIds, settingsFromMap(s.toMap()).recentThemeIds)
+    }
+}

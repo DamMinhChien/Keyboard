@@ -86,6 +86,7 @@ import cafe.adriel.voyager.navigator.tab.TabNavigator
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.damminhchien.keyboard.ime.ImeStatus
 import com.damminhchien.keyboard.settings.SettingsStore
+import com.damminhchien.keyboard.settings.withThemeSelected
 import org.koin.compose.koinInject
 
 /** Khóa tab Cài đặt, trùng `AppIntents.TAB_SETTINGS` bên androidApp. */
@@ -99,7 +100,7 @@ private object HomeTab : Tab {
     override fun Content() {
         val store = koinInject<SettingsStore>()
         val settings by store.settings.collectAsState()
-        HomeScreen(settings.themeId) { id -> store.update { it.copy(themeId = id) } }
+        HomeScreen(settings.themeId, settings.recentThemeIds) { id -> store.update { it.withThemeSelected(id) } }
     }
 }
 

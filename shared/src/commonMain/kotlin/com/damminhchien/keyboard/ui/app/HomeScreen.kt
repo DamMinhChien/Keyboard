@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
@@ -57,20 +58,23 @@ import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 
-private val CategoryLabels = mapOf(
-    ThemeCategory.HOT to "Nổi bật",
-    ThemeCategory.LED to "LED",
-    ThemeCategory.MECHANICAL to "Cơ học",
-    ThemeCategory.GRADIENT to "Chuyển màu",
-)
+/** Mục lọc theme: "Tất cả", "Gần đây" và từng nhóm; [category] null là mục đặc biệt. */
+private enum class ThemeFilter(val label: String, val category: ThemeCategory?) {
+    ALL("Tất cả", null),
+    RECENT("Gần đây", null),
+    HOT("Nổi bật", ThemeCategory.HOT),
+    LED("LED", ThemeCategory.LED),
+    MECHANICAL("Cơ học", ThemeCategory.MECHANICAL),
+    GRADIENT("Chuyển màu", ThemeCategory.GRADIENT),
+}
 
 // Kích thước tự nhiên của bàn phím để vẽ thumbnail rồi thu nhỏ.
 private const val KeyboardDesignWidth = 360
 private const val KeyboardDesignHeight = 308
 
 @Composable
-fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
-    var category by rememberSaveable { mutableStateOf(ThemeCategory.HOT) }
+fun HomeScreen(selectedThemeId: String, recentThemeIds: List<String>, onSelectTheme: (String) -> Unit) {
+    var filter by rememberSaveable { mutableStateOf(ThemeFilter.ALL) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
             ScreenTitle("Giao diện")
@@ -80,8 +84,8 @@ fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            items(ThemeCategory.entries) { c ->
-                CategoryTab(CategoryLabels.getValue(c), c == category) { category = c }
+            items(ThemeFilter.entries) { f ->
+                CategoryTab(f.label, f == filter) { filter = f }
             }
         }
         LazyVerticalGrid(
@@ -90,7 +94,22 @@ fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            items(Themes.inCategory(category), key = { it.id }) { theme ->
+            val shown = when (filter) {
+                ThemeFilter.ALL -> Themes.all
+                ThemeFilter.RECENT -> recentThemeIds.mapNotNull { id -> Themes.all.firstOrNull { it.id == id } }
+                else -> Themes.inCategory(filter.category!!)
+            }
+            if (shown.isEmpty()) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Text(
+                        "Chưa có theme nào. Chọn một theme, nó sẽ hiện ở đây.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 24.dp),
+                    )
+                }
+            }
+            items(shown, key = { it.id }) { theme ->
                 ThemeCard(theme, theme.id == selectedThemeId) { onSelectTheme(theme.id) }
             }
         }

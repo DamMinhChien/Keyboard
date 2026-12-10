@@ -55,6 +55,8 @@ data class KeyboardSettings(
     val keyFontId: String = KeyFonts.DEFAULT_ID,
     /** Giao diện của app (không phải bàn phím): "system", "light" hoặc "dark". */
     val appDarkMode: String = "system",
+    /** Id các theme đã chọn gần đây, mới nhất đứng đầu (tối đa [MAX_RECENT_THEMES]). */
+    val recentThemeIds: List<String> = emptyList(),
 )
 
 fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
@@ -84,6 +86,7 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "fontId" to fontId,
     "keyFontId" to keyFontId,
     "appDarkMode" to appDarkMode,
+    "recentThemeIds" to recentThemeIds.joinToString(","),
 )
 
 /** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định; các trường mâu thuẫn được chỉnh cho nhất quán. */
@@ -133,8 +136,16 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         longPressMillis = ((m["longPressMillis"] as? Int) ?: d.longPressMillis)
             .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
         longPressOnRelease = bool("longPressOnRelease", d.longPressOnRelease),
+        recentThemeIds = (m["recentThemeIds"] as? String).orEmpty().split(",")
+            .filter { id -> id.isNotEmpty() && Themes.all.any { it.id == id } }.distinct().take(MAX_RECENT_THEMES),
         appDarkMode = (m["appDarkMode"] as? String)?.takeIf { it in listOf("system", "light", "dark") } ?: d.appDarkMode,
         keyFontId = (m["keyFontId"] as? String)?.takeIf { id -> KeyFonts.all.any { it.id == id } } ?: d.keyFontId,
         fontId = (m["fontId"] as? String)?.takeIf { id -> TextFonts.all.any { it.id == id } } ?: d.fontId,
     )
 }
+
+const val MAX_RECENT_THEMES = 8
+
+/** Chọn theme [id] và đưa lên đầu danh sách gần đây. */
+fun KeyboardSettings.withThemeSelected(id: String): KeyboardSettings =
+    copy(themeId = id, recentThemeIds = (listOf(id) + recentThemeIds.filter { it != id }).take(MAX_RECENT_THEMES))
