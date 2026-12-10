@@ -156,6 +156,13 @@ private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
                 }
             }
         }
+        item {
+            SwitchRow(
+                Icons.Outlined.Keyboard,
+                "Giữ nguyên từ không phải tiếng Việt",
+                settings.vietnameseSpellCheck,
+            ) { v -> onChange { it.copy(vietnameseSpellCheck = v) } }
+        }
         item { SwitchRow(Icons.Outlined.Notifications, "Âm thanh khi nhấn phím", settings.soundOn) { v -> onChange { it.copy(soundOn = v) } } }
         item { SwitchRow(Icons.Outlined.Vibration, "Rung khi gõ phím", settings.vibrateOn) { v -> onChange { it.copy(vibrateOn = v) } } }
         item { SwitchRow(Icons.Outlined.MoreHoriz, "Đúp phím cách chèn dấu chấm", settings.doubleSpacePeriod) { v -> onChange { it.copy(doubleSpacePeriod = v) } } }

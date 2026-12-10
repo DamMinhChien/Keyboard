@@ -287,6 +287,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         val ic = currentInputConnection ?: return
         lastEditAt = System.currentTimeMillis()
         composer.mode = effectiveMode(store.settings.value.inputMode)
+        composer.strict = store.settings.value.vietnameseSpellCheck
         block(ic)
     }
 

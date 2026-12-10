@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.ime
 
 import com.damminhchien.keyboard.vietime.Telex
 import com.damminhchien.keyboard.vietime.VNI
+import com.damminhchien.keyboard.vietime.isPlausibleSyllable
 
 /** Giữ chuỗi phím thô của từ đang gõ và cho ra dạng đã bỏ dấu. */
 class Composer(var mode: InputMode) {
@@ -11,15 +12,19 @@ class Composer(var mode: InputMode) {
 
     val display: String get() = displayOf(raw.toString())
 
+    /** Bật thì từ không phải âm tiết tiếng Việt ("android", "text") được giữ nguyên chữ đã gõ, không bỏ dấu. */
+    var strict: Boolean = true
+
     private fun displayOf(s: String): String {
         if (s.isEmpty()) return ""
-        return runCatching {
+        val converted = runCatching {
             when (mode) {
                 InputMode.TELEX -> Telex.telexToVietnamese(s)
                 InputMode.VNI -> VNI.VNIToVietnamese(s)
                 InputMode.ENGLISH -> s
             }
         }.getOrDefault(s).ifEmpty { s }
+        return if (strict && !isPlausibleSyllable(converted)) s else converted
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
