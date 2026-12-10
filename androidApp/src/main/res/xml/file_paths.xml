@@ -2,4 +2,6 @@
 <paths>
     <!-- Chỉ chia sẻ bản giải mã tạm khi dán ảnh; thư mục ảnh đã mã hóa (files/clips) không được chia sẻ. -->
     <cache-path name="paste" path="paste/" />
+    <!-- Sticker/GIF người dùng tự thêm, không nhạy cảm nên chia sẻ trực tiếp. -->
+    <files-path name="stickers" path="stickers/" />
 </paths>

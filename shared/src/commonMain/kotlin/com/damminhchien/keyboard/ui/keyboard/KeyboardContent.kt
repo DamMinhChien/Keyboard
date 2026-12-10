@@ -58,6 +58,7 @@ import com.damminhchien.keyboard.ui.keyboard.panels.ClipboardPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EditPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EmojiPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.QuickSettingsPanel
+import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
 
 /**
@@ -67,6 +68,7 @@ import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
  * @param applyNavigationBarInsets chỉ bật khi là bàn phím thật: chừa chỗ cho thanh điều hướng.
  * @param imageContent vẽ ảnh của mục bảng tạm từ URI (Android cấp, vd. Coil); mặc định không vẽ gì.
  * @param onPasteImage chèn ảnh của mục bảng tạm vào ô nhập (không đi qua [KeyAction]).
+ * @param stickerTab tab sticker/GIF của người dùng trong bảng emoji; null thì không hiện tab.
  */
 @Composable
 fun KeyboardContent(
@@ -76,6 +78,7 @@ fun KeyboardContent(
     applyNavigationBarInsets: Boolean = false,
     imageContent: @Composable (uri: String, modifier: Modifier) -> Unit = { _, _ -> },
     onPasteImage: (uri: String) -> Unit = {},
+    stickerTab: StickerTab? = null,
 ) {
     val theme = uiState.theme
     val settings = uiState.settings
@@ -99,7 +102,9 @@ fun KeyboardContent(
                 val panel = uiState.panel
                 if (panel != null) {
                     // Bảng tự vẽ tiêu đề, thay cả thanh công cụ lẫn thân phím và giữ nguyên chiều cao.
-                    PanelBody(panel, uiState, TopRowHeight + bodyHeight, onAction, imageContent, onPasteImage)
+                    PanelBody(
+                        panel, uiState, TopRowHeight + bodyHeight, onAction, imageContent, onPasteImage, stickerTab,
+                    )
                 } else {
                     if (settings.showToolbar) Toolbar(theme, settings, onAction)
                     KeyBody(uiState, keyHeight, phase, { preview = it }, onAction)
@@ -124,9 +129,19 @@ private fun PanelBody(
     onAction: (KeyAction) -> Unit,
     imageContent: @Composable (uri: String, modifier: Modifier) -> Unit,
     onPasteImage: (uri: String) -> Unit,
+    stickerTab: StickerTab?,
 ) {
     when (panel) {
-        KeyboardPanel.EMOJI -> EmojiPanel(ui.theme, ui.emojiCategories, ui.recentEmojis, height, onAction)
+        KeyboardPanel.EMOJI -> EmojiPanel(
+            theme = ui.theme,
+            categories = ui.emojiCategories,
+            recent = ui.recentEmojis,
+            height = height,
+            onAction = onAction,
+            stickerTab = stickerTab,
+            stickers = ui.stickers,
+            notice = ui.notice,
+        )
         KeyboardPanel.CLIPBOARD -> ClipboardPanel(
             theme = ui.theme,
             items = ui.clipboard,

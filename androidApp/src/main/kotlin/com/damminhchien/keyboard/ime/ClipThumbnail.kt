@@ -13,8 +13,8 @@ import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Giải mã ảnh thu nhỏ từ tệp của [ClipImageStore] và nhớ tạm một ít ảnh gần đây. */
-class ThumbnailCache(private val store: ClipImageStore, private val targetPx: Int = 160) {
+/** Giải mã ảnh thu nhỏ từ byte do [read] đọc (theo khóa) và nhớ tạm một ít ảnh gần đây. */
+class ThumbnailCache(private val read: (String) -> ByteArray?, private val targetPx: Int = 160) {
     private val cache = LruCache<String, Bitmap>(24)
 
     fun cached(uri: String): Bitmap? = cache.get(uri)
@@ -28,7 +28,7 @@ class ThumbnailCache(private val store: ClipImageStore, private val targetPx: In
     }
 
     private fun decode(uri: String): Bitmap? {
-        val bytes = store.readBytes(uri) ?: return null
+        val bytes = read(uri) ?: return null
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)

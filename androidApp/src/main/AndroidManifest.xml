@@ -30,6 +30,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".AddStickersActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <service
             android:name=".ime.KeyboardService"
             android:exported="true"
@@ -42,7 +47,7 @@
                 android:name="android.view.im"
                 android:resource="@xml/method" />
         </service>
-        <!-- Cấp URI tạm cho ảnh bảng tạm khi chèn vào ô nhập của app khác (chỉ thư mục files/clips). -->
+        <!-- Cấp URI tạm khi chèn ảnh vào ô nhập của app khác (chỉ bản tạm paste/ và sticker của người dùng). -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.clips"

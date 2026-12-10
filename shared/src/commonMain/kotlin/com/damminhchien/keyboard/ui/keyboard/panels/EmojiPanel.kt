@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -80,7 +82,11 @@ fun EmojiPanel(
     height: Dp,
     onAction: (KeyAction) -> Unit,
     modifier: Modifier = Modifier,
+    stickerTab: StickerTab? = null,
+    stickers: List<String> = emptyList(),
+    notice: String? = null,
 ) {
+    var stickerMode by remember { mutableStateOf(false) }
     var searching by remember { mutableStateOf(false) }
     val data = categories.ifEmpty { EmojiData.byCategory }
     if (searching) {
@@ -109,51 +115,24 @@ fun EmojiPanel(
             ) {
                 Icon(Icons.Outlined.Search, contentDescription = "Tìm emoji", tint = iconColor)
             }
+            if (stickerTab != null) StickerTabButton(stickerMode, theme) { stickerMode = true }
             Row(
                 Modifier.weight(1f).height(TopRowHeight).horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
             EmojiCategory.entries.forEach { cat ->
-                val active = cat == selected
-                Box(
-                    Modifier
-                        .widthIn(min = 44.dp)
-                        .height(TopRowHeight)
-                        .clickable { selected = cat }
-                        .padding(horizontal = 8.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (cat == EmojiCategory.RECENT) {
-                        Icon(
-                            Icons.Outlined.AccessTime,
-                            contentDescription = cat.label,
-                            tint = if (active) accent else iconColor,
-                            modifier = Modifier.size(22.dp),
-                        )
-                    } else {
-                        Text(
-                            cat.tabGlyph(),
-                            fontSize = 20.sp,
-                            color = if (active) accent else textColor.copy(alpha = 0.75f),
-                            maxLines = 1,
-                        )
-                    }
-                    if (active) {
-                        Box(
-                            Modifier
-                                .align(Alignment.BottomCenter)
-                                .fillMaxWidth()
-                                .height(2.dp)
-                                .background(accent),
-                        )
-                    }
+                CategoryTab(cat, cat == selected && !stickerMode, theme) {
+                    selected = cat
+                    stickerMode = false
                 }
             }
             }
         }
-        // Lưới emoji
+        // Lưới emoji hoặc sticker của người dùng
         Box(Modifier.fillMaxWidth().weight(1f)) {
-            if (items.isEmpty()) {
+            if (stickerMode && stickerTab != null) {
+                StickerGrid(theme, stickers, stickerTab, notice)
+            } else if (items.isEmpty()) {
                 Text(
                     "Emoji bạn dùng gần đây sẽ hiện ở đây",
                     color = textColor.copy(alpha = 0.7f),
@@ -320,3 +299,109 @@ private fun EmojiSearchView(
         }
     }
 }
+
+private const val STICKER_COLUMNS = 4
+
+/** Một tab danh mục; RECENT dùng biểu tượng đồng hồ, còn lại dùng ký tự đại diện. */
+@Composable
+private fun CategoryTab(cat: EmojiCategory, active: Boolean, theme: KeyboardTheme, onClick: () -> Unit) {
+    val accent = theme.accentColor()
+    Box(
+        Modifier.widthIn(min = 44.dp).height(TopRowHeight).clickable(onClick = onClick).padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (cat == EmojiCategory.RECENT) {
+            Icon(
+                Icons.Outlined.AccessTime,
+                contentDescription = cat.label,
+                tint = if (active) accent else Color(theme.toolbarIconColor),
+                modifier = Modifier.size(22.dp),
+            )
+        } else {
+            Text(
+                cat.tabGlyph(),
+                fontSize = 20.sp,
+                color = if (active) accent else Color(theme.keyTextColor).copy(alpha = 0.75f),
+                maxLines = 1,
+            )
+        }
+        if (active) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp).background(accent))
+    }
+}
+
+/** Tab "Của tôi": sticker và GIF người dùng tự thêm. */
+@Composable
+private fun StickerTabButton(active: Boolean, theme: KeyboardTheme, onClick: () -> Unit) {
+    val accent = theme.accentColor()
+    Box(
+        Modifier.width(44.dp).height(TopRowHeight).clickable(onClick = onClick).padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            Icons.Outlined.Image,
+            contentDescription = "Sticker và GIF của tôi",
+            tint = if (active) accent else Color(theme.toolbarIconColor),
+            modifier = Modifier.size(22.dp),
+        )
+        if (active) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp).background(accent))
+    }
+}
+
+/** Lưới sticker/GIF của người dùng: ô đầu để thêm ảnh, chạm ảnh để gửi, chế độ xóa để bỏ bớt. */
+@Composable
+private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerTab, notice: String?) {
+    val textColor = Color(theme.keyTextColor)
+    var deleting by remember { mutableStateOf(false) }
+    // Hết ảnh thì tự thoát chế độ xóa, tránh kẹt ở tiêu đề "Chạm ảnh để xóa".
+    if (names.isEmpty() && deleting) deleting = false
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                notice ?: if (deleting) "Chạm ảnh để xóa" else "Chạm ảnh để gửi",
+                color = textColor.copy(alpha = 0.7f),
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (names.isNotEmpty()) {
+                Text(
+                    if (deleting) "Xong" else "Xóa",
+                    color = if (deleting) theme.accentColor() else textColor,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable { deleting = !deleting }.padding(horizontal = 8.dp, vertical = 4.dp),
+                )
+            }
+        }
+        LazyVerticalGrid(columns = GridCells.Fixed(STICKER_COLUMNS), modifier = Modifier.fillMaxSize()) {
+            item {
+                Box(
+                    Modifier.aspectRatio(1f).padding(4.dp).clip(RoundedCornerShape(8.dp))
+                        .background(Color(theme.functionKeyColor)).clickable(onClick = tab.onAdd),
+                    contentAlignment = Alignment.Center,
+                ) { Text("+", color = textColor, fontSize = 30.sp) }
+            }
+            items(names) { name ->
+                Box(
+                    Modifier.aspectRatio(1f).padding(4.dp).clip(RoundedCornerShape(8.dp))
+                        .clickable { if (deleting) tab.onRemove(name) else tab.onSend(name) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    tab.content(name, Modifier.fillMaxSize())
+                    if (deleting) {
+                        Box(
+                            Modifier.align(Alignment.TopEnd).size(20.dp).clip(RoundedCornerShape(10.dp))
+                                .background(Color(DELETE_BADGE)),
+                            contentAlignment = Alignment.Center,
+                        ) { Text("✕", color = Color.White, fontSize = 12.sp) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private const val DELETE_BADGE = 0xFFE53935

@@ -32,4 +32,6 @@ data class KeyboardUiState(
     val enterKind: EnterKind = EnterKind.NEWLINE,
     /** Thông báo ngắn hiện trong bảng đang mở (Toast bị hệ thống chặn khi app chưa có quyền thông báo). */
     val notice: String? = null,
+    /** Tên các sticker/GIF người dùng đã thêm, mới nhất trước. */
+    val stickers: List<String> = emptyList(),
 )

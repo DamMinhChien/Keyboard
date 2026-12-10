@@ -37,6 +37,7 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.damminhchien.keyboard.AddStickersActivity
 import com.damminhchien.keyboard.AppIntents
 import com.damminhchien.keyboard.MainActivity
 import com.damminhchien.keyboard.keyboard.KeyboardPage
@@ -54,6 +55,7 @@ import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 import com.damminhchien.keyboard.ui.keyboard.KeyboardPanel
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 import com.damminhchien.keyboard.ui.keyboard.VoiceUiState
+import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.russhwolf.settings.Settings
 import org.koin.core.context.GlobalContext
 import kotlin.math.abs
@@ -69,6 +71,8 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private lateinit var emoji: EmojiSupport
     private lateinit var images: ClipImageStore
     private lateinit var thumbnails: ThumbnailCache
+    private lateinit var stickers: StickerStore
+    private lateinit var stickerThumbs: ThumbnailCache
     private lateinit var voiceInput: VoiceInput
 
     private val composer = Composer(InputMode.TELEX)
@@ -80,6 +84,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private var currentEnterKind by mutableStateOf(EnterKind.NEWLINE)
     private var landscape by mutableStateOf(false)
     private var notice by mutableStateOf<String?>(null)
+    private var stickerNames by mutableStateOf<List<String>>(emptyList())
     private val noticeHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var lastEditAt = 0L
     private var lastBackspaceFeedbackAt = 0L
@@ -98,7 +103,10 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         )
         images = ClipImageStore(this, box)
         images.purgePasteCache(olderThanMs = 0L)
-        thumbnails = ThumbnailCache(images)
+        thumbnails = ThumbnailCache(images::readBytes)
+        stickers = StickerStore(this)
+        stickerThumbs = ThumbnailCache({ name -> stickers.fileFor(name)?.readBytes() })
+        stickerNames = stickers.list()
         watcher = ClipboardWatcher(this, store, panelData, images).also { it.start() }
         emoji = EmojiSupport(panelData).also { it.loadAsync() }
         voiceInput = VoiceInput(this, onState = { voiceState = it }, onResult = ::onVoiceResult)
@@ -128,6 +136,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                     landscape = landscape,
                     enterKind = currentEnterKind,
                     notice = notice,
+                    stickers = stickerNames,
                 )
                 KeyboardContent(
                     uiState = uiState,
@@ -135,6 +144,12 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                     applyNavigationBarInsets = true,
                     imageContent = { uri, modifier -> ClipThumbnail(thumbnails, uri, modifier) },
                     onPasteImage = ::pasteImage,
+                    stickerTab = StickerTab(
+                        content = { name, modifier -> ClipThumbnail(stickerThumbs, name, modifier) },
+                        onSend = ::sendSticker,
+                        onAdd = ::openAddStickers,
+                        onRemove = ::removeSticker,
+                    ),
                 )
             }
         }
@@ -175,6 +190,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        stickerNames = stickers.list()
         currentEnterKind = enterKind(info?.imeOptions ?: 0, info?.inputType ?: 0)
         landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (!restarting) {
@@ -426,6 +442,41 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         } catch (e: IllegalArgumentException) {
             return
         }
+        commitImage(contentUri, mime)
+    }
+
+    /** Chèn sticker/GIF của người dùng; tệp nằm sẵn trong thư mục FileProvider chia sẻ nên không cần bản tạm. */
+    private fun sendSticker(name: String) {
+        val file = stickers.fileFor(name)
+        val mime = file?.let { mimeForExtension(it.extension) }
+        val uri = file?.let {
+            try {
+                FileProvider.getUriForFile(this, "$packageName.clips", it)
+            } catch (e: IllegalArgumentException) {
+                null
+            }
+        }
+        if (uri == null || mime == null) {
+            showNotice("Không tìm thấy sticker này nữa")
+            stickerNames = stickers.list()
+        } else {
+            commitImage(uri, mime)
+        }
+    }
+
+    /** Mở màn chọn ảnh để thêm sticker; bàn phím tự cập nhật danh sách khi quay lại ô nhập. */
+    private fun openAddStickers() {
+        val intent = Intent(this, AddStickersActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+    }
+
+    private fun removeSticker(name: String) {
+        stickers.remove(name)
+        stickerNames = stickers.list()
+    }
+
+    /** Chèn ảnh vào ô nhập nếu nhận ảnh loại [mime]; không thì đưa vào clipboard để dán thủ công. */
+    private fun commitImage(contentUri: android.net.Uri, mime: String) {
         commitComposingNow()
         val ic = currentInputConnection
         val info = currentInputEditorInfo
