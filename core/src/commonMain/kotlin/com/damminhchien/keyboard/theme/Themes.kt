@@ -90,11 +90,56 @@ object Themes {
         "basic_beige", "Be", 0xFFE6DCC8, 0xFFF7EFE0, 0xFFDDD0B8, 0xFF3E2F23, 0xFFB8A898, 0xFF5E4E3F,
     )
 
+    // Bảng màu phổ biến của dân lập trình và các nền gradient dễ nhìn; phẳng, không hiệu ứng.
+    private fun popular(
+        id: String, name: String, bg: List<Long>, key: Long, keyPressed: Long,
+        text: Long, functionKey: Long, toolbarIcon: Long, extra: ThemeCategory,
+    ) = KeyboardTheme(
+        id = id, name = name, categories = setOf(HOT, extra),
+        backgroundColors = bg, keyColor = key, keyPressedColor = keyPressed,
+        keyTextColor = text, functionKeyColor = functionKey, toolbarIconColor = toolbarIcon,
+        keyShape = KeyShape.ROUNDED, effect = KeyEffect.NONE,
+    )
+
+    val dracula = popular(
+        "dracula", "Dracula", listOf(0xFF282A36), 0xFF44475A, 0xFF6272A4,
+        0xFFF8F8F2, 0xFF343746, 0xFFBD93F9, MECHANICAL,
+    )
+    val nord = popular(
+        "nord", "Nord", listOf(0xFF2E3440), 0xFF3B4252, 0xFF4C566A,
+        0xFFECEFF4, 0xFF343B49, 0xFF88C0D0, MECHANICAL,
+    )
+    val gruvbox = popular(
+        "gruvbox", "Gruvbox", listOf(0xFF282828), 0xFF3C3836, 0xFF504945,
+        0xFFEBDBB2, 0xFF32302F, 0xFFFABD2F, MECHANICAL,
+    )
+    val solarizedLight = popular(
+        "solarized_light", "Solarized", listOf(0xFFEEE8D5), 0xFFFDF6E3, 0xFFE0D9C0,
+        0xFF073642, 0xFFD6CFB8, 0xFF586E75, MECHANICAL,
+    )
+    val amoled = popular(
+        "amoled", "AMOLED", listOf(0xFF000000), 0xFF1A1A1A, 0xFF333333,
+        0xFFFFFFFF, 0xFF0F0F0F, 0xFF9E9E9E, MECHANICAL,
+    )
+    val sakura = popular(
+        "sakura", "Sakura", listOf(0xFFF9D5E5, 0xFFE8B4D4), 0xFFFFFFFF, 0xFFFBDFEA,
+        0xFF6B1F45, 0xFFF0A6C8, 0xFF8A2F5E, GRADIENT,
+    )
+    val sunset = popular(
+        "sunset", "Hoàng hôn", listOf(0xFFFF9A8B, 0xFFFF6A88), 0xFFFFF1EE, 0xFFFFD9D2,
+        0xFF5A1A1A, 0xFFFFB3A7, 0xFF7A2A2A, GRADIENT,
+    )
+    val ocean = popular(
+        "ocean", "Đại dương", listOf(0xFF2193B0, 0xFF6DD5ED), 0xFFEAF9FF, 0xFFC6EAF6,
+        0xFF05324A, 0xFF8FD3EA, 0xFF0B4A6B, GRADIENT,
+    )
+
     /** Theme cơ bản, đứng đầu danh sách để người mới thấy trước. */
     val basic: List<KeyboardTheme> = listOf(basicLight, basicDark, basicBlue, basicPink, basicGreen, basicBeige)
 
     val all: List<KeyboardTheme> = basic +
-        listOf(black, white, midnightRgb, rgbCircle, cyberGlow, rgbSmoke, frostIce, rgbNinja)
+        listOf(black, white, midnightRgb, rgbCircle, cyberGlow, rgbSmoke, frostIce, rgbNinja) +
+        listOf(dracula, nord, gruvbox, solarizedLight, amoled, sakura, sunset, ocean)
     val default: KeyboardTheme = black
 
     fun byId(id: String): KeyboardTheme = all.firstOrNull { it.id == id } ?: default

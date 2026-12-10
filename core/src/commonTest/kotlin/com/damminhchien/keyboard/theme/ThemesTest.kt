@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 class ThemesTest {
     @Test fun ids_areUnique() = assertEquals(Themes.all.size, Themes.all.map { it.id }.toSet().size)
 
-    @Test fun all_hasFourteenThemes() = assertEquals(14, Themes.all.size)
+    @Test fun all_hasTwentyTwoThemes() = assertEquals(22, Themes.all.size)
 
     @Test fun byId_unknown_returnsDefault() = assertEquals(Themes.default, Themes.byId("khong-co"))
 

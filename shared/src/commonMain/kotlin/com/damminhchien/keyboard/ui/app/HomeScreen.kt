@@ -73,12 +73,6 @@ fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.SemiBold,
             )
-            Text(
-                "Đang dùng: ${Themes.byId(selectedThemeId).name}",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp),
-            )
         }
         TypingTestField(Modifier.padding(bottom = 16.dp))
         LazyRow(
