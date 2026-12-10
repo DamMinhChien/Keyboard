@@ -9,6 +9,9 @@ sealed interface KeyAction {
     data class Char(val c: kotlin.Char) : KeyAction
     data object Shift : KeyAction
     data object Backspace : KeyAction
+
+    /** Giữ Backspace đủ lâu: xoá cả từ trước con trỏ (service dùng `wordDeleteLength` với textBeforeCursor). */
+    data object DeleteWord : KeyAction
     data object Space : KeyAction
     data object Enter : KeyAction
     data class GoPage(val page: KeyboardPage) : KeyAction

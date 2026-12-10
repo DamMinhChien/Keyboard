@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.koin.android)
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
@@ -65,4 +66,5 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 
     testImplementation(libs.kotlin.test)
+    testImplementation(libs.multiplatform.settings.test)
 }

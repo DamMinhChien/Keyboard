@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 class ThemesTest {
     @Test fun ids_areUnique() = assertEquals(Themes.all.size, Themes.all.map { it.id }.toSet().size)
 
-    @Test fun all_hasEightThemes() = assertEquals(8, Themes.all.size)
+    @Test fun all_hasFourteenThemes() = assertEquals(14, Themes.all.size)
 
     @Test fun byId_unknown_returnsDefault() = assertEquals(Themes.default, Themes.byId("khong-co"))
 
@@ -23,12 +23,15 @@ class ThemesTest {
         for (t in Themes.all) assertTrue(t.backgroundColors.isNotEmpty(), "${t.id} thiếu màu nền")
     }
 
-    @Test fun hot_containsAllEight() = assertEquals(Themes.all.size, Themes.inCategory(ThemeCategory.HOT).size)
+    @Test fun hot_containsAll() = assertEquals(Themes.all.size, Themes.inCategory(ThemeCategory.HOT).size)
 
     @Test fun expectedIds_present() {
         val ids = Themes.all.map { it.id }.toSet()
         assertEquals(
-            setOf("black", "white", "midnight_rgb", "rgb_circle", "cyber_glow", "rgb_smoke", "frost_ice", "rgb_ninja"),
+            setOf(
+                "basic_light", "basic_dark", "basic_blue", "basic_pink", "basic_green", "basic_beige",
+                "black", "white", "midnight_rgb", "rgb_circle", "cyber_glow", "rgb_smoke", "frost_ice", "rgb_ninja",
+            ),
             ids,
         )
     }

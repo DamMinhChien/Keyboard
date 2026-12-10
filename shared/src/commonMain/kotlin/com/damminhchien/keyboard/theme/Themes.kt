@@ -60,7 +60,41 @@ object Themes {
         keyShape = KeyShape.FLAT, effect = KeyEffect.PRESS_BADGE, accentColors = listOf(0xFF00FF40),
     )
 
-    val all: List<KeyboardTheme> = listOf(black, white, midnightRgb, rgbCircle, cyberGlow, rgbSmoke, frostIce, rgbNinja)
+    // 6 theme phẳng cơ bản, không hiệu ứng; chữ/phím đạt tương phản >= 4.5:1 (có test).
+    private fun basicTheme(
+        id: String, name: String, background: Long, key: Long, keyPressed: Long,
+        text: Long, functionKey: Long, toolbarIcon: Long,
+    ) = KeyboardTheme(
+        id = id, name = name, categories = setOf(HOT),
+        backgroundColors = listOf(background), keyColor = key, keyPressedColor = keyPressed,
+        keyTextColor = text, functionKeyColor = functionKey, toolbarIconColor = toolbarIcon,
+        keyShape = KeyShape.ROUNDED, effect = KeyEffect.NONE,
+    )
+
+    val basicLight = basicTheme(
+        "basic_light", "Sáng", 0xFFF1F3F4, 0xFFFFFFFF, 0xFFD9DCDF, 0xFF202124, 0xFFD3D6DA, 0xFF5F6368,
+    )
+    val basicDark = basicTheme(
+        "basic_dark", "Tối", 0xFF202124, 0xFF3C4043, 0xFF5F6368, 0xFFF1F3F4, 0xFF2E3134, 0xFF9AA0A6,
+    )
+    val basicBlue = basicTheme(
+        "basic_blue", "Xanh dương", 0xFFBBD6F5, 0xFFFFFFFF, 0xFFD6E6FA, 0xFF0B2E5F, 0xFF8DB8EA, 0xFF1B4F94,
+    )
+    val basicPink = basicTheme(
+        "basic_pink", "Hồng", 0xFFF8C8DC, 0xFFFFFFFF, 0xFFFBDFEA, 0xFF5A0F33, 0xFFF3A6C6, 0xFF8A1F57,
+    )
+    val basicGreen = basicTheme(
+        "basic_green", "Xanh lá", 0xFFC5E8CB, 0xFFFFFFFF, 0xFFDDF2E0, 0xFF0F3D1C, 0xFF8FCB9B, 0xFF1E5E31,
+    )
+    val basicBeige = basicTheme(
+        "basic_beige", "Be", 0xFFE6DCC8, 0xFFF7EFE0, 0xFFDDD0B8, 0xFF3E2F23, 0xFFB8A898, 0xFF5E4E3F,
+    )
+
+    /** Theme cơ bản, đứng đầu danh sách để người mới thấy trước. */
+    val basic: List<KeyboardTheme> = listOf(basicLight, basicDark, basicBlue, basicPink, basicGreen, basicBeige)
+
+    val all: List<KeyboardTheme> = basic +
+        listOf(black, white, midnightRgb, rgbCircle, cyberGlow, rgbSmoke, frostIce, rgbNinja)
     val default: KeyboardTheme = black
 
     fun byId(id: String): KeyboardTheme = all.firstOrNull { it.id == id } ?: default

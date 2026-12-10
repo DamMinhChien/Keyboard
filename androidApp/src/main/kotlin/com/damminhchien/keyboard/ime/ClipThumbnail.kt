@@ -1,0 +1,58 @@
+package com.damminhchien.keyboard.ime
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.LruCache
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Giải mã ảnh thu nhỏ từ tệp của [ClipImageStore] và nhớ tạm một ít ảnh gần đây. */
+class ThumbnailCache(private val store: ClipImageStore, private val targetPx: Int = 160) {
+    private val cache = LruCache<String, Bitmap>(24)
+
+    fun cached(uri: String): Bitmap? = cache.get(uri)
+
+    /** Giải mã trên luồng IO; null nếu tệp mất hoặc hỏng. */
+    suspend fun load(uri: String): Bitmap? {
+        cache.get(uri)?.let { return it }
+        val bitmap = withContext(Dispatchers.IO) { decode(uri) } ?: return null
+        cache.put(uri, bitmap)
+        return bitmap
+    }
+
+    private fun decode(uri: String): Bitmap? {
+        val path = store.fileFor(uri)?.takeIf { it.isFile }?.absolutePath ?: return null
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+            val options = BitmapFactory.Options().apply {
+                inSampleSize = thumbnailSampleSize(bounds.outWidth, bounds.outHeight, targetPx)
+            }
+            BitmapFactory.decodeFile(path, options)
+        } catch (e: OutOfMemoryError) {
+            null
+        }
+    }
+}
+
+/** Ảnh thu nhỏ cho một dòng ảnh trong bảng tạm; chưa giải mã xong thì chưa vẽ gì. */
+@Composable
+fun ClipThumbnail(cache: ThumbnailCache, uri: String, modifier: Modifier = Modifier) {
+    val bitmap by produceState(initialValue = cache.cached(uri), uri) { value = cache.load(uri) }
+    bitmap?.let {
+        Image(
+            bitmap = it.asImageBitmap(),
+            contentDescription = "Ảnh đã sao chép",
+            modifier = modifier,
+            contentScale = ContentScale.Crop,
+        )
+    }
+}

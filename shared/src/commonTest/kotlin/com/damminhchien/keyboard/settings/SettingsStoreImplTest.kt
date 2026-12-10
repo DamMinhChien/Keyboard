@@ -42,4 +42,15 @@ class SettingsStoreImplTest {
         assertEquals(OneHandedMode.RIGHT, reopened.oneHandedMode)
         assertEquals(com.damminhchien.keyboard.keyboard.KeyboardLayoutType.AZERTY, reopened.layout)
     }
+
+    @Test fun clipboardSettings_persist() {
+        val backing = MapSettings()
+        SettingsStoreImpl(backing).update {
+            it.copy(clipboardRetention = com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, clipboardImages = false, keyPreview = false)
+        }
+        val reopened = SettingsStoreImpl(backing).settings.value
+        assertEquals(com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, reopened.clipboardRetention)
+        assertEquals(false, reopened.clipboardImages)
+        assertEquals(false, reopened.keyPreview)
+    }
 }

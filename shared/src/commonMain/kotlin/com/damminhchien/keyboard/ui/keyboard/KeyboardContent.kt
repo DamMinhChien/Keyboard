@@ -1,168 +1,308 @@
 package com.damminhchien.keyboard.ui.keyboard
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.outlined.OpenInFull
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.Key
 import com.damminhchien.keyboard.keyboard.KeyboardPage
-import com.damminhchien.keyboard.keyboard.KeyboardState
 import com.damminhchien.keyboard.keyboard.Layouts
 import com.damminhchien.keyboard.keyboard.ShiftState
-import com.damminhchien.keyboard.settings.KeyboardSettings
+import com.damminhchien.keyboard.settings.OneHandedMode
+import com.damminhchien.keyboard.settings.spaceLabel
 import com.damminhchien.keyboard.theme.KeyboardTheme
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
+import com.damminhchien.keyboard.ui.keyboard.panels.ClipboardPanel
+import com.damminhchien.keyboard.ui.keyboard.panels.EditPanel
+import com.damminhchien.keyboard.ui.keyboard.panels.EmojiPanel
+import com.damminhchien.keyboard.ui.keyboard.panels.QuickSettingsPanel
+import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
 
-private val KeyHeight = 52.dp
-private val ToolbarIcons = listOf("⚙", "⌶", "☑", "GIF", "♪", "☺", "✎")
-
+/**
+ * Toàn bộ giao diện bàn phím: thanh công cụ, thân phím hoặc một bảng (emoji, bảng tạm...).
+ * Giao diện chỉ đọc [uiState] và báo mọi thao tác qua [onAction].
+ *
+ * @param applyNavigationBarInsets chỉ bật khi là bàn phím thật: chừa chỗ cho thanh điều hướng.
+ * @param imageContent vẽ ảnh của mục bảng tạm từ URI (Android cấp, vd. Coil); mặc định không vẽ gì.
+ * @param onPasteImage chèn ảnh của mục bảng tạm vào ô nhập (không đi qua [KeyAction]).
+ */
 @Composable
 fun KeyboardContent(
-    theme: KeyboardTheme,
-    settings: KeyboardSettings,
-    state: KeyboardState,
-    inputMode: InputMode,
+    uiState: KeyboardUiState,
     onAction: (KeyAction) -> Unit,
     modifier: Modifier = Modifier,
-    /** Chỉ bật khi là bàn phím thật: chừa chỗ cho thanh điều hướng của hệ thống. */
     applyNavigationBarInsets: Boolean = false,
+    imageContent: @Composable (uri: String, modifier: Modifier) -> Unit = { _, _ -> },
+    onPasteImage: (uri: String) -> Unit = {},
 ) {
+    val theme = uiState.theme
+    val settings = uiState.settings
     val phase = rememberEffectPhase(theme.effect)
-    Column(
+    val keyHeight = KeyboardMetrics.keyHeightDp(settings.keyboardHeightPercent, uiState.landscape).dp
+    val bodyHeight = keyHeight * KeyboardMetrics.bodyRowCount(settings.showNumberRow)
+    val topHeight = if (uiState.panel != null || settings.showToolbar) TopRowHeight else 0.dp
+    val frameHeight = topHeight + bodyHeight + 8.dp // 8dp là đệm dọc 4dp + 4dp của cột nội dung
+    var preview by remember { mutableStateOf<KeyPreviewState?>(null) }
+    var rootBounds by remember { mutableStateOf<Rect?>(null) }
+    // Đổi bảng hoặc trang thì bong bóng cũ không còn ý nghĩa.
+    LaunchedEffect(uiState.panel, uiState.keyboardState.page) { preview = null }
+
+    Box(
         modifier.themeBackground(theme, phase)
             .then(if (applyNavigationBarInsets) Modifier.navigationBarsPadding() else Modifier)
-            .padding(horizontal = 2.dp, vertical = 4.dp),
+            .onGloballyPositioned { rootBounds = it.boundsInRoot() },
     ) {
-        if (settings.showToolbar) Toolbar(theme, onAction)
-        // Hàng số dùng chung cho mọi trang để chiều cao không nhảy khi đổi trang.
-        if (settings.showNumberRow) KeyRow(Layouts.numberRow, theme, settings, state, inputMode, phase, onAction)
-        val rows = when (state.page) {
-            KeyboardPage.LETTERS -> Layouts.letters
-            KeyboardPage.SYMBOLS1 -> if (settings.showNumberRow) Layouts.symbols1.drop(1) else Layouts.symbols1
-            KeyboardPage.SYMBOLS2 -> Layouts.symbols2
+        OneHandedFrame(settings.oneHandedMode, frameHeight, theme, onAction) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 4.dp)) {
+                val panel = uiState.panel
+                if (panel != null) {
+                    // Bảng tự vẽ tiêu đề, thay cả thanh công cụ lẫn thân phím và giữ nguyên chiều cao.
+                    PanelBody(panel, uiState, TopRowHeight + bodyHeight, onAction, imageContent, onPasteImage)
+                } else {
+                    if (settings.showToolbar) Toolbar(theme, settings, onAction)
+                    KeyBody(uiState, keyHeight, phase, { preview = it }, onAction)
+                }
+            }
         }
-        rows.forEach { KeyRow(it, theme, settings, state, inputMode, phase, onAction) }
+        val p = preview
+        val root = rootBounds
+        if (p != null && root != null) {
+            val b = p.bounds
+            val rect = previewRect(b.left - root.left, b.top - root.top, b.width, b.height, root.width)
+            KeyPreviewBubble(theme, p.label, rect)
+        }
     }
 }
 
 @Composable
-private fun Toolbar(theme: KeyboardTheme, onAction: (KeyAction) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
-        ToolbarIcons.forEachIndexed { i, glyph ->
-            val enabled = i == 0
-            Box(
-                Modifier.weight(1f).fillMaxSize()
-                    .then(if (enabled) Modifier.clickable { onAction(KeyAction.OpenSettings) } else Modifier)
-                    .alpha(if (enabled) 1f else 0.4f),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(glyph, color = Color(theme.toolbarIconColor), fontSize = if (glyph == "GIF") 12.sp else 20.sp)
-            }
+private fun PanelBody(
+    panel: KeyboardPanel,
+    ui: KeyboardUiState,
+    height: Dp,
+    onAction: (KeyAction) -> Unit,
+    imageContent: @Composable (uri: String, modifier: Modifier) -> Unit,
+    onPasteImage: (uri: String) -> Unit,
+) {
+    when (panel) {
+        KeyboardPanel.EMOJI -> EmojiPanel(ui.theme, ui.emojiCategories, ui.recentEmojis, height, onAction)
+        KeyboardPanel.CLIPBOARD -> ClipboardPanel(
+            theme = ui.theme,
+            items = ui.clipboard,
+            historyEnabled = ui.settings.clipboardHistory,
+            retention = ui.settings.clipboardRetention,
+            height = height,
+            onAction = onAction,
+            imageContent = imageContent,
+            onPasteImage = onPasteImage,
+        )
+        KeyboardPanel.EDIT -> EditPanel(ui.theme, ui.selecting, height, onAction)
+        KeyboardPanel.SETTINGS -> QuickSettingsPanel(ui.theme, ui.settings, height, onAction)
+        KeyboardPanel.VOICE -> VoicePanel(ui.theme, ui.voice, voiceLanguageLabel(ui.inputMode), height, onAction)
+    }
+}
+
+/** Chế độ một tay: phím chiếm 0.82 bề rộng ở một bên, bên kia là cột nút đổi bên và thoát. */
+@Composable
+private fun OneHandedFrame(
+    mode: OneHandedMode,
+    height: Dp,
+    theme: KeyboardTheme,
+    onAction: (KeyAction) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    if (mode == OneHandedMode.OFF) {
+        content()
+        return
+    }
+    val keysOnLeft = mode == OneHandedMode.LEFT
+    val keyWeight = KeyboardMetrics.ONE_HANDED_KEY_FRACTION
+    // Chiều cao cố định (không dùng IntrinsicSize vì các bảng có lưới Lazy không đo nội tại được).
+    Row(Modifier.fillMaxWidth().height(height)) {
+        if (!keysOnLeft) OneHandedSide(Modifier.weight(1f - keyWeight), theme, onAction)
+        Box(Modifier.weight(keyWeight)) { content() }
+        if (keysOnLeft) OneHandedSide(Modifier.weight(1f - keyWeight), theme, onAction)
+    }
+}
+
+@Composable
+private fun OneHandedSide(modifier: Modifier, theme: KeyboardTheme, onAction: (KeyAction) -> Unit) {
+    Column(modifier.fillMaxHeight()) {
+        SideIconButton(theme, Icons.Outlined.SwapHoriz, "Đổi bên") {
+            onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = swappedOneHanded(it.oneHandedMode)) })
+        }
+        SideIconButton(theme, Icons.Outlined.OpenInFull, "Thoát chế độ một tay") {
+            onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = OneHandedMode.OFF) })
         }
     }
+}
+
+@Composable
+private fun ColumnScope.SideIconButton(
+    theme: KeyboardTheme,
+    icon: ImageVector,
+    description: String,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = description, tint = Color(theme.toolbarIconColor), modifier = Modifier.size(24.dp))
+    }
+}
+
+@Composable
+private fun KeyBody(
+    ui: KeyboardUiState,
+    keyHeight: Dp,
+    phase: State<Float>,
+    onPreview: (KeyPreviewState?) -> Unit,
+    onAction: (KeyAction) -> Unit,
+) {
+    val settings = ui.settings
+    val page = ui.keyboardState.page
+    // Hàng số dùng chung cho mọi trang để chiều cao không nhảy khi đổi trang.
+    if (settings.showNumberRow) KeyRow(Layouts.numberRow, ui, keyHeight, phase, onPreview, onAction)
+    val rows = if (page == KeyboardPage.LETTERS) {
+        Layouts.letters(settings.layout)
+    } else {
+        Layouts.symbols(page, settings.showNumberRow)
+    }
+    rows.forEach { KeyRow(it, ui, keyHeight, phase, onPreview, onAction) }
 }
 
 @Composable
 private fun KeyRow(
     keys: List<Key>,
-    theme: KeyboardTheme,
-    settings: KeyboardSettings,
-    state: KeyboardState,
-    inputMode: InputMode,
+    ui: KeyboardUiState,
+    keyHeight: Dp,
     phase: State<Float>,
+    onPreview: (KeyPreviewState?) -> Unit,
     onAction: (KeyAction) -> Unit,
 ) {
     val onlyLetters = keys.all { it is Key.Letter }
-    Row(Modifier.fillMaxWidth().height(KeyHeight)) {
+    Row(Modifier.fillMaxWidth().height(keyHeight)) {
         if (onlyLetters && keys.size < 10) Spacer(Modifier.weight((10 - keys.size) / 2f))
-        keys.forEachIndexed { i, key -> KeyCell(key, theme, settings, state, inputMode, (i + 0.5f) / keys.size, phase, onAction) }
+        keys.forEachIndexed { i, key -> KeyCell(key, ui, (i + 0.5f) / keys.size, phase, onPreview, onAction) }
         if (onlyLetters && keys.size < 10) Spacer(Modifier.weight((10 - keys.size) / 2f))
     }
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.KeyCell(
+private fun RowScope.KeyCell(
     key: Key,
-    theme: KeyboardTheme,
-    settings: KeyboardSettings,
-    state: KeyboardState,
-    inputMode: InputMode,
+    ui: KeyboardUiState,
     col: Float,
     phase: State<Float>,
+    onPreview: (KeyPreviewState?) -> Unit,
     onAction: (KeyAction) -> Unit,
 ) {
-    val shifted = state.shift != ShiftState.OFF
-    val spec = keySpec(key, shifted, settings, state, inputMode)
+    val theme = ui.theme
+    val spec = keySpec(key, ui)
+    // Khối pointerInput sống qua nhiều lần dựng lại nên luôn đọc bản mới nhất qua State.
+    val latestSpec by rememberUpdatedState(spec)
+    val latestAction by rememberUpdatedState(onAction)
+    val latestPreview by rememberUpdatedState(onPreview)
     var pressed by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
+    var bounds by remember { mutableStateOf<Rect?>(null) }
+    val stepPx = with(LocalDensity.current) { KeyboardMetrics.CURSOR_STEP_DP.dp.toPx() }
+
+    val setPressed: (Boolean) -> Unit = { down ->
+        pressed = down
+        val b = bounds
+        if (down && latestSpec.preview && b != null) latestPreview(KeyPreviewState(latestSpec.label, b)) else latestPreview(null)
+    }
+
     Box(
         Modifier.weight(spec.weight).fillMaxSize().padding(2.dp)
+            .onGloballyPositioned { bounds = it.boundsInRoot() }
             .themedKey(theme, pressed, spec.function, col, phase)
-            .pointerInput(spec.action, spec.longPress) {
-                detectTapGestures(
-                    onPress = {
-                        pressed = true
-                        if (spec.repeat) {
-                            spec.action?.let(onAction)
-                            val job = scope.launch {
-                                delay(400)
-                                while (isActive) { spec.action?.let(onAction); delay(60) }
-                            }
-                            try {
-                                tryAwaitRelease()
-                            } finally {
-                                job.cancel()
-                                pressed = false
-                            }
+            .then(if (spec.highlighted) Modifier.background(Color(theme.keyTextColor)) else Modifier)
+            // Khoá theo loại phím và trang: đổi trang thì cử chỉ đang chạy (lặp Backspace...) bị huỷ.
+            .pointerInput(spec.kind, ui.keyboardState.page, spec.longPress != null) {
+                when (spec.kind) {
+                    KeyKind.BACKSPACE -> detectBackspaceHold(
+                        onPressedChange = setPressed,
+                        onBackspace = { latestAction(KeyAction.Backspace) },
+                        onDeleteWord = { latestAction(KeyAction.DeleteWord) },
+                    )
+                    KeyKind.SPACE -> detectSpaceGestures(
+                        stepPx = stepPx,
+                        onPressedChange = setPressed,
+                        onTap = { latestSpec.action?.let(latestAction) },
+                        onMoveCursor = { latestAction(KeyAction.MoveCursor(it)) },
+                        onLongPress = { latestAction(KeyAction.ShowImePicker) },
+                    )
+                    KeyKind.TAP -> detectKeyTap(
+                        onPressedChange = setPressed,
+                        onTap = { latestSpec.action?.let(latestAction) },
+                        onLongPress = if (spec.longPress != null) {
+                            { latestSpec.longPress?.let(latestAction) }
                         } else {
-                            try {
-                                tryAwaitRelease()
-                            } finally {
-                                pressed = false
-                            }
-                        }
-                    },
-                    onTap = { if (!spec.repeat) spec.action?.let(onAction) },
-                    onLongPress = { spec.longPress?.let(onAction) },
-                )
+                            null
+                        },
+                    )
+                }
             },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            spec.label,
-            color = keyTextColorFor(theme, col, spec.function),
-            fontSize = spec.fontSize.sp,
-            fontWeight = FontWeight.Normal,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-        )
+        val textColor = if (spec.highlighted) Color(theme.functionKeyColor) else keyTextColorFor(theme, col, spec.function)
+        if (spec.icon != null) {
+            val vector = when (spec.icon) {
+                EnterIcon.SEARCH -> Icons.Outlined.Search
+                EnterIcon.SEND -> Icons.AutoMirrored.Outlined.Send
+            }
+            Icon(vector, contentDescription = spec.label, tint = textColor, modifier = Modifier.size(24.dp))
+        } else {
+            Text(
+                spec.label,
+                color = textColor,
+                fontSize = spec.fontSize.sp,
+                fontWeight = FontWeight.Normal,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+            )
+        }
         if (spec.hint != null) {
             Text(
                 spec.hint.toString(),
@@ -171,8 +311,16 @@ private fun androidx.compose.foundation.layout.RowScope.KeyCell(
                 modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 2.dp),
             )
         }
+        if (spec.underline) {
+            Box(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
+                    .width(16.dp).height(2.dp).background(textColor),
+            )
+        }
     }
 }
+
+private enum class KeyKind { TAP, BACKSPACE, SPACE }
 
 private data class KeySpec(
     val label: String,
@@ -181,48 +329,59 @@ private data class KeySpec(
     val function: Boolean = false,
     val hint: Char? = null,
     val longPress: KeyAction? = null,
-    val repeat: Boolean = false,
+    val kind: KeyKind = KeyKind.TAP,
     val fontSize: Int = 22,
+    /** Có bong bóng phóng to khi nhấn (đã tính cả cài đặt keyPreview). */
+    val preview: Boolean = false,
+    val icon: EnterIcon? = null,
+    /** Đảo màu phím (Shift một lần hoặc Caps Lock). */
+    val highlighted: Boolean = false,
+    val underline: Boolean = false,
 )
 
-private fun keySpec(
-    key: Key,
-    shifted: Boolean,
-    settings: KeyboardSettings,
-    state: KeyboardState,
-    inputMode: InputMode,
-): KeySpec = when (key) {
-    is Key.Letter -> {
-        val ch = if (shifted && key.char.isLetter()) key.char.uppercaseChar() else key.char
-        val showHint = settings.showSpecialKeys && key.hint != null && state.page == KeyboardPage.LETTERS
-        KeySpec(
-            label = ch.toString(), action = KeyAction.Char(ch),
-            hint = if (showHint) key.hint else null,
-            longPress = if (showHint) KeyAction.Char(key.hint!!) else null,
+private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
+    val state = ui.keyboardState
+    val settings = ui.settings
+    val preview = settings.keyPreview && showsPreview(key)
+    return when (key) {
+        is Key.Letter -> {
+            val ch = if (state.shift != ShiftState.OFF && key.char.isLetter()) key.char.uppercaseChar() else key.char
+            val showHint = settings.showSpecialKeys && key.hint != null && state.page == KeyboardPage.LETTERS
+            KeySpec(
+                label = ch.toString(), action = KeyAction.Char(ch),
+                hint = if (showHint) key.hint else null,
+                longPress = if (showHint) KeyAction.Char(key.hint!!) else null,
+                preview = preview,
+            )
+        }
+        Key.Shift -> {
+            val d = shiftDisplay(state.shift)
+            KeySpec(d.glyph, KeyAction.Shift, weight = 1.5f, function = true, highlighted = d.highlighted, underline = d.underline)
+        }
+        Key.Backspace -> KeySpec("⌫", KeyAction.Backspace, weight = 1.5f, function = true, kind = KeyKind.BACKSPACE)
+        Key.Symbols -> KeySpec("?123", KeyAction.GoPage(KeyboardPage.SYMBOLS1), weight = 1.5f, function = true, fontSize = 16)
+        Key.Letters -> KeySpec("ABC", KeyAction.GoPage(KeyboardPage.LETTERS), weight = 1.5f, function = true, fontSize = 16)
+        Key.More -> KeySpec(
+            if (state.page == KeyboardPage.SYMBOLS1) "=\\<" else "?123",
+            KeyAction.GoPage(if (state.page == KeyboardPage.SYMBOLS1) KeyboardPage.SYMBOLS2 else KeyboardPage.SYMBOLS1),
+            weight = 1.5f, function = true, fontSize = 16,
         )
+        Key.Comma -> KeySpec(",", KeyAction.Char(','), function = true, preview = preview)
+        Key.Language -> KeySpec(
+            "🌐", KeyAction.ToggleLanguage, function = true, fontSize = 20, longPress = KeyAction.ShowImePicker,
+        )
+        Key.Space -> KeySpec(
+            label = ui.inputMode.spaceLabel(), action = KeyAction.Space, weight = 4f, fontSize = 14, kind = KeyKind.SPACE,
+        )
+        Key.Period -> KeySpec(".", KeyAction.Char('.'), function = true, preview = preview)
+        Key.Enter -> {
+            val d = enterDisplay(ui.enterKind)
+            KeySpec(
+                label = d.text ?: if (d.icon == EnterIcon.SEARCH) "Tìm kiếm" else "Gửi",
+                action = KeyAction.Enter, weight = 1.5f, function = true,
+                fontSize = if (d.text != null && d.text.length > 1) 16 else 22,
+                icon = d.icon,
+            )
+        }
     }
-    Key.Shift -> KeySpec(
-        label = if (state.shift == ShiftState.CAPS) "⇪" else "⇧", action = KeyAction.Shift,
-        weight = 1.5f, function = true,
-    )
-    Key.Backspace -> KeySpec("⌫", KeyAction.Backspace, weight = 1.5f, function = true, repeat = true)
-    Key.Symbols -> KeySpec("?123", KeyAction.GoPage(KeyboardPage.SYMBOLS1), weight = 1.5f, function = true, fontSize = 16)
-    Key.Letters -> KeySpec("ABC", KeyAction.GoPage(KeyboardPage.LETTERS), weight = 1.5f, function = true, fontSize = 16)
-    Key.More -> KeySpec(
-        if (state.page == KeyboardPage.SYMBOLS1) "=\\<" else "?123",
-        KeyAction.GoPage(if (state.page == KeyboardPage.SYMBOLS1) KeyboardPage.SYMBOLS2 else KeyboardPage.SYMBOLS1),
-        weight = 1.5f, function = true, fontSize = 16,
-    )
-    Key.Comma -> KeySpec(",", KeyAction.Char(','), function = true)
-    Key.Language -> KeySpec("🌐", KeyAction.ToggleLanguage, function = true, fontSize = 20)
-    Key.Space -> KeySpec(
-        label = when (inputMode) {
-            InputMode.TELEX -> "Tiếng Việt (Telex)"
-            InputMode.VNI -> "Tiếng Việt (VNI)"
-            InputMode.ENGLISH -> "English (US)"
-        },
-        action = KeyAction.Space, weight = 4f, fontSize = 14,
-    )
-    Key.Period -> KeySpec(".", KeyAction.Char('.'), function = true)
-    Key.Enter -> KeySpec("↵", KeyAction.Enter, weight = 1.5f, function = true)
 }

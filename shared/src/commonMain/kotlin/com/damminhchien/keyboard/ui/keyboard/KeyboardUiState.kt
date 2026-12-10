@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.ui.keyboard
 
 import com.damminhchien.keyboard.clipboard.ClipItem
 import com.damminhchien.keyboard.emoji.EmojiCategory
+import com.damminhchien.keyboard.ime.EnterKind
 import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardState
 import com.damminhchien.keyboard.settings.KeyboardSettings
@@ -27,4 +28,6 @@ data class KeyboardUiState(
     /** Cho phép gõ vuốt lúc này (tiếng Anh, trang chữ, ô cho ghép từ, từ điển đã nạp). */
     val swipeEnabled: Boolean = false,
     val landscape: Boolean = false,
+    /** Biểu tượng phím Enter theo ô nhập hiện tại. Caps lock nằm ở keyboardState.shift == CAPS. */
+    val enterKind: EnterKind = EnterKind.NEWLINE,
 )

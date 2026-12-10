@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.settings
 
+import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.ime.InputMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -100,5 +101,29 @@ class KeyboardSettingsV2Test {
         val s = settingsFromMap(mapOf("layout" to "COLEMAK", "oneHandedMode" to "UP"))
         assertEquals(KeyboardLayoutType.QWERTY, s.layout)
         assertEquals(OneHandedMode.OFF, s.oneHandedMode)
+    }
+}
+
+class KeyboardSettingsClipboardTest {
+    @Test fun defaults() {
+        val s = KeyboardSettings()
+        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(true, s.clipboardImages)
+        assertEquals(true, s.keyPreview)
+    }
+
+    @Test fun roundTrip() {
+        val s = KeyboardSettings(clipboardRetention = ClipRetention.WEEK_1, clipboardImages = false, keyPreview = false)
+        assertEquals(s, settingsFromMap(s.toMap()))
+    }
+
+    @Test fun unknownRetention_fallsBackToDefault() =
+        assertEquals(ClipRetention.HOUR_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)
+
+    @Test fun wrongTypes_fallBackToDefaults() {
+        val s = settingsFromMap(mapOf("clipboardRetention" to 5, "clipboardImages" to "no", "keyPreview" to 1))
+        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(true, s.clipboardImages)
+        assertEquals(true, s.keyPreview)
     }
 }

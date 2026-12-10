@@ -34,13 +34,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.damminhchien.keyboard.ime.InputMode
-import com.damminhchien.keyboard.keyboard.KeyboardState
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.theme.ThemeCategory
 import com.damminhchien.keyboard.theme.Themes
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
+import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 
 private val CategoryLabels = mapOf(
     ThemeCategory.HOT to "Hot",
@@ -87,10 +86,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))) {
             // Đo ở kích thước thiết kế rồi thu nhỏ vừa chiều rộng thẻ.
             KeyboardContent(
-                theme = theme,
-                settings = KeyboardSettings(),
-                state = KeyboardState(),
-                inputMode = InputMode.TELEX,
+                uiState = KeyboardUiState(theme = theme, settings = KeyboardSettings()),
                 onAction = {},
                 modifier = Modifier.layout { measurable, constraints ->
                     val designW = KeyboardDesignWidth.dp.roundToPx()

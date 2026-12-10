@@ -8,6 +8,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -20,6 +21,9 @@ import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.damminhchien.keyboard.ime.ImeStatus
 import com.damminhchien.keyboard.settings.SettingsStore
 import org.koin.compose.koinInject
+
+/** Khóa tab Cài đặt, trùng `AppIntents.TAB_SETTINGS` bên androidApp. */
+private const val TAB_SETTINGS_KEY = "settings"
 
 private object HomeTab : Tab {
     override val options: TabOptions
@@ -47,13 +51,24 @@ private object SettingsTab : Tab {
 
 private fun glyphOf(tab: Tab) = if (tab === HomeTab) "⌂" else "⚙"
 
+private fun tabOf(key: String): Tab = if (key == TAB_SETTINGS_KEY) SettingsTab else HomeTab
+
 @Composable
-fun AppScaffold(imeStatus: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () -> Unit) {
+fun AppScaffold(
+    imeStatus: ImeStatus,
+    onOpenImeSettings: () -> Unit,
+    onPickIme: () -> Unit,
+    startTab: String = "home",
+    tabRequest: Int = 0,
+) {
     if (!imeStatus.ready) {
         SetupScreen(imeStatus, onOpenImeSettings, onPickIme)
         return
     }
-    TabNavigator(HomeTab) {
+    TabNavigator(tabOf(startTab)) {
+        val navigator = LocalTabNavigator.current
+        // Bàn phím mở lại app khi app đang mở: chuyển sang tab được yêu cầu.
+        LaunchedEffect(tabRequest) { navigator.current = tabOf(startTab) }
         Scaffold(
             bottomBar = {
                 NavigationBar {

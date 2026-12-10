@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.settings
 
+import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 import com.damminhchien.keyboard.theme.Themes
@@ -27,8 +28,14 @@ data class KeyboardSettings(
     val showSuggestions: Boolean = true,
     /** Gõ vuốt (chỉ tiếng Anh, cần từ điển). */
     val swipeTyping: Boolean = true,
-    /** Nhớ văn bản đã sao chép (chỉ trong bộ nhớ, trừ mục đã ghim). */
+    /** Nhớ nội dung đã sao chép (lưu trên máy, mục chưa ghim hết hạn theo [clipboardRetention]). */
     val clipboardHistory: Boolean = true,
+    /** Thời gian giữ mục bảng tạm chưa ghim. */
+    val clipboardRetention: ClipRetention = ClipRetention.HOUR_1,
+    /** Lưu cả ảnh đã sao chép vào bảng tạm. */
+    val clipboardImages: Boolean = true,
+    /** Bong bóng phóng to phím khi chạm. */
+    val keyPreview: Boolean = true,
     val keyboardHeightPercent: Int = 100,
     val oneHandedMode: OneHandedMode = OneHandedMode.OFF,
 )
@@ -50,6 +57,9 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "showSuggestions" to showSuggestions,
     "swipeTyping" to swipeTyping,
     "clipboardHistory" to clipboardHistory,
+    "clipboardRetention" to clipboardRetention.name,
+    "clipboardImages" to clipboardImages,
+    "keyPreview" to keyPreview,
     "keyboardHeightPercent" to keyboardHeightPercent,
     "oneHandedMode" to oneHandedMode.name,
 )
@@ -92,6 +102,9 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         showSuggestions = bool("showSuggestions", d.showSuggestions),
         swipeTyping = bool("swipeTyping", d.swipeTyping),
         clipboardHistory = bool("clipboardHistory", d.clipboardHistory),
+        clipboardRetention = enumOf("clipboardRetention", ClipRetention.entries, d.clipboardRetention),
+        clipboardImages = bool("clipboardImages", d.clipboardImages),
+        keyPreview = bool("keyPreview", d.keyPreview),
         keyboardHeightPercent = ((m["keyboardHeightPercent"] as? Int) ?: d.keyboardHeightPercent)
             .coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT),
         oneHandedMode = enumOf("oneHandedMode", OneHandedMode.entries, d.oneHandedMode),

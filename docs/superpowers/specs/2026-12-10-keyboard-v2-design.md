@@ -78,3 +78,18 @@ Bảng thay cho hàng trên cùng + vùng phím, cùng chiều cao để bàn ph
 
 - Logic thuần có unit test: bố cục, từ điển/gợi ý, giải mã vuốt, bảng tạm, emoji gần đây, mã hóa danh sách, ô cài đặt nhanh, cài đặt/ngôn ngữ, Composer.
 - Trên máy ảo: từng bảng, gợi ý "hel"→"hello", vuốt bằng `adb shell input motionevent`, kéo phím cách, AZERTY/Dvorak, một tay, chiều cao, xoay ngang. Giọng nói chỉ kiểm được giao diện và luồng quyền (máy ảo không có micro thật).
+
+## Bổ sung đợt 2 (Chiến yêu cầu 2026-12-10)
+
+**Hoãn lại:** gợi ý từ tiếng Anh, từ điển, gõ vuốt (swipe). Mã `suggest/` và `gesture/` đã viết giữ nguyên nhưng KHÔNG nối vào service; ẩn hai công tắc này khỏi màn Cài đặt; không có thanh gợi ý.
+
+**Thêm mới:**
+1. **Phím Enter theo ngữ cảnh**: đọc `imeOptions` của ô nhập. Hành động Tìm kiếm/Gửi/Đi/Tiếp/Xong thì phím Enter đổi biểu tượng và gọi `performEditorAction`, không xuống dòng. Ô nhiều dòng hoặc `IME_FLAG_NO_ENTER_ACTION` thì xuống dòng.
+2. **Giữ Backspace**: xoá lặp từng ký tự, giữ lâu hơn (sau 10 lần lặp) thì xoá theo từ.
+3. **Bấm đúp Shift = Caps Lock** (đúp trong 350 ms; bấm Shift lần nữa để tắt; có dấu hiệu nhìn thấy).
+4. **Bong bóng phóng to phím** khi chạm (chỉ phím chữ/ký tự), tắt được trong Cài đặt (`keyPreview`, mặc định bật).
+5. **Theme cơ bản**: thêm theme phẳng đơn giản (Sáng, Tối, Xanh dương, Hồng, Xanh lá, Be) ngoài các theme hiệu ứng; app (Home/Cài đặt) theo sáng/tối của hệ thống.
+6. **Bảng tạm theo ảnh mẫu** (tiêu đề "Bảng tạm", mỗi dòng có nút ghim và thùng rác, nút ghim ở góc phải tiêu đề lọc mục đã ghim):
+   - Thời gian lưu mục chưa ghim cấu hình được: 15 phút / **1 giờ (mặc định)** / 1 ngày / 1 tuần. Mục đã ghim không hết hạn. Hết hạn thì xoá cả tệp ảnh.
+   - Có lưu ảnh hay không cấu hình được (`clipboardImages`, mặc định bật). Ảnh chép vào thư mục riêng của app, tối đa 10 ảnh; chạm ảnh thì chèn bằng `commitContent` nếu ô nhập hỗ trợ, nếu không thì đặt lại vào clipboard hệ thống và báo "Dán thủ công".
+   - Mục chưa ghim giờ cũng được lưu xuống đĩa (kèm thời điểm) để thời gian lưu có nghĩa qua các lần tắt bật. Mục nhạy cảm (Android 13+) vẫn bỏ qua.
