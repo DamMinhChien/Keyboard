@@ -31,6 +31,7 @@ class ThemesTest {
             setOf(
                 "basic_light", "basic_dark", "basic_blue", "basic_pink", "basic_green", "basic_beige",
                 "black", "white", "midnight_rgb", "rgb_circle", "cyber_glow", "rgb_smoke", "frost_ice", "rgb_ninja",
+                "dracula", "nord", "gruvbox", "solarized_light", "amoled", "sakura", "sunset", "ocean",
             ),
             ids,
         )
