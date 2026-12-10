@@ -45,7 +45,8 @@ final class AppModel: ObservableObject {
         let prefix = Bundle.main.bundleIdentifier ?? "com.damminhchien.keyboard"
         keyboardAdded = UITextInputMode.activeInputModes.contains { mode in
             // "identifier" không có trong API công khai nhưng đọc được qua KVC; chỉ dùng để gợi ý trạng thái.
-            guard let id = mode.value(forKey: "identifier") as? String else { return false }
+            guard mode.responds(to: Selector(("identifier"))),
+                  let id = mode.value(forKey: "identifier") as? String else { return false }
             return id.hasPrefix(prefix)
         }
         fullAccess = store.extensionHasFullAccess
