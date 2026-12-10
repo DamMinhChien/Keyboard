@@ -12,7 +12,7 @@
 ## Lệnh thường dùng
 
 - Build debug: `./gradlew :androidApp:assembleDebug`
-- Test: `./gradlew :shared:testDebugUnitTest`
+- Test: `./gradlew :core:testDebugUnitTest`
 - Chưa có CI → xanh ở máy là bằng chứng duy nhất; báo rõ phần chưa kiểm.
 
 ## Tham chiếu nhanh bằng CGC (CodeGraphContext)

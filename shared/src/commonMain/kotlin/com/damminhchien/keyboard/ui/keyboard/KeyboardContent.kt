@@ -410,7 +410,7 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
             KeySpec(
                 label = d.text ?: if (d.icon == EnterIcon.SEARCH) "Tìm kiếm" else "Gửi",
                 action = KeyAction.Enter, weight = 1.5f, function = true,
-                fontSize = if (d.text != null && d.text.length > 1) 16 else 22,
+                fontSize = if ((d.text?.length ?: 0) > 1) 16 else 22,
                 icon = d.icon,
             )
         }

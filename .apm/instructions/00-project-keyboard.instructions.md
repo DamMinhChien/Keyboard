@@ -16,7 +16,7 @@ description: Thông tin riêng dự án Keyboard - stack, cấu trúc, CodeGraph
 
 ## Verify
 - Build: `./gradlew :androidApp:assembleDebug`
-- Test: `./gradlew :shared:testDebugUnitTest :androidApp:testDebugUnitTest`.
+- Test: `./gradlew :core:testDebugUnitTest :androidApp:testDebugUnitTest`.
 - Chưa có CI → xanh ở máy là bằng chứng duy nhất; báo rõ phần chưa kiểm.
 
 ## Commit

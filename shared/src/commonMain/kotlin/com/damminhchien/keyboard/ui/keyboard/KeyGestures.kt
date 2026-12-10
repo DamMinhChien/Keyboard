@@ -16,13 +16,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-/** Đổi quãng kéo tích luỹ [accumulated] (px) thành số bước ký tự (cắt về 0) và phần dư. */
-fun dragSteps(accumulated: Float, stepPx: Float): Pair<Int, Float> {
-    if (stepPx <= 0f) return 0 to accumulated
-    val steps = (accumulated / stepPx).toInt()
-    return steps to (accumulated - steps * stepPx)
-}
-
 /**
  * Chạm thường: [onTap] khi nhả trước [longPressMillis]. Giữ đủ lâu thì gọi [onLongPressArmed] (để đổi bong bóng),
  * rồi [onLongPress] ngay ([commitOnRelease] = false) hoặc khi thả tay ([commitOnRelease] = true, kéo ra ngoài phím thì huỷ).
