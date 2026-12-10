@@ -109,7 +109,7 @@ fun HomeScreen(selectedThemeId: String, recentThemeIds: List<String>, onSelectTh
                     )
                 }
             }
-            items(shown, key = { it.id }) { theme ->
+            items(shown, key = { it.id }, contentType = { "theme" }) { theme ->
                 ThemeCard(theme, theme.id == selectedThemeId) { onSelectTheme(theme.id) }
             }
         }
