@@ -1,5 +1,11 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,7 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -77,14 +82,10 @@ fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
         TypingTestField(Modifier.padding(bottom = 16.dp))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             items(ThemeCategory.entries) { c ->
-                FilterChip(
-                    selected = c == category,
-                    onClick = { category = c },
-                    label = { Text(CategoryLabels.getValue(c), maxLines = 1) },
-                )
+                CategoryTab(CategoryLabels.getValue(c), c == category) { category = c }
             }
         }
         LazyVerticalGrid(
@@ -155,5 +156,30 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
             color = if (selected) colors.primary else colors.onSurface,
             modifier = Modifier.padding(start = 4.dp, top = 8.dp),
         )
+    }
+}
+
+/** Tab chữ tối giản: mục đang chọn đậm, đổi màu và có gạch chân ngắn trượt ra dưới chữ. */
+@Composable
+private fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val textColor by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "tabText")
+    val underline by animateDpAsState(if (selected) 24.dp else 0.dp, label = "tabUnderline")
+    Column(
+        Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            label,
+            color = textColor,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.width(underline).height(3.dp).clip(RoundedCornerShape(2.dp)).background(colors.primary))
     }
 }
