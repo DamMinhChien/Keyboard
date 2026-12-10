@@ -167,11 +167,11 @@ enum Telex {
         }
 
         // GIAI ĐOẠN 3: đặt dấu thanh.
-        guard let tone = tone else { return String(output) }
+        guard let toneMark = tone else { return String(output) }
 
         // Ca "gija" -> "gịa".
         if String(lower) == "gija" {
-            if output.count > 1 { output[1] = tone.map[output[1]] ?? output[1] }
+            if output.count > 1 { output[1] = toneMark.map[output[1]] ?? output[1] }
             return String(output)
         }
 
@@ -187,7 +187,7 @@ enum Telex {
 
         let pos = VietCommon.getToneMarkPosition(output, firstVowelIndex: firstVowelIndex, vowelCount: vowelCount)
         if pos < 0 || pos >= output.count { return String(output) }
-        output[pos] = tone.map[output[pos]] ?? output[pos]
+        output[pos] = toneMark.map[output[pos]] ?? output[pos]
 
         return String(output)
     }

@@ -113,11 +113,11 @@ enum VNI {
         }
 
         // GIAI ĐOẠN 3: đặt dấu thanh.
-        guard let tone = tone else { return String(output) }
+        guard let toneMark = tone else { return String(output) }
 
         // Ca "gi5a" -> "gịa".
         if String(lower) == "gi5a" {
-            if output.count > 1 { output[1] = tone.map[output[1]] ?? output[1] }
+            if output.count > 1 { output[1] = toneMark.map[output[1]] ?? output[1] }
             return String(output)
         }
 
@@ -129,7 +129,7 @@ enum VNI {
             output, firstVowelIndex: lowercaseInitial.count, vowelCount: lowercaseVowel.count
         )
         if pos < 0 || pos >= output.count { return String(output) }
-        output[pos] = tone.map[output[pos]] ?? output[pos]
+        output[pos] = toneMark.map[output[pos]] ?? output[pos]
 
         return String(output)
     }

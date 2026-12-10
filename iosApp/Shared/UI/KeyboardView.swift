@@ -155,7 +155,7 @@ private struct ToolbarView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(ToolbarItem.allCases, id: \.self) { item in
+            ForEach(KeyboardToolbarItem.allCases, id: \.self) { item in
                 let active = item == .oneHanded && ui.settings.oneHandedMode != .off
                 Button { onAction(item.action) } label: {
                     Image(systemName: item.symbol)

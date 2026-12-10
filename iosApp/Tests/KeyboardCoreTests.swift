@@ -77,11 +77,17 @@ final class KeyboardStateTests: XCTestCase {
 
 final class LayoutsTests: XCTestCase {
     private func chars(_ row: [Key]) -> String {
-        String(row.compactMap { if case .letter(let c, _) = $0 { return c } else { return nil } })
+        String(row.compactMap { key -> Character? in
+            if case .letter(let c, _) = key { return c }
+            return nil
+        })
     }
 
     private func hints(_ row: [Key]) -> String {
-        String(row.compactMap { if case .letter(_, let h) = $0 { return h } else { return nil } })
+        String(row.compactMap { key -> Character? in
+            if case .letter(_, let h) = key { return h }
+            return nil
+        })
     }
 
     func testEveryLayoutHasFourRowsAndAllLettersOnce() {

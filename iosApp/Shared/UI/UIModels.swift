@@ -63,7 +63,7 @@ struct KeyboardUiState {
 }
 
 /// Sáu ô của thanh công cụ, từ trái sang phải.
-enum ToolbarItem: CaseIterable {
+enum KeyboardToolbarItem: CaseIterable {
     case settings, edit, clipboard, oneHanded, emoji, themes
 
     var symbol: String {
