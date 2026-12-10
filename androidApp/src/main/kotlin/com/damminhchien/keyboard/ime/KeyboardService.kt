@@ -1,0 +1,179 @@
+package com.damminhchien.keyboard.ime
+
+import android.content.Intent
+import android.inputmethodservice.InputMethodService
+import android.text.InputType
+import android.view.KeyEvent
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.savedstate.SavedStateRegistry
+import androidx.savedstate.SavedStateRegistryController
+import androidx.savedstate.SavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.damminhchien.keyboard.MainActivity
+import com.damminhchien.keyboard.keyboard.KeyboardPage
+import com.damminhchien.keyboard.keyboard.KeyboardState
+import com.damminhchien.keyboard.settings.PrefsSettingsStore
+import com.damminhchien.keyboard.settings.SettingsStore
+import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.ui.keyboard.KeyAction
+import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
+
+class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistryOwner {
+    private val lifecycleRegistry = LifecycleRegistry(this)
+    private val savedStateController = SavedStateRegistryController.create(this)
+    override val lifecycle: Lifecycle get() = lifecycleRegistry
+    override val savedStateRegistry: SavedStateRegistry get() = savedStateController.savedStateRegistry
+
+    private lateinit var store: SettingsStore
+    private val composer = Composer(InputMode.TELEX)
+    private var keyboardState by mutableStateOf(KeyboardState())
+    private var composingAllowed by mutableStateOf(true)
+    private var lastShiftTapAt = 0L
+
+    override fun onCreate() {
+        super.onCreate()
+        savedStateController.performAttach()
+        savedStateController.performRestore(null)
+        lifecycleRegistry.currentState = Lifecycle.State.CREATED
+        store = PrefsSettingsStore(this)
+    }
+
+    override fun onCreateInputView(): View {
+        val view = ComposeView(this).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                val settings by store.settings.collectAsState()
+                KeyboardContent(
+                    theme = Themes.byId(settings.themeId),
+                    settings = settings,
+                    state = keyboardState,
+                    inputMode = effectiveMode(settings.inputMode),
+                    onAction = ::handleAction,
+                    applyNavigationBarInsets = true,
+                )
+            }
+        }
+        window.window?.decorView?.let {
+            it.setViewTreeLifecycleOwner(this)
+            it.setViewTreeSavedStateRegistryOwner(this)
+        }
+        lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+        return view
+    }
+
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
+    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+        super.onStartInput(attribute, restarting)
+        composer.clear()
+        val inputType = attribute?.inputType ?: 0
+        composingAllowed = isTextInputWithComposition(inputType)
+        val cls = inputType and InputType.TYPE_MASK_CLASS
+        keyboardState = KeyboardState(
+            page = if (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE) {
+                KeyboardPage.SYMBOLS1
+            } else {
+                KeyboardPage.LETTERS
+            },
+        )
+    }
+
+    override fun onFinishInput() {
+        currentInputConnection?.finishComposingText()
+        composer.clear()
+        super.onFinishInput()
+    }
+
+    override fun onUpdateSelection(
+        oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int,
+        candidatesStart: Int, candidatesEnd: Int,
+    ) {
+        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        // Con trỏ bị dời ra khỏi từ đang gõ: bỏ composing để không chèn chữ sai chỗ.
+        if (composer.isComposing && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
+            composer.clear()
+            currentInputConnection?.finishComposingText()
+        }
+    }
+
+    override fun onDestroy() {
+        lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
+        super.onDestroy()
+    }
+
+    private fun effectiveMode(wanted: InputMode) = if (composingAllowed) wanted else InputMode.ENGLISH
+
+    private fun handleAction(action: KeyAction) {
+        val ic = currentInputConnection ?: return
+        composer.mode = effectiveMode(store.settings.value.inputMode)
+        when (action) {
+            is KeyAction.Char -> typeChar(ic, action.c)
+            KeyAction.Space -> { commitComposing(ic); ic.commitText(" ", 1) }
+            KeyAction.Enter -> { commitComposing(ic); sendEnter(ic) }
+            KeyAction.Backspace -> backspace(ic)
+            KeyAction.Shift -> {
+                val now = System.currentTimeMillis()
+                keyboardState = keyboardState.tapShift(doubleTap = now - lastShiftTapAt < 350)
+                lastShiftTapAt = now
+            }
+            is KeyAction.GoPage -> { commitComposing(ic); keyboardState = keyboardState.withPage(action.page) }
+            KeyAction.ToggleLanguage -> {
+                commitComposing(ic)
+                store.update { it.copy(inputMode = nextMode(it.inputMode)) }
+            }
+            KeyAction.OpenSettings -> startActivity(
+                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+    }
+
+    private fun nextMode(m: InputMode) = when (m) {
+        InputMode.TELEX -> InputMode.VNI
+        InputMode.VNI -> InputMode.ENGLISH
+        InputMode.ENGLISH -> InputMode.TELEX
+    }
+
+    private fun typeChar(ic: InputConnection, c: Char) {
+        if (composer.accepts(c)) {
+            composer.append(c)
+            ic.setComposingText(composer.display, 1)
+        } else {
+            commitComposing(ic)
+            ic.commitText(c.toString(), 1)
+        }
+        if (c.isLetter()) keyboardState = keyboardState.afterLetter()
+    }
+
+    private fun commitComposing(ic: InputConnection) {
+        if (composer.isComposing) ic.commitText(composer.take(), 1)
+    }
+
+    private fun backspace(ic: InputConnection) {
+        if (composer.isComposing) {
+            composer.backspace()
+            if (composer.isComposing) ic.setComposingText(composer.display, 1) else ic.commitText("", 1)
+        } else {
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
+        }
+    }
+
+    private fun sendEnter(ic: InputConnection) {
+        val options = currentInputEditorInfo?.imeOptions ?: 0
+        val action = options and EditorInfo.IME_MASK_ACTION
+        val hasAction = options and EditorInfo.IME_FLAG_NO_ENTER_ACTION == 0 &&
+            action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED
+        if (hasAction) ic.performEditorAction(action) else sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
+    }
+}

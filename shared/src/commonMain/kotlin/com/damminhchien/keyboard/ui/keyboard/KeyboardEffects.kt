@@ -1,0 +1,127 @@
+package com.damminhchien.keyboard.ui.keyboard
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.theme.KeyEffect
+import com.damminhchien.keyboard.theme.KeyShape
+import com.damminhchien.keyboard.theme.KeyboardTheme
+
+/** Màu cầu vồng theo vị trí t trong [0,1) (vòng lặp). */
+internal fun rainbow(t: Float): Color = Color.hsv(((t % 1f) + 1f) % 1f * 360f, 0.85f, 1f)
+
+/** Pha 0..1 chạy liên tục, chỉ tạo hoạt ảnh khi hiệu ứng thật sự cần (tiết kiệm pin). */
+@Composable
+internal fun rememberEffectPhase(effect: KeyEffect): State<Float> {
+    val animated = effect == KeyEffect.RGB_BORDER || effect == KeyEffect.SMOKE
+    return if (animated) {
+        rememberInfiniteTransition(label = "effect").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing), RepeatMode.Restart),
+            label = "phase",
+        )
+    } else {
+        remember { mutableStateOf(0f) }
+    }
+}
+
+internal fun keyShapeFor(theme: KeyboardTheme): Shape = when (theme.keyShape) {
+    KeyShape.FLAT -> RoundedCornerShape(6.dp)
+    KeyShape.ROUNDED -> RoundedCornerShape(8.dp)
+    KeyShape.MECHANICAL -> RoundedCornerShape(6.dp)
+}
+
+/** Nền gradient của theme, kèm khói chuyển động cho theme SMOKE (xấp xỉ, chờ Chiến duyệt). */
+internal fun Modifier.themeBackground(theme: KeyboardTheme, phase: State<Float>): Modifier {
+    val colors = theme.backgroundColors.map { Color(it) }
+    val brush = Brush.verticalGradient(if (colors.size == 1) listOf(colors[0], colors[0]) else colors)
+    val base = this.background(brush)
+    if (theme.effect != KeyEffect.SMOKE || theme.accentColors.isEmpty()) return base
+    return base.drawBehind {
+        val p = phase.value
+        theme.accentColors.forEachIndexed { i, argb ->
+            val center = Offset(
+                x = size.width * ((i * 0.37f + p * (0.6f + i * 0.2f)) % 1f),
+                y = size.height * (0.25f + 0.25f * i),
+            )
+            val radius = size.width * 0.38f
+            drawCircle(
+                brush = Brush.radialGradient(listOf(Color(argb).copy(alpha = 0.35f), Color.Transparent), center, radius),
+                radius = radius,
+                center = center,
+            )
+        }
+    }
+}
+
+internal fun keyTextColorFor(theme: KeyboardTheme, col: Float, function: Boolean): Color {
+    val accents = theme.accentColors
+    return if (theme.effect == KeyEffect.PRESS_BADGE && accents.size > 1 && !function) {
+        Color(accents[(col * accents.size).toInt().coerceIn(0, accents.size - 1)])
+    } else {
+        Color(theme.keyTextColor)
+    }
+}
+
+/** Nền, viền, ánh sáng của một phím theo theme; col là vị trí ngang trong hàng (0..1). */
+internal fun Modifier.themedKey(
+    theme: KeyboardTheme,
+    pressed: Boolean,
+    function: Boolean,
+    col: Float,
+    phase: State<Float>,
+): Modifier {
+    val shape = keyShapeFor(theme)
+    val accents = theme.accentColors
+    val badge = pressed && theme.effect == KeyEffect.PRESS_BADGE && accents.isNotEmpty()
+    val filled = this.clip(shape).let { m ->
+        when {
+            badge -> m.background(Brush.linearGradient(listOf(accents.first(), accents.getOrElse(1) { accents.first() }).map { Color(it) }))
+            pressed -> m.background(Color(theme.keyPressedColor))
+            function -> m.background(Color(theme.functionKeyColor))
+            else -> m.background(Color(theme.keyColor))
+        }
+    }
+    return filled.drawBehind {
+        val corner = CornerRadius(6.dp.toPx())
+        when (theme.effect) {
+            KeyEffect.KEY_GLOW -> if (accents.isNotEmpty()) {
+                val c = Color(accents[(col * accents.size).toInt().coerceIn(0, accents.size - 1)])
+                drawRoundRect(Brush.radialGradient(listOf(c.copy(alpha = 0.22f), Color.Transparent)), cornerRadius = corner)
+                drawRoundRect(c.copy(alpha = 0.9f), cornerRadius = corner, style = Stroke(1.5.dp.toPx()))
+            }
+            KeyEffect.RGB_BORDER ->
+                drawRoundRect(rainbow(col + phase.value), cornerRadius = corner, style = Stroke(2.dp.toPx()))
+            else -> Unit
+        }
+        if (theme.keyShape == KeyShape.MECHANICAL) {
+            // Mép dưới tối tạo cảm giác phím cơ.
+            drawRoundRect(
+                Color.Black.copy(alpha = 0.35f),
+                topLeft = Offset(0f, size.height - 3.dp.toPx()),
+                size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx()),
+                cornerRadius = CornerRadius(3.dp.toPx()),
+            )
+        }
+    }
+}
