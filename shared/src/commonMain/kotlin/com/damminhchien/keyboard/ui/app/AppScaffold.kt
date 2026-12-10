@@ -1,5 +1,15 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -109,14 +119,15 @@ fun AppScaffold(
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
-                // Thanh điều hướng nổi: mục đang chọn nở ra thành viên thuốc có chữ, các mục khác chỉ còn icon.
-                Surface(
-                    modifier = Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
-                    shape = RoundedCornerShape(30.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shadowElevation = 6.dp,
-                ) {
-                    Row(Modifier.padding(6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Thanh dưới kiểu cong: mục đang chọn nổi lên thành vòng tròn có viền sáng, nhãn chữ nằm dưới icon.
+                Box(Modifier.fillMaxWidth()) {
+                    Surface(
+                        modifier = Modifier.matchParentSize().padding(top = NavLift),
+                        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        shadowElevation = 12.dp,
+                    ) {}
+                    Row(Modifier.navigationBarsPadding().fillMaxWidth().height(NavHeight)) {
                         TabItem(HomeTab)
                         TabItem(SettingsTab)
                     }
@@ -141,40 +152,52 @@ fun AppScaffold(
     }
 }
 
+private val NavLift = 24.dp
+private val NavHeight = 90.dp
+private val NavCircle = 56.dp
+
 @Composable
 private fun RowScope.TabItem(tab: Tab) {
     val navigator = LocalTabNavigator.current
     val selected = navigator.current == tab
     val colors = MaterialTheme.colorScheme
-    val spec = tween<Float>(280, easing = FastOutSlowInEasing)
-    val weight by animateFloatAsState(if (selected) 1.7f else 1f, spec, label = "navWeight")
-    val pill by animateColorAsState(if (selected) colors.primaryContainer else Color.Transparent, label = "navPill")
-    val tint by animateColorAsState(if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant, label = "navTint")
-    Row(
+    val lift by animateFloatAsState(if (selected) 1f else 0f, tween(300, easing = FastOutSlowInEasing), label = "navLift")
+    val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")
+    val ring = remember {
+        Brush.sweepGradient(listOf(Color(0xFF00E5FF), Color(0xFFBF5AF2), Color(0xFFFF2DAA), Color(0xFFFFD60A), Color(0xFF00E5FF)))
+    }
+    Column(
         Modifier
-            .weight(weight)
-            .height(52.dp)
-            .clip(RoundedCornerShape(26.dp))
-            .background(pill)
-            .selectable(selected = selected, role = Role.Tab, onClick = { navigator.current = tab })
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+            .weight(1f)
+            .fillMaxHeight()
+            .selectable(selected = selected, role = Role.Tab, onClick = { navigator.current = tab }),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(iconOf(tab, selected), contentDescription = if (selected) null else tab.options.title, tint = tint)
-        AnimatedVisibility(
-            visible = selected,
-            enter = fadeIn(tween(200, delayMillis = 80)) + expandHorizontally(tween(280, easing = FastOutSlowInEasing)),
-            exit = fadeOut(tween(100)) + shrinkHorizontally(tween(200)),
-        ) {
-            Text(
-                tab.options.title,
-                color = tint,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                modifier = Modifier.padding(start = 8.dp),
+        Box(Modifier.size(NavCircle + 4.dp), contentAlignment = Alignment.Center) {
+            if (lift > 0f) {
+                Box(
+                    Modifier
+                        .size(NavCircle)
+                        .graphicsLayer { scaleX = lift; scaleY = lift; alpha = lift }
+                        .shadow(10.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
+                        .background(colors.surface, CircleShape)
+                        .border(2.5.dp, ring, CircleShape),
+                )
+            }
+            Icon(
+                iconOf(tab, selected),
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.offset(y = (10 * (1f - lift)).dp),
             )
         }
+        Text(
+            tab.options.title,
+            color = tint,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 2.dp),
+        )
     }
 }
