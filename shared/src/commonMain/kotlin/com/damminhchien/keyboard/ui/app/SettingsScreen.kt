@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Vibration
@@ -82,6 +83,14 @@ private const val PRIVACY_TEXT =
         "2. Ứng dụng không dùng mạng.\n" +
         "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.\n" +
         "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó."
+
+private val ABOUT_TEXT = listOf(
+    "Bàn phím Android gõ tiếng Việt Telex/VNI và tiếng Anh, có giao diện LED, phông chữ, emoji, " +
+        "sticker, bảng tạm mã hóa và gõ vuốt. Chạy ngoại tuyến, không thu thập nội dung bạn gõ.",
+    "Tác giả: Đàm Minh Chiến",
+    "Giấy phép: MIT, tự do sử dụng, sửa và phát hành lại.",
+    "Bộ gõ tiếng Việt dựa trên VietIME (tenextractor, MIT).",
+).joinToString("\n\n")
 
 /** Bước 5% của thanh trượt chiều cao: 70..130 có 11 điểm dừng ở giữa. */
 private const val HEIGHT_STEP = 5
@@ -229,27 +238,40 @@ private fun VoiceSection() {
 @Composable
 private fun SupportSection() {
     var showPrivacy by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
     Group("HỖ TRỢ")
     SettingsCard {
-        item {
-            Row(
-                Modifier.fillMaxWidth().clickable { showPrivacy = true }.padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RowIcon(Icons.Outlined.PrivacyTip)
-                Text("Chính sách quyền riêng tư", modifier = Modifier.weight(1f).padding(start = 16.dp))
-                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
+        item { LinkRow(Icons.Outlined.PrivacyTip, "Chính sách quyền riêng tư") { showPrivacy = true } }
+        item { LinkRow(Icons.Outlined.Info, "Giới thiệu") { showAbout = true } }
     }
-    if (showPrivacy) {
-        AlertDialog(
-            onDismissRequest = { showPrivacy = false },
-            confirmButton = { TextButton(onClick = { showPrivacy = false }) { Text("Đóng") } },
-            title = { Text("Quyền riêng tư") },
-            text = { Text(PRIVACY_TEXT) },
+    if (showPrivacy) InfoDialog("Quyền riêng tư", PRIVACY_TEXT) { showPrivacy = false }
+    if (showAbout) InfoDialog("Giới thiệu", ABOUT_TEXT) { showAbout = false }
+}
+
+@Composable
+private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RowIcon(icon)
+        Text(label, modifier = Modifier.weight(1f).padding(start = 16.dp))
+        Icon(
+            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+@Composable
+private fun InfoDialog(title: String, text: String, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
+        title = { Text(title) },
+        text = { Text(text) },
+    )
 }
 
 /** Thanh trượt chiều cao: giữ giá trị tạm khi kéo, chỉ lưu khi thả tay. */
