@@ -12,6 +12,7 @@
 ## Lệnh thường dùng
 
 - Build debug: `./gradlew :androidApp:assembleDebug`
+- Phân tích tĩnh: `./gradlew detekt` (detekt + ktlint + compose-rules, cấu hình `config/detekt/detekt.yml`, vi phạm cũ ở `baseline.xml`). Hook `.githooks/pre-commit` tự chạy khi commit có file `.kt`. Dọn vi phạm cũ xong thì `./gradlew detektBaseline`.
 - Test: `./gradlew :core:testDebugUnitTest`
 - Chưa có CI → xanh ở máy là bằng chứng duy nhất; báo rõ phần chưa kiểm.
 

@@ -11,4 +11,19 @@ plugins {
     alias(libs.plugins.kotlinxSerialization) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.room) apply false
+    alias(libs.plugins.detekt)
+}
+
+// Chạy một lần ở gốc cho cả 3 module, không cần type resolution.
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(file("config/detekt/detekt.yml"))
+    baseline = file("config/detekt/baseline.xml")
+    source.setFrom("androidApp/src", "core/src", "shared/src")
+    parallel = true
+}
+
+dependencies {
+    detektPlugins(libs.detekt.ktlint)
+    detektPlugins(libs.compose.rules.detekt)
 }

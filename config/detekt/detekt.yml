@@ -1,0 +1,100 @@
+# Luật bổ sung trên bộ mặc định của detekt (buildUponDefaultConfig = true).
+# Quy ước như vbdt: luật code hiện tại chưa vi phạm thì để error (build đỏ khi có vi phạm mới);
+# vi phạm cũ nằm trong baseline.xml, dọn dần rồi tạo lại baseline.
+
+style:
+  # Code thừa: import, biến, tham số, hàm/thuộc tính private không dùng
+  UnusedImport:
+    active: true
+  UnusedVariable:
+    active: true
+  UnusedParameter:
+    active: true
+  UnusedPrivateFunction:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  MagicNumber:
+    active: true
+    # dp/sp/ms trong UI vẫn bị bắt trừ khi nằm trong hằng số; có sẵn ngoại lệ cho test, hằng số, named argument
+    ignoreNamedArgument: true
+    ignoreEnums: true
+    ignoreRanges: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt', '**/*Preview*.kt']
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  ReturnCount:
+    max: 3
+    excludeGuardClauses: true
+
+naming:
+  FunctionNaming:
+    # @Composable đặt tên PascalCase theo quy ước Compose
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignoreAnnotated: ['Composable']
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+  SwallowedException:
+    active: true
+
+# Định dạng (ktlint). Tắt nhóm "xuống dòng/căn lề kiểu" vì sửa tay hàng trăm chỗ vô ích;
+# giữ lại nhóm có giá trị thật: thụt lề, import, khoảng trắng thừa, dấu phẩy cuối.
+ktlint:
+  NoUnusedImports:
+    active: true
+  ArgumentListWrapping:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  BlankLineBetweenWhenConditions:
+    active: false
+  ChainWrapping:
+    active: false
+  ClassSignature:
+    active: false
+  FunctionLiteral:
+    active: false
+  FunctionNaming:
+    active: false
+  FunctionSignature:
+    active: false
+  MaximumLineLength:
+    active: false
+  MultiLineIfElse:
+    active: false
+  ParameterListWrapping:
+    active: false
+  SpacingBetweenDeclarationsWithAnnotations:
+    active: false
+  SpacingBetweenDeclarationsWithComments:
+    active: false
+  StatementWrapping:
+    active: false
+  StringShouldBeRawString:
+    active: false
+  Wrapping:
+    active: false
+
+# Luật Compose (compose-rules)
+Compose:
+  ModifierMissing:
+    active: true
+  StateParam:
+    active: true
+  MutableStateAutoboxing:
+    active: true
+  MultipleEmitters:
+    active: true

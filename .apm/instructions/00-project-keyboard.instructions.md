@@ -27,3 +27,6 @@ description: Thông tin riêng dự án Keyboard - stack, cấu trúc, CodeGraph
 - `cmdline-tools` (`avdmanager`, `sdkmanager`) ở `%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin`; cần `ANDROID_HOME` trỏ tới SDK khi chạy.
 - Bật: `& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Keyboard_Pixel -no-snapshot-save -no-audio` (chạy nền). Chờ `adb shell getprop sys.boot_completed` = 1.
 - `adb` ở `%LOCALAPPDATA%\Android\Sdk\platform-tools` (chưa có trong PATH). mobile-mcp dùng thiết bị này; chưa có thiết bị trong `adb devices` thì tự bật máy ảo trước khi kiểm UI.
+
+## Bật bàn phím trên máy ảo bằng adb
+- `adb shell ime enable com.damminhchien.keyboard/.ime.KeyboardService` rồi `adb shell ime set com.damminhchien.keyboard/.ime.KeyboardService`. Cài lại APK thì hệ thống có thể trả về bàn phím Google, chạy lại hai lệnh này.

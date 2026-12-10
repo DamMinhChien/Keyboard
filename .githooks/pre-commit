@@ -1,0 +1,6 @@
+#!/bin/sh
+# Chạy detekt trước khi commit nếu có file .kt hoặc cấu hình detekt thay đổi.
+CHANGED=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(kt|kts)$|^config/detekt/|^gradle/libs.versions.toml$')
+[ -z "$CHANGED" ] && exit 0
+echo "pre-commit: chạy detekt..."
+./gradlew detekt -q --console=plain || { echo "detekt có vi phạm mới. Sửa rồi commit lại (xem build/reports/detekt/detekt.html)."; exit 1; }
