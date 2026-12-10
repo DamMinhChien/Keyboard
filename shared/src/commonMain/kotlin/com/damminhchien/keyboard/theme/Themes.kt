@@ -1,0 +1,68 @@
+package com.damminhchien.keyboard.theme
+
+import com.damminhchien.keyboard.theme.ThemeCategory.GRADIENT
+import com.damminhchien.keyboard.theme.ThemeCategory.HOT
+import com.damminhchien.keyboard.theme.ThemeCategory.LED
+import com.damminhchien.keyboard.theme.ThemeCategory.MECHANICAL
+
+object Themes {
+    private const val CLEAR = 0x00000000L
+    private val rainbow = listOf(0xFFFF3B30, 0xFFFF9500, 0xFFFFD60A, 0xFF34C759, 0xFF00E5FF, 0xFF0A84FF, 0xFFBF5AF2)
+
+    val black = KeyboardTheme(
+        id = "black", name = "Black", categories = setOf(HOT, MECHANICAL),
+        backgroundColors = listOf(0xFF2B2B2B), keyColor = 0xFF3F3F3F, keyPressedColor = 0xFF5A5A5A,
+        keyTextColor = 0xFFFFFFFF, functionKeyColor = 0xFF333333, toolbarIconColor = 0xFFB0B0B0,
+        keyShape = KeyShape.ROUNDED, effect = KeyEffect.NONE,
+    )
+    val white = KeyboardTheme(
+        id = "white", name = "White", categories = setOf(HOT, MECHANICAL),
+        backgroundColors = listOf(0xFFF2F2F2), keyColor = 0xFFFFFFFF, keyPressedColor = 0xFFDDDDDD,
+        keyTextColor = 0xFF666666, functionKeyColor = 0xFFD0D0D0, toolbarIconColor = 0xFF888888,
+        keyShape = KeyShape.ROUNDED, effect = KeyEffect.NONE,
+    )
+    val midnightRgb = KeyboardTheme(
+        id = "midnight_rgb", name = "Midnight RGB", categories = setOf(HOT, LED),
+        backgroundColors = listOf(0xFF1E1E1E, 0xFF111111), keyColor = 0xFF2A2A2A, keyPressedColor = 0xFF444444,
+        keyTextColor = 0xFFEEEEEE, functionKeyColor = 0xFF222222, toolbarIconColor = 0xFF9E9E9E,
+        keyShape = KeyShape.MECHANICAL, effect = KeyEffect.KEY_GLOW, accentColors = rainbow,
+    )
+    val rgbCircle = KeyboardTheme(
+        id = "rgb_circle", name = "RGB Circle", categories = setOf(HOT, LED),
+        backgroundColors = listOf(0xFF05030F, 0xFF0A0620), keyColor = CLEAR, keyPressedColor = 0x33FFFFFF,
+        keyTextColor = 0xFF00E5FF, functionKeyColor = CLEAR, toolbarIconColor = 0xFF5A4A9A,
+        keyShape = KeyShape.FLAT, effect = KeyEffect.PRESS_BADGE,
+        accentColors = listOf(0xFFFF2DAA, 0xFF00E5FF, 0xFF8B5CF6),
+    )
+    val cyberGlow = KeyboardTheme(
+        id = "cyber_glow", name = "CyberGlow", categories = setOf(HOT, LED, GRADIENT),
+        backgroundColors = listOf(0xFF0B1030, 0xFF2A0B4A), keyColor = 0xFF1A1A2E, keyPressedColor = 0xFF33335A,
+        keyTextColor = 0xFFFFFFFF, functionKeyColor = 0xFF14142A, toolbarIconColor = 0xFF8A8AC0,
+        keyShape = KeyShape.MECHANICAL, effect = KeyEffect.RGB_BORDER, accentColors = rainbow,
+    )
+    val rgbSmoke = KeyboardTheme(
+        id = "rgb_smoke", name = "RGB Smoke", categories = setOf(HOT, GRADIENT),
+        backgroundColors = listOf(0xFF0A0A0F, 0xFF1B1B2A), keyColor = CLEAR, keyPressedColor = 0x33FFFFFF,
+        keyTextColor = 0xFFFFFFFF, functionKeyColor = CLEAR, toolbarIconColor = 0xFFCCCCCC,
+        keyShape = KeyShape.FLAT, effect = KeyEffect.SMOKE,
+        accentColors = listOf(0xFF00E5FF, 0xFFFF2DAA, 0xFF34C759),
+    )
+    val frostIce = KeyboardTheme(
+        id = "frost_ice", name = "Frost Ice", categories = setOf(HOT, MECHANICAL),
+        backgroundColors = listOf(0xFF9CC9EE, 0xFF6FA8DC), keyColor = 0xFFE8F4FD, keyPressedColor = 0xFFC7E3F7,
+        keyTextColor = 0xFF4A7BA6, functionKeyColor = 0xFF5B97CC, toolbarIconColor = 0xFF2F6193,
+        keyShape = KeyShape.MECHANICAL, effect = KeyEffect.NONE,
+    )
+    val rgbNinja = KeyboardTheme(
+        id = "rgb_ninja", name = "RGB Ninja", categories = setOf(HOT, GRADIENT),
+        backgroundColors = listOf(0xFF050505, 0xFF101820), keyColor = CLEAR, keyPressedColor = 0x3300E5A0,
+        keyTextColor = 0xFF00E5A0, functionKeyColor = CLEAR, toolbarIconColor = 0xFF9E9E9E,
+        keyShape = KeyShape.FLAT, effect = KeyEffect.PRESS_BADGE, accentColors = listOf(0xFF00FF40),
+    )
+
+    val all: List<KeyboardTheme> = listOf(black, white, midnightRgb, rgbCircle, cyberGlow, rgbSmoke, frostIce, rgbNinja)
+    val default: KeyboardTheme = black
+
+    fun byId(id: String): KeyboardTheme = all.firstOrNull { it.id == id } ?: default
+    fun inCategory(c: ThemeCategory): List<KeyboardTheme> = all.filter { c in it.categories }
+}
