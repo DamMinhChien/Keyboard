@@ -39,7 +39,7 @@ Phông chữ, nhãn dán/sticker, GIF, gõ giọng nói, clipboard, bảng đi�
 
 ## Kiến trúc
 - `shared/` (thuần Kotlin, test được): bộ máy Telex (từ VietIME), mô hình bố cục phím, mô hình theme (`KeyboardTheme`: nền, màu phím, màu chữ, bo góc, hiệu ứng), trạng thái gõ (composing text, shift, chế độ số).
-- `androidApp/`: `KeyboardService : InputMethodService`, giao diện bàn phím Compose, app cấu hình (Compose, tab Trang chủ/Cài đặt tự dựng bằng NavigationBar), lưu cài đặt bằng SharedPreferences (`PrefsSettingsStore`). *Đã chốt khi làm:* bỏ Voyager, Koin và multiplatform-settings vì app chỉ có hai màn, service và app cùng tiến trình.
+- `androidApp/`: `KeyboardService : InputMethodService`, giao diện bàn phím Compose, app cấu hình (Compose + Voyager `TabNavigator` cho hai tab, Koin cấp `SettingsStore`), lưu cài đặt bằng multiplatform-settings (`SettingsStoreImpl`; Android dùng `SharedPreferencesSettings`, tên file `keyboard_settings`). *Đã chốt:* giữ Voyager/Koin/multiplatform-settings vì Chiến sẽ mở rộng sau.
 - Service đọc theme và cài đặt từ cùng kho lưu với app, đổi trong app thì bàn phím cập nhật ngay.
 - Gõ tiếng Việt dùng composing text (`setComposingText`/`commitText`), không gửi từng phím thô.
 
