@@ -17,3 +17,8 @@
 
 ## Commit
 - Tiếng Việt, tiền tố Conventional Commits (`feat:`, `fix:`…); hook `.githooks/commit-msg` kiểm tra.
+
+## Máy ảo để chạy thử
+- AVD nhẹ `Keyboard_Pixel` (Android 36.1 Google Play, 2 GB RAM, 2 core), tạo ở `%USERPROFILE%\.android\avd`, không phụ thuộc Android Studio.
+- Bật: `& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Keyboard_Pixel -no-snapshot-save -no-audio` (chạy nền). Chờ `adb shell getprop sys.boot_completed` = 1.
+- `adb` ở `%LOCALAPPDATA%\Android\Sdk\platform-tools` (chưa có trong PATH). mobile-mcp dùng thiết bị này; chưa có thiết bị trong `adb devices` thì tự bật máy ảo trước khi kiểm UI.

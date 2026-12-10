@@ -124,7 +124,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:00baee47caea050da3e45b2a3f39eab65cea7583181c30f8ffc2ed12c6112482
+  content_hash: sha256:9ff48332a90284fd88acb1281d85c9bbac659c976fd580127f0a8a6e8c5133e2
 - kind: project-relative
   target: antigravity
   value: .agents/rules/10-mcp-tu-dong-dung.md
@@ -1717,7 +1717,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7374f46b03711160319694b80722e8e673d6bd49b78b3b890cc514836f2ffcb0
+  content_hash: sha256:9c40b7df3bbbf044b728fab3cc695d2b6d9577a0c2bd85e2eae5a21118043bcf
 - kind: project-relative
   target: claude
   value: .claude/rules/10-mcp-tu-dong-dung.md
@@ -3703,7 +3703,7 @@ local_deployed_files:
 - .codex/agents/researcher.toml
 - .codex/agents/verifier.toml
 local_deployed_file_hashes:
-  .agents/rules/00-project-keyboard.md: sha256:00baee47caea050da3e45b2a3f39eab65cea7583181c30f8ffc2ed12c6112482
+  .agents/rules/00-project-keyboard.md: sha256:9ff48332a90284fd88acb1281d85c9bbac659c976fd580127f0a8a6e8c5133e2
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
@@ -3863,7 +3863,7 @@ local_deployed_file_hashes:
   .claude/agents/impeccable-manual-edit-applier.md: sha256:b2d71ff0df7ed49e06dfc4acfce3d3f7eb48afa68be04763ee8c08354df50a07
   .claude/agents/researcher.md: sha256:85db77434918c50837a7960dc8b4d75f5cc2442fff8eb8e33e9cbcd6a8da4b5a
   .claude/agents/verifier.md: sha256:982a8b100a0ddebd9c39866408de4650d3ec716fe41f6200184546f792aae352
-  .claude/rules/00-project-keyboard.md: sha256:7374f46b03711160319694b80722e8e673d6bd49b78b3b890cc514836f2ffcb0
+  .claude/rules/00-project-keyboard.md: sha256:9c40b7df3bbbf044b728fab3cc695d2b6d9577a0c2bd85e2eae5a21118043bcf
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
