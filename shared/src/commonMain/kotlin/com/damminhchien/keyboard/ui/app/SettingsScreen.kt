@@ -79,11 +79,10 @@ import kotlin.math.roundToInt
 private typealias SettingsChange = ((KeyboardSettings) -> KeyboardSettings) -> Unit
 
 private const val PRIVACY_TEXT =
-    "Bàn phím không thu thập, lưu hay gửi nội dung bạn gõ, và ứng dụng không dùng mạng. " +
-        "Bảng tạm lưu trên máy (kể cả ảnh bạn sao chép, nằm trong thư mục riêng của ứng dụng); " +
-        "mục chưa ghim tự xoá sau thời gian bạn chọn, mục đã ghim được giữ cho tới khi bạn xoá. " +
-        "Khi nhập bằng giọng nói, âm thanh do dịch vụ nhận giọng nói của hệ thống xử lý " +
-        "và có thể được gửi tới nhà cung cấp dịch vụ đó."
+    "1. Không thu thập, không lưu, không gửi nội dung bạn gõ.\n" +
+        "2. Ứng dụng không dùng mạng.\n" +
+        "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.\n" +
+        "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó."
 
 /** Bước 5% của thanh trượt chiều cao: 70..130 có 11 điểm dừng ở giữa. */
 private const val HEIGHT_STEP = 5
