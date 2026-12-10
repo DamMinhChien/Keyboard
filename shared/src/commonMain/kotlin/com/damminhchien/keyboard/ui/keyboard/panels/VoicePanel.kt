@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.Spacing
@@ -95,7 +96,7 @@ private fun MicBubble(theme: KeyboardTheme, level: Float, onClick: (() -> Unit)?
             .then(if (onClick != null) Modifier.clip(CircleShape).clickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.size(MicBubbleSize).scale(bubbleScale).background(accent.copy(alpha = 0.25f), CircleShape))
+        Box(Modifier.size(MicBubbleSize).scale(bubbleScale).background(accent.copy(alpha = Alpha.HALO), CircleShape))
         Icon(
             Icons.Filled.Mic,
             contentDescription = "Micro",

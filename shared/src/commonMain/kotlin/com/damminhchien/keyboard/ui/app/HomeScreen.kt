@@ -60,6 +60,7 @@ import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.theme.ThemeCategory
 import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
@@ -182,7 +183,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
             if (onEdit != null) {
                 Box(
                     Modifier.align(Alignment.TopStart).padding(Spacing.lg).size(ControlSize.badgeLarge)
-                        .clip(CircleShape).background(colors.surface.copy(alpha = 0.9f))
+                        .clip(CircleShape).background(colors.surface.copy(alpha = Alpha.EMPHASIS))
                         .clickable(role = Role.Button, onClick = onEdit)
                         .semantics { contentDescription = "Sửa theme của tôi" },
                     contentAlignment = Alignment.Center,

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.emoji.searchEmoji
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
@@ -102,7 +103,7 @@ internal fun EmojiSearchView(
             ) {
                 Text(
                     query.ifEmpty { "Tìm emoji (gõ không dấu cũng được)" },
-                    color = if (query.isEmpty()) textColor.copy(alpha = 0.55f) else textColor,
+                    color = if (query.isEmpty()) textColor.copy(alpha = Alpha.PLACEHOLDER) else textColor,
                     fontSize = FontSize.xl,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

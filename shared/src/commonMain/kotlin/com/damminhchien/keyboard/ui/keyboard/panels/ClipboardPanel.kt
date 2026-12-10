@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.clipboard.ClipItem
 import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
@@ -101,7 +102,7 @@ fun ClipboardPanel(
         } else if (!historyEnabled) {
             Text(
                 "Lịch sử bảng tạm đang tắt trong Cài đặt",
-                color = textColor.copy(alpha = 0.7f),
+                color = textColor.copy(alpha = Alpha.DIM_TEXT),
                 fontSize = FontSize.sm,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.xs),
@@ -111,7 +112,7 @@ fun ClipboardPanel(
             if (shown.isEmpty()) {
                 Text(
                     if (items.isEmpty()) "Chưa có gì được sao chép" else "Chưa có mục nào được ghim",
-                    color = textColor.copy(alpha = 0.7f),
+                    color = textColor.copy(alpha = Alpha.DIM_TEXT),
                     fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),

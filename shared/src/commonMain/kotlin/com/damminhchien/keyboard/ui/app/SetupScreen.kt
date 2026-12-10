@@ -61,8 +61,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.rainbow
 import kotlin.math.PI
@@ -147,13 +149,13 @@ private fun LedKeyboardHero(modifier: Modifier = Modifier) {
     )
     Box(
         modifier.clip(RoundedCornerShape(Corner.xxxl))
-            .background(Brush.verticalGradient(listOf(Color(0xFF1B1C2B), Color(0xFF0C0D14)))),
+            .background(Brush.verticalGradient(Palette.heroGradient)),
     ) {
         Canvas(Modifier.fillMaxSize().padding(horizontal = Spacing.xl, vertical = Spacing.xxl)) {
             // Quầng sáng phía dưới đổi màu theo pha.
             drawCircle(
                 brush = Brush.radialGradient(
-                    listOf(rainbow(phase).copy(alpha = 0.28f), Color.Transparent),
+                    listOf(rainbow(phase).copy(alpha = Alpha.TINT), Color.Transparent),
                     center = Offset(size.width / 2f, size.height),
                     radius = size.width * 0.6f,
                 ),
@@ -177,8 +179,14 @@ private fun LedKeyboardHero(modifier: Modifier = Modifier) {
                     val hue = c / 12f + r * 0.1f + phase
                     val wave = (sin(2.0 * PI * (phase * 2f - c * 0.09f - r * 0.2f)).toFloat() + 1f) / 2f
                     val color = rainbow(hue)
-                    drawRoundRect(color.copy(alpha = 0.08f + 0.26f * wave), Offset(x, y), Size(keyW, keyH), corner)
-                    drawRoundRect(color.copy(alpha = 0.55f + 0.45f * wave), Offset(x, y), Size(keyW, keyH), corner, stroke)
+                    drawRoundRect(
+                        color.copy(alpha = KEY_FILL_BASE + KEY_FILL_RANGE * wave),
+                        Offset(x, y), Size(keyW, keyH), corner,
+                    )
+                    drawRoundRect(
+                        color.copy(alpha = KEY_STROKE_BASE + KEY_STROKE_RANGE * wave),
+                        Offset(x, y), Size(keyW, keyH), corner, stroke,
+                    )
                 }
             }
             // Phím cách ở hàng cuối.
@@ -187,8 +195,14 @@ private fun LedKeyboardHero(modifier: Modifier = Modifier) {
             val y = rows.size * (keyH + gap)
             val color = rainbow(phase + 0.5f)
             val wave = (sin(2.0 * PI * phase * 2f).toFloat() + 1f) / 2f
-            drawRoundRect(color.copy(alpha = 0.08f + 0.2f * wave), Offset(x, y), Size(spaceW, keyH), corner)
-            drawRoundRect(color.copy(alpha = 0.55f + 0.45f * wave), Offset(x, y), Size(spaceW, keyH), corner, stroke)
+            drawRoundRect(
+                color.copy(alpha = KEY_FILL_BASE + SPACE_FILL_RANGE * wave),
+                Offset(x, y), Size(spaceW, keyH), corner,
+            )
+            drawRoundRect(
+                color.copy(alpha = KEY_STROKE_BASE + KEY_STROKE_RANGE * wave),
+                Offset(x, y), Size(spaceW, keyH), corner, stroke,
+            )
         }
     }
 }
@@ -221,7 +235,7 @@ private fun StepCard(
     )
     val borderColor = when (state) {
         StepState.ACTIVE -> colors.primary.copy(alpha = pulse)
-        StepState.DONE -> colors.primary.copy(alpha = 0.35f)
+        StepState.DONE -> colors.primary.copy(alpha = Alpha.GLOW)
         StepState.LOCKED -> colors.outlineVariant
     }
     Surface(
@@ -299,3 +313,10 @@ private fun StepBadge(number: Int, state: StepState) {
 }
 
 private val HeroHeight = 168.dp
+
+// Độ sáng nền phím minh họa: nền = BASE + RANGE * sóng chạy (0..1); viền cũng theo sóng nhưng đậm hơn.
+private const val KEY_FILL_BASE = 0.08f
+private const val KEY_FILL_RANGE = 0.26f
+private const val SPACE_FILL_RANGE = 0.2f
+private const val KEY_STROKE_BASE = 0.55f
+private const val KEY_STROKE_RANGE = 0.45f

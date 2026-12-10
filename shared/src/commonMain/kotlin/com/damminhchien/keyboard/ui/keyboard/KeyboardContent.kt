@@ -54,6 +54,7 @@ import com.damminhchien.keyboard.keyboard.ShiftState
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.spaceLabel
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
@@ -345,7 +346,7 @@ private fun RowScope.KeyCell(
         if (spec.hint != null) {
             Text(
                 spec.hint.toString(),
-                color = Color(theme.keyTextColor).copy(alpha = 0.6f),
+                color = Color(theme.keyTextColor).copy(alpha = Alpha.MUTED_TEXT),
                 fontSize = FontSize.xxs,
                 modifier = Modifier.align(Alignment.TopEnd).padding(end = Spacing.xs, top = Spacing.xxs),
             )
@@ -354,7 +355,7 @@ private fun RowScope.KeyCell(
             Icon(
                 spec.hintIcon,
                 contentDescription = null,
-                tint = Color(theme.keyTextColor).copy(alpha = 0.6f),
+                tint = Color(theme.keyTextColor).copy(alpha = Alpha.MUTED_TEXT),
                 modifier = Modifier.align(Alignment.TopEnd)
                     .padding(end = Spacing.xs, top = HintTopPadding).size(HintIconSize),
             )

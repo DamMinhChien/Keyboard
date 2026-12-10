@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -18,6 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import com.damminhchien.keyboard.ui.Palette
 import kotlin.math.roundToInt
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -236,15 +238,14 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val minCenter = with(density) { (NavCorner + NavHumpHalfWidth).toPx() }
     val centerX = if (widthPx <= 0f) 0f else (fraction * widthPx).coerceIn(minCenter, widthPx - minCenter)
     val ring = remember {
-        Brush.sweepGradient(listOf(Color(0xFF00E5FF), Color(0xFFBF5AF2), Color(0xFFFF2DAA), Color(0xFFFFD60A), Color(0xFF00E5FF)))
+        Brush.sweepGradient(Palette.brandRing)
     }
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(Modifier.fillMaxWidth().height(NavHeight + bottomInset).onSizeChanged { widthPx = it.width.toFloat() }) {
         Surface(
             modifier = Modifier.matchParentSize(),
             shape = HumpShape(centerX),
-            // Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng.
-            color = if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh,
+            color = navSurface(colors),
             shadowElevation = 16.dp,
         ) {}
         Row(Modifier.matchParentSize().padding(top = NavHump, bottom = bottomInset)) {
@@ -280,7 +281,7 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                     .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), Spacing.xs.roundToPx()) }
                     .size(NavCircle)
                     .shadow(NavCircleShadow, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
-                    .background(if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh, CircleShape)
+                    .background(navSurface(colors), CircleShape)
                     .border(NavCircleRing, ring, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -294,3 +295,13 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
 
 private val NavCircleShadow = 10.dp
 private val NavCircleRing = 2.5.dp
+
+private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
+
+/** Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng. */
+private fun navSurface(colors: ColorScheme): Color =
+    if (colors.background.luminance() > LIGHT_BACKGROUND_LUMINANCE) {
+        Palette.navSurfaceLight
+    } else {
+        colors.surfaceContainerHigh
+    }

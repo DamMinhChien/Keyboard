@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
@@ -84,12 +85,12 @@ private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modif
     val shape = RoundedCornerShape(Corner.md)
     // Ô đang bật: nền ngả màu nhấn, viền màu nhấn, chữ đậm. Ô đang tắt: nền phím thường, icon và chữ mờ hơn.
     val keyColor = Color(theme.keyColor)
-    val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor).copy(alpha = 0.7f)
-    val textColor = if (tile.active) accent else Color(theme.keyTextColor).copy(alpha = 0.75f)
+    val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor).copy(alpha = Alpha.DIM_TEXT)
+    val textColor = if (tile.active) accent else Color(theme.keyTextColor).copy(alpha = Alpha.SECONDARY_TEXT)
     Column(
         modifier
             .clip(shape)
-            .background(if (tile.active) accent.copy(alpha = 0.28f).compositeOver(keyColor) else keyColor)
+            .background(if (tile.active) accent.copy(alpha = Alpha.TINT).compositeOver(keyColor) else keyColor)
             .then(if (tile.active) Modifier.border(BorderWidth.medium, accent, shape) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = Spacing.xs),

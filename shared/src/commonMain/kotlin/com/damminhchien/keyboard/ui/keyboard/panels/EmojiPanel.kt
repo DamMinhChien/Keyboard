@@ -45,10 +45,12 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.emoji.EmojiCategory
 import com.damminhchien.keyboard.emoji.EmojiData
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
@@ -121,7 +123,7 @@ fun EmojiPanel(
             } else if (items.isEmpty()) {
                 Text(
                     "Emoji bạn dùng gần đây sẽ hiện ở đây",
-                    color = textColor.copy(alpha = 0.7f),
+                    color = textColor.copy(alpha = Alpha.DIM_TEXT),
                     fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),
@@ -260,7 +262,7 @@ private fun CategoryTab(cat: EmojiCategory, active: Boolean, theme: KeyboardThem
             Text(
                 cat.tabGlyph(),
                 fontSize = FontSize.heading,
-                color = if (active) accent else Color(theme.keyTextColor).copy(alpha = 0.75f),
+                color = if (active) accent else Color(theme.keyTextColor).copy(alpha = Alpha.SECONDARY_TEXT),
                 maxLines = 1,
             )
         }
@@ -301,7 +303,7 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
         ) {
             Text(
                 notice ?: if (deleting) "Chạm ảnh để xóa" else "Chạm ảnh để gửi",
-                color = textColor.copy(alpha = 0.7f),
+                color = textColor.copy(alpha = Alpha.DIM_TEXT),
                 fontSize = FontSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -336,17 +338,15 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
                         Box(
                             Modifier.align(Alignment.TopEnd).size(DeleteBadgeSize)
                                 .clip(RoundedCornerShape(DeleteBadgeSize / 2))
-                                .background(Color(DELETE_BADGE)),
+                                .background(Palette.danger),
                             contentAlignment = Alignment.Center,
-                        ) { Text("✕", color = Color.White, fontSize = FontSize.sm) }
+                        ) { Text("✕", color = Palette.onDanger, fontSize = FontSize.sm) }
                     }
                 }
             }
         }
     }
 }
-
-private const val DELETE_BADGE = 0xFFE53935
 
 private val SearchBarHeight = 32.dp
 private val SearchBarPadding = 10.dp

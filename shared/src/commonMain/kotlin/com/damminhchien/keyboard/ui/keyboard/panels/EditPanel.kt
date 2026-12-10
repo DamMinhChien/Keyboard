@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.Spacing
@@ -60,7 +61,7 @@ fun EditPanel(
     onAction: (KeyAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val selectBackground = if (selecting) theme.accentColor().copy(alpha = 0.35f) else Color(theme.keyColor)
+    val selectBackground = if (selecting) theme.accentColor().copy(alpha = Alpha.GLOW) else Color(theme.keyColor)
     Column(modifier.fillMaxWidth().height(height)) {
         PanelHeader(title = "Sửa văn bản", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
         Row(Modifier.fillMaxWidth().weight(3f).padding(horizontal = Spacing.xxs)) {

@@ -22,9 +22,10 @@ style:
     ignoreRanges: true
     # Bắt cả `16.dp`, `14.sp`: kích thước phải lấy từ ui/Dimens.kt (Spacing, Corner, IconSize, FontSize...)
     ignoreExtensionFunctions: false
+    # Màu và độ trong suốt cũng vậy: lấy từ ui/Palette.kt (Palette, Alpha), không viết `Color(0xFF...)`, `alpha = 0.6f` trần
     # Hằng số có tên (private val NavHeight = 92.dp) là cách đúng để đặt kích thước riêng của một màn
     ignorePropertyDeclaration: true
-    excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt', '**/*Preview*.kt', '**/ui/Dimens.kt']
+    excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt', '**/*Preview*.kt', '**/ui/Dimens.kt', '**/ui/Palette.kt']
   MaxLineLength:
     active: true
     maxLineLength: 120

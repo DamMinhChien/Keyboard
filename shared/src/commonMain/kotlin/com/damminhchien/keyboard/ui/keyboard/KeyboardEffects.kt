@@ -30,8 +30,10 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyEffect
 import com.damminhchien.keyboard.theme.KeyShape
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Palette
 
 /** Màu cầu vồng theo vị trí t trong [0,1) (vòng lặp). */
 internal fun rainbow(t: Float): Color = Color.hsv(((t % 1f) + 1f) % 1f * 360f, 0.85f, 1f)
@@ -75,7 +77,7 @@ internal fun Modifier.themeBackground(theme: KeyboardTheme, phase: State<Float>)
         val dim = theme.backgroundDim
         return base.drawBehind {
             drawCoverImage(image)
-            if (dim > 0f) drawRect(Color.Black.copy(alpha = dim))
+            if (dim > 0f) drawRect(Palette.scrim.copy(alpha = dim))
         }
     }
     if (theme.effect != KeyEffect.SMOKE || theme.accentColors.isEmpty()) return base
@@ -88,7 +90,9 @@ internal fun Modifier.themeBackground(theme: KeyboardTheme, phase: State<Float>)
             )
             val radius = size.width * 0.38f
             drawCircle(
-                brush = Brush.radialGradient(listOf(Color(argb).copy(alpha = 0.35f), Color.Transparent), center, radius),
+                brush = Brush.radialGradient(
+                    listOf(Color(argb).copy(alpha = Alpha.GLOW), Color.Transparent), center, radius,
+                ),
                 radius = radius,
                 center = center,
             )
@@ -142,8 +146,15 @@ internal fun Modifier.themedKey(
         when (theme.effect) {
             KeyEffect.KEY_GLOW -> if (accents.isNotEmpty()) {
                 val c = Color(accents[(col * accents.size).toInt().coerceIn(0, accents.size - 1)])
-                drawRoundRect(Brush.radialGradient(listOf(c.copy(alpha = 0.22f), Color.Transparent)), cornerRadius = corner)
-                drawRoundRect(c.copy(alpha = 0.9f), cornerRadius = corner, style = Stroke(BorderWidth.medium.toPx()))
+                drawRoundRect(
+                    Brush.radialGradient(listOf(c.copy(alpha = Alpha.HALO), Color.Transparent)),
+                    cornerRadius = corner,
+                )
+                drawRoundRect(
+                    c.copy(alpha = Alpha.EMPHASIS),
+                    cornerRadius = corner,
+                    style = Stroke(BorderWidth.medium.toPx()),
+                )
             }
             KeyEffect.RGB_BORDER ->
                 drawRoundRect(rainbow(col + phase.value), cornerRadius = corner, style = Stroke(2.dp.toPx()))
@@ -152,7 +163,7 @@ internal fun Modifier.themedKey(
         if (theme.keyShape == KeyShape.MECHANICAL) {
             // Mép dưới tối tạo cảm giác phím cơ.
             drawRoundRect(
-                Color.Black.copy(alpha = 0.35f),
+                Palette.scrim.copy(alpha = Alpha.GLOW),
                 topLeft = Offset(0f, size.height - BorderWidth.thick.toPx()),
                 size = androidx.compose.ui.geometry.Size(size.width, BorderWidth.thick.toPx()),
                 cornerRadius = CornerRadius(BorderWidth.thick.toPx()),

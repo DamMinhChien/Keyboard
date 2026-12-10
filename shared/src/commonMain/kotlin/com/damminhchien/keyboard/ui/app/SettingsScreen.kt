@@ -75,6 +75,7 @@ import com.damminhchien.keyboard.settings.MIN_LONG_PRESS_MILLIS
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.withLanguagesEnabled
 import com.damminhchien.keyboard.settings.withVietnameseMethod
+import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.IconSize
@@ -464,7 +465,7 @@ private fun SettingsCard(title: String, build: CardItems.() -> Unit) {
                     if (index > 0) {
                         HorizontalDivider(
                             modifier = Modifier.padding(start = 72.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = Alpha.MUTED_TEXT),
                         )
                     }
                     content()

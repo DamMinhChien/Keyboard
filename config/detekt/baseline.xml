@@ -67,7 +67,6 @@
     <ID>LoopWithTooManyJumpStatements:Telex.kt:Telex$for</ID>
     <ID>LoopWithTooManyJumpStatements:VNI.kt:VNI$for</ID>
     <ID>LoopWithTooManyJumpStatements:WordListParser.kt:for</ID>
-    <ID>MagicNumber:AppScaffold.kt:0.5f</ID>
     <ID>MagicNumber:ClipImageCrypto.kt:3</ID>
     <ID>MagicNumber:ClipboardCodec.kt:ClipboardCodec$4</ID>
     <ID>MagicNumber:ColorMath.kt:0x00FFFFFFL</ID>
@@ -109,8 +108,6 @@
     <ID>MagicNumber:QuickSettingsPanel.kt:4</ID>
     <ID>MagicNumber:SecretBox.kt:SecretBox$8</ID>
     <ID>MagicNumber:SetupScreen.kt:0.6f</ID>
-    <ID>MagicNumber:SetupScreen.kt:0xFF0C0D14</ID>
-    <ID>MagicNumber:SetupScreen.kt:0xFF1B1C2B</ID>
     <ID>MagicNumber:SetupScreen.kt:3</ID>
     <ID>MagicNumber:SetupScreen.kt:450</ID>
     <ID>MagicNumber:SetupScreen.kt:5</ID>
@@ -123,9 +120,7 @@
     <ID>MagicNumber:VoiceInput.kt:12f</ID>
     <ID>MatchingDeclarationName:EnterKey.kt:EnterKind</ID>
     <ID>MatchingDeclarationName:KeyPreview.kt:KeyPreviewState</ID>
-    <ID>MaxLineLength:AppScaffold.kt:.</ID>
     <ID>MaxLineLength:AppScaffold.kt:// Mỗi màn tự chừa thanh trạng thái, thanh dưới tự chừa thanh điều hướng: không để Scaffold cộng thêm lần nữa.</ID>
-    <ID>MaxLineLength:AppScaffold.kt:Brush.sweepGradient(listOf(Color(0xFF00E5FF), Color(0xFFBF5AF2), Color(0xFFFF2DAA), Color(0xFFFFD60A), Color(0xFF00E5FF)))</ID>
     <ID>MaxLineLength:AppScaffold.kt:val fraction by animateFloatAsState((index + 0.5f) / tabs.size, tween(340, easing = FastOutSlowInEasing), label = "navHump")</ID>
     <ID>MaxLineLength:AppScaffold.kt:val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")</ID>
     <ID>MaxLineLength:BackgroundImageStore.kt:BackgroundImageStore$return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(degrees) }, true)</ID>
@@ -169,8 +164,6 @@
     <ID>MaxLineLength:KeyboardContent.kt:label = ui.inputMode.spaceLabel()</ID>
     <ID>MaxLineLength:KeyboardContent.kt:val textColor = if (spec.highlighted) Color(theme.functionKeyColor) else keyTextColorFor(theme, col, spec.function)</ID>
     <ID>MaxLineLength:KeyboardEffects.kt:badge -&gt; m.background(Brush.linearGradient(listOf(accents.first(), accents.getOrElse(1) { accents.first() }).map { Color(it) }))</ID>
-    <ID>MaxLineLength:KeyboardEffects.kt:brush = Brush.radialGradient(listOf(Color(argb).copy(alpha = 0.35f), Color.Transparent), center, radius)</ID>
-    <ID>MaxLineLength:KeyboardEffects.kt:drawRoundRect(Brush.radialGradient(listOf(c.copy(alpha = 0.22f), Color.Transparent)), cornerRadius = corner)</ID>
     <ID>MaxLineLength:KeyboardService.kt:KeyboardService$am.playSoundEffect(if (action == KeyAction.Space) AudioManager.FX_KEYPRESS_SPACEBAR else AudioManager.FX_KEYPRESS_STANDARD)</ID>
     <ID>MaxLineLength:KeyboardService.kt:KeyboardService$koin.get&lt;Settings&gt;(org.koin.core.qualifier.named(com.damminhchien.keyboard.KeyboardApplication.PANEL_STORE))</ID>
     <ID>MaxLineLength:KeyboardService.kt:KeyboardService$val cursor = ic.getExtractedText(ExtractedTextRequest(), 0)?.let { it.startOffset + it.selectionStart } ?: return false</ID>
@@ -205,7 +198,6 @@
     <ID>MaxLineLength:SettingsScreen.kt:private</ID>
     <ID>MaxLineLength:SettingsStoreImplTest.kt:SettingsStoreImplTest$it.copy(clipboardRetention = com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, clipboardImages = false, keyPreview = false)</ID>
     <ID>MaxLineLength:SetupScreen.kt:(scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn())</ID>
-    <ID>MaxLineLength:SetupScreen.kt:drawRoundRect(color.copy(alpha = 0.55f + 0.45f * wave), Offset(x, y), Size(keyW, keyH), corner, stroke)</ID>
     <ID>MaxLineLength:Telex.kt:Telex$// if a syllable has a weird initial (like 'cl' in 'clown') that we are sure does not belong to Vietnamese,</ID>
     <ID>MaxLineLength:Telex.kt:Telex$if</ID>
     <ID>MaxLineLength:TypingHelpersTest.kt:TypingHelpersTest$@Test fun moveLeftLimitedByTextBefore</ID>

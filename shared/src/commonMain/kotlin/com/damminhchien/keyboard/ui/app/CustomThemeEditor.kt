@@ -51,6 +51,7 @@ import com.damminhchien.keyboard.theme.hsvToArgb
 import com.damminhchien.keyboard.theme.toTheme
 import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
 import kotlin.math.roundToInt
 
@@ -58,11 +59,6 @@ import kotlin.math.roundToInt
 private enum class ColorTarget(val label: String) {
     BACKGROUND("Nền"), BACKGROUND_2("Nền 2"), KEY("Phím"), TEXT("Chữ phím"),
 }
-
-private val SWATCHES = listOf(
-    0xFF000000L, 0xFF2B2B2B, 0xFF616161, 0xFFFFFFFF, 0xFFF2F2F2, 0xFFE53935, 0xFFFF7043, 0xFFFFB300,
-    0xFF43A047, 0xFF00ACC1, 0xFF1E88E5, 0xFF3949AB, 0xFF8E24AA, 0xFFD81B60, 0xFF6D4C41, 0xFFF8BBD0,
-)
 
 /** Màn tạo hoặc sửa theme tự tạo: xem trước ngay, chọn nền (màu, chuyển màu, ảnh), màu phím và chữ. */
 @Composable
@@ -158,7 +154,7 @@ internal fun CustomThemeEditor(
                         .padding(horizontal = Spacing.xxl, vertical = Spacing.md),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
                 ) {
-                    SWATCHES.forEach { argb ->
+                    Palette.swatches.forEach { argb ->
                         ColorDot(argb, 34, selected = draft.colorOf(target) == argb) {
                             hsv = argbToHsv(argb)
                             setColor(argb)
