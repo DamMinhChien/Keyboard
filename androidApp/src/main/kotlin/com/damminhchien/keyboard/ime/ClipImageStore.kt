@@ -69,9 +69,16 @@ fun thumbnailSampleSize(width: Int, height: Int, target: Int): Int {
 
 private const val TAG = "ClipImage"
 
+/** Giữ bản giải mã tạm khi dán ảnh trong 10 phút (app đích có thể đọc chậm). */
+private const val PASTE_KEEP_MS = 10L * 60 * 1000
+
 /** Kho tệp ảnh của bảng tạm: `filesDir/clips/<uuid>.<đuôi>`, thư mục riêng của app. */
-class ClipImageStore(private val context: Context) {
+class ClipImageStore(private val context: Context, private val box: SecretBox) {
+    /** Tệp ảnh đã mã hóa, không chia sẻ cho app khác. */
     val dir: File by lazy { File(context.filesDir, "clips").also { it.mkdirs() } }
+
+    /** Bản giải mã tạm để app đích đọc khi dán; tự xoá sau [PASTE_KEEP_MS]. */
+    private val pasteDir: File by lazy { File(context.cacheDir, "paste").also { it.mkdirs() } }
 
     /** Tệp ứng với [fileUri]; null nếu URI không đúng dạng của app. */
     fun fileFor(fileUri: String): File? = clipFileName(fileUri)?.let { File(dir, it) }
@@ -108,7 +115,9 @@ class ClipImageStore(private val context: Context) {
         }
         val file = File(dir, "${UUID.randomUUID()}.$ext")
         return try {
-            val ok = input.use { i -> file.outputStream().use { o -> copyLimited(i, o, MAX_CLIP_IMAGE_BYTES) } }
+            val ok = input.use { i ->
+                writeEncryptedImage(i, file.outputStream(), box, shouldGzipImage(ext), MAX_CLIP_IMAGE_BYTES)
+            }
             if (ok) Uri.fromFile(file).toString() else { file.delete(); null }
         } catch (e: IOException) {
             Log.w(TAG, "không chép được ảnh: IOException")
@@ -117,6 +126,73 @@ class ClipImageStore(private val context: Context) {
             Log.w(TAG, "không chép được ảnh: " + e.javaClass.simpleName)
             file.delete(); null
         }
+    }
+
+    /** Nội dung ảnh gốc đã giải mã; null nếu tệp mất, hỏng hoặc không giải mã được. Chạy ngoài luồng chính. */
+    fun readBytes(fileUri: String): ByteArray? {
+        val file = fileFor(fileUri)?.takeIf { it.isFile } ?: return null
+        return try {
+            file.inputStream().use { raw ->
+                openStoredImage(raw, box)?.use { it.readBytes() }
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "không giải mã được ảnh: IOException")
+            null
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "không giải mã được ảnh: " + e.javaClass.simpleName)
+            null
+        }
+    }
+
+    /**
+     * Giải mã ảnh ra một tệp tạm trong `cache/paste/` để chia sẻ cho app đích qua FileProvider, trả tệp đó.
+     * Tên ngẫu nhiên mỗi lần dán (app đích có thể đọc chậm hoặc nhớ URI). Tệp tạm cũ hơn [PASTE_KEEP_MS] bị xoá.
+     */
+    fun exportForPaste(fileUri: String, now: Long = System.currentTimeMillis()): File? {
+        val ext = fileFor(fileUri)?.extension ?: return null
+        val bytes = readBytes(fileUri) ?: return null
+        purgePasteCache(now)
+        val out = File(pasteDir, "${UUID.randomUUID()}.$ext")
+        return try {
+            out.writeBytes(bytes)
+            out
+        } catch (e: IOException) {
+            out.delete(); null
+        }
+    }
+
+    /** Xoá tệp tạm dán ảnh đã quá hạn ([olderThanMs] = 0 là xoá hết). */
+    fun purgePasteCache(now: Long = System.currentTimeMillis(), olderThanMs: Long = PASTE_KEEP_MS) {
+        pasteDir.listFiles()?.forEach { if (now - it.lastModified() >= olderThanMs) it.delete() }
+    }
+
+    /** Mã hóa lại các ảnh cũ còn ở dạng chưa mã hóa (từ bản trước). Chạy ngoài luồng chính. */
+    fun encryptLegacy() {
+        dir.listFiles()?.forEach { file ->
+            if (!file.isFile || file.extension == "tmp" || isEncryptedFile(file)) return@forEach
+            val tmp = File(dir, file.name + ".tmp")
+            try {
+                val ok = file.inputStream().use { i ->
+                    writeEncryptedImage(i, tmp.outputStream(), box, false, Long.MAX_VALUE)
+                }
+                if (ok && tmp.renameTo(file)) return@forEach
+            } catch (e: IOException) {
+                Log.w(TAG, "không mã hóa lại được ảnh cũ: IOException")
+            } catch (e: RuntimeException) {
+                Log.w(TAG, "không mã hóa lại được ảnh cũ: " + e.javaClass.simpleName)
+            }
+            tmp.delete()
+        }
+    }
+
+    private fun isEncryptedFile(file: File): Boolean = try {
+        file.inputStream().use { i ->
+            val header = ByteArray(4)
+            val n = i.read(header)
+            isEncryptedImageHeader(header, maxOf(n, 0))
+        }
+    } catch (e: IOException) {
+        true // không đọc được thì để yên, đừng đụng vào
     }
 
     fun delete(fileUri: String) {

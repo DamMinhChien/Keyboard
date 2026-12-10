@@ -91,8 +91,13 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
         val koin = GlobalContext.get()
         store = koin.get<SettingsStore>()
-        val panelData = PanelDataStore(koin.get<Settings>(org.koin.core.qualifier.named(com.damminhchien.keyboard.KeyboardApplication.PANEL_STORE)))
-        images = ClipImageStore(this)
+        val box = SecretBox(KeystoreKey::get)
+        val panelData = PanelDataStore(
+            koin.get<Settings>(org.koin.core.qualifier.named(com.damminhchien.keyboard.KeyboardApplication.PANEL_STORE)),
+            box,
+        )
+        images = ClipImageStore(this, box)
+        images.purgePasteCache(olderThanMs = 0L)
         thumbnails = ThumbnailCache(images)
         watcher = ClipboardWatcher(this, store, panelData, images).also { it.start() }
         emoji = EmojiSupport(panelData).also { it.loadAsync() }
@@ -410,8 +415,14 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             showNotice("Không tìm thấy ảnh này nữa")
             return
         }
+        // Tệp lưu đã mã hóa nên không chia sẻ trực tiếp: giải mã ra bản tạm rồi chia sẻ bản đó.
+        val shared = images.exportForPaste(fileUri)
+        if (shared == null) {
+            showNotice("Không đọc được ảnh này")
+            return
+        }
         val contentUri = try {
-            FileProvider.getUriForFile(this, "$packageName.clips", file)
+            FileProvider.getUriForFile(this, "$packageName.clips", shared)
         } catch (e: IllegalArgumentException) {
             return
         }

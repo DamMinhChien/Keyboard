@@ -28,15 +28,15 @@ class ThumbnailCache(private val store: ClipImageStore, private val targetPx: In
     }
 
     private fun decode(uri: String): Bitmap? {
-        val path = store.fileFor(uri)?.takeIf { it.isFile }?.absolutePath ?: return null
+        val bytes = store.readBytes(uri) ?: return null
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(path, bounds)
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
             val options = BitmapFactory.Options().apply {
                 inSampleSize = thumbnailSampleSize(bounds.outWidth, bounds.outHeight, targetPx)
             }
-            BitmapFactory.decodeFile(path, options)
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
         } catch (e: OutOfMemoryError) {
             null
         }

@@ -52,7 +52,10 @@ class ClipboardWatcher(
         // Dọn tệp ảnh mồ côi và mục ảnh mất tệp (bộ nhớ app bị xoá một phần).
         val alive = history.items.filter { !it.isImage || images.exists(it.imageUri!!) }
         if (alive.size != history.items.size) history = history.copy(items = alive)
-        worker.execute { images.retainOnly(alive.mapNotNull { it.imageUri }) }
+        worker.execute {
+            images.encryptLegacy()
+            images.retainOnly(alive.mapNotNull { it.imageUri })
+        }
     }
 
     fun start() {

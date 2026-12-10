@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Chỉ chia sẻ ảnh bảng tạm, không chia sẻ phần còn lại của filesDir. -->
-    <files-path name="clips" path="clips/" />
+    <!-- Chỉ chia sẻ bản giải mã tạm khi dán ảnh; thư mục ảnh đã mã hóa (files/clips) không được chia sẻ. -->
+    <cache-path name="paste" path="paste/" />
 </paths>
