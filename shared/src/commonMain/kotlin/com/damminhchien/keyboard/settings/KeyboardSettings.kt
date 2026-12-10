@@ -31,7 +31,7 @@ data class KeyboardSettings(
     /** Nhớ nội dung đã sao chép (lưu trên máy, mục chưa ghim hết hạn theo [clipboardRetention]). */
     val clipboardHistory: Boolean = true,
     /** Thời gian giữ mục bảng tạm chưa ghim. */
-    val clipboardRetention: ClipRetention = ClipRetention.HOUR_1,
+    val clipboardRetention: ClipRetention = ClipRetention.MONTH_1,
     /** Lưu cả ảnh đã sao chép vào bảng tạm. */
     val clipboardImages: Boolean = true,
     /** Bong bóng phóng to phím khi chạm. */

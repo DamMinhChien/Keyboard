@@ -90,6 +90,6 @@ Bảng thay cho hàng trên cùng + vùng phím, cùng chiều cao để bàn ph
 4. **Bong bóng phóng to phím** khi chạm (chỉ phím chữ/ký tự), tắt được trong Cài đặt (`keyPreview`, mặc định bật).
 5. **Theme cơ bản**: thêm theme phẳng đơn giản (Sáng, Tối, Xanh dương, Hồng, Xanh lá, Be) ngoài các theme hiệu ứng; app (Home/Cài đặt) theo sáng/tối của hệ thống.
 6. **Bảng tạm theo ảnh mẫu** (tiêu đề "Bảng tạm", mỗi dòng có nút ghim và thùng rác, nút ghim ở góc phải tiêu đề lọc mục đã ghim):
-   - Thời gian lưu mục chưa ghim cấu hình được: 15 phút / **1 giờ (mặc định)** / 1 ngày / 1 tuần. Mục đã ghim không hết hạn. Hết hạn thì xoá cả tệp ảnh.
+   - Thời gian lưu mục chưa ghim cấu hình được: 15 phút / 1 giờ / 1 ngày / 1 tuần / **1 tháng (mặc định)**. Mục đã ghim không hết hạn. Hết hạn thì xoá cả tệp ảnh.
    - Có lưu ảnh hay không cấu hình được (`clipboardImages`, mặc định bật). Ảnh chép vào thư mục riêng của app, tối đa 10 ảnh; chạm ảnh thì chèn bằng `commitContent` nếu ô nhập hỗ trợ, nếu không thì đặt lại vào clipboard hệ thống và báo "Dán thủ công".
    - Mục chưa ghim giờ cũng được lưu xuống đĩa (kèm thời điểm) để thời gian lưu có nghĩa qua các lần tắt bật. Mục nhạy cảm (Android 13+) vẫn bỏ qua.

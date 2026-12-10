@@ -107,7 +107,7 @@ class KeyboardSettingsV2Test {
 class KeyboardSettingsClipboardTest {
     @Test fun defaults() {
         val s = KeyboardSettings()
-        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, s.clipboardRetention)
         assertEquals(true, s.clipboardImages)
         assertEquals(true, s.keyPreview)
     }
@@ -118,11 +118,11 @@ class KeyboardSettingsClipboardTest {
     }
 
     @Test fun unknownRetention_fallsBackToDefault() =
-        assertEquals(ClipRetention.HOUR_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)
 
     @Test fun wrongTypes_fallBackToDefaults() {
         val s = settingsFromMap(mapOf("clipboardRetention" to 5, "clipboardImages" to "no", "keyPreview" to 1))
-        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, s.clipboardRetention)
         assertEquals(true, s.clipboardImages)
         assertEquals(true, s.keyPreview)
     }
