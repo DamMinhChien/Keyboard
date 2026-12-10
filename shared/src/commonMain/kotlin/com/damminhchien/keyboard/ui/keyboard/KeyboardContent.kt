@@ -278,7 +278,15 @@ private fun RowScope.KeyCell(
                         onPressedChange = setPressed,
                         onTap = { latestSpec.action?.let(latestAction) },
                         onLongPress = if (spec.longPress != null) {
-                            { latestSpec.longPress?.let(latestAction) }
+                            {
+                                val current = latestSpec
+                                // Giữ đủ lâu thì bong bóng đổi sang ký tự sẽ được nhập thay vì ký tự gốc.
+                                val b = bounds
+                                if (current.preview && current.longPressLabel != null && b != null) {
+                                    latestPreview(KeyPreviewState(current.longPressLabel, b))
+                                }
+                                current.longPress?.let(latestAction)
+                            }
                         } else {
                             null
                         },
@@ -330,6 +338,8 @@ private data class KeySpec(
     val function: Boolean = false,
     val hint: Char? = null,
     val longPress: KeyAction? = null,
+    /** Chữ hiện trên bong bóng khi giữ đủ lâu (ký tự sẽ được nhập). */
+    val longPressLabel: String? = null,
     val kind: KeyKind = KeyKind.TAP,
     val fontSize: Int = 22,
     /** Có bong bóng phóng to khi nhấn (đã tính cả cài đặt keyPreview). */
@@ -352,6 +362,7 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
                 label = ch.toString(), action = KeyAction.Char(ch),
                 hint = if (showHint) key.hint else null,
                 longPress = if (showHint) KeyAction.Char(key.hint!!) else null,
+                longPressLabel = if (showHint) key.hint.toString() else null,
                 preview = preview,
             )
         }
@@ -367,7 +378,11 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
             KeyAction.GoPage(if (state.page == KeyboardPage.SYMBOLS1) KeyboardPage.SYMBOLS2 else KeyboardPage.SYMBOLS1),
             weight = 1.5f, function = true, fontSize = 16,
         )
-        Key.Comma -> KeySpec(",", KeyAction.Char(','), function = true, preview = preview)
+        // Giữ phím dấu phẩy mở bảng emoji (như Gboard).
+        Key.Comma -> KeySpec(
+            ",", KeyAction.Char(','), function = true, preview = preview,
+            longPress = KeyAction.OpenPanel(KeyboardPanel.EMOJI), longPressLabel = "\uD83D\uDE0A",
+        )
         Key.Language -> KeySpec(
             "🌐", KeyAction.ToggleLanguage, function = true, fontSize = 20, longPress = KeyAction.ShowImePicker,
         )
