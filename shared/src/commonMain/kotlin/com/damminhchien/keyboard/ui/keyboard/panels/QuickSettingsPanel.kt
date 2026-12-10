@@ -4,15 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AlternateEmail
@@ -57,34 +55,40 @@ fun QuickSettingsPanel(
 ) {
     Column(modifier.fillMaxWidth().height(height)) {
         PanelHeader(title = "Cài đặt nhanh", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(4),
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            contentPadding = PaddingValues(2.dp),
+        // Lưới 4 cột chia đều phần cao còn lại: mọi ô cùng kích thước, hàng nào cũng có khoảng thở.
+        Column(
+            Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(quickTiles(settings), key = { it.id.name }) { tile ->
-                QuickTileCell(tile, theme) { onAction(quickTileAction(tile.id)) }
+            quickTiles(settings).chunked(4).forEach { row ->
+                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { tile ->
+                        QuickTileCell(tile, theme, Modifier.weight(1f).fillMaxHeight()) { onAction(quickTileAction(tile.id)) }
+                    }
+                    // Hàng cuối thiếu ô thì chừa chỗ để ô không bị kéo giãn.
+                    repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, onClick: () -> Unit) {
+private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modifier, onClick: () -> Unit) {
     val accent = theme.accentColor()
     val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor)
     val textColor = if (tile.active) accent else Color(theme.keyTextColor)
     Column(
-        Modifier.padding(3.dp)
-            .clip(RoundedCornerShape(10.dp))
+        modifier
+            .clip(RoundedCornerShape(12.dp))
             .background(Color(theme.keyColor))
             .clickable(onClick = onClick)
-            .padding(vertical = 3.dp, horizontal = 4.dp),
+            .padding(horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(tile.id.quickTileIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             tile.label,
             color = textColor,

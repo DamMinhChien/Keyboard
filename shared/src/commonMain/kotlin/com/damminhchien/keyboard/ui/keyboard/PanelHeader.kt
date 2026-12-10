@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -37,8 +38,12 @@ fun PanelHeader(
     modifier: Modifier = Modifier,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
-    Row(modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(TopRowHeight).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+    // Tên bảng căn giữa theo cả hàng, không phụ thuộc có nút phụ bên phải hay không.
+    Box(modifier.fillMaxWidth().height(TopRowHeight)) {
+        Box(
+            Modifier.align(Alignment.CenterStart).size(TopRowHeight).clickable(onClick = onBack),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = Color(theme.toolbarIconColor))
         }
         Text(
@@ -48,9 +53,12 @@ fun PanelHeader(
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = TopRowHeight + 8.dp),
         )
-        Row(Modifier.height(TopRowHeight), verticalAlignment = Alignment.CenterVertically, content = trailing)
-        Box(Modifier.size(4.dp))
+        Row(
+            Modifier.align(Alignment.CenterEnd).height(TopRowHeight).padding(end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            content = trailing,
+        )
     }
 }
