@@ -1,6 +1,10 @@
 package com.damminhchien.keyboard.ime
 
+import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.inputmethodservice.InputMethodService
 import android.text.InputType
 import android.view.KeyEvent
@@ -23,6 +27,9 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.damminhchien.keyboard.MainActivity
 import com.damminhchien.keyboard.keyboard.KeyboardPage
+import com.damminhchien.keyboard.keyboard.ShiftState
+import com.damminhchien.keyboard.keyboard.shouldAutoCapitalize
+import com.damminhchien.keyboard.keyboard.shouldReplaceDoubleSpace
 import com.damminhchien.keyboard.keyboard.KeyboardState
 import com.damminhchien.keyboard.settings.PrefsSettingsStore
 import com.damminhchien.keyboard.settings.SettingsStore
@@ -88,6 +95,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                 KeyboardPage.LETTERS
             },
         )
+        autoCapitalizeIfNeeded()
     }
 
     override fun onFinishInput() {
@@ -118,10 +126,11 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private fun handleAction(action: KeyAction) {
         val ic = currentInputConnection ?: return
         composer.mode = effectiveMode(store.settings.value.inputMode)
+        if (action != KeyAction.OpenSettings && action != KeyAction.Shift) feedback(action)
         when (action) {
             is KeyAction.Char -> typeChar(ic, action.c)
-            KeyAction.Space -> { commitComposing(ic); ic.commitText(" ", 1) }
-            KeyAction.Enter -> { commitComposing(ic); sendEnter(ic) }
+            KeyAction.Space -> { commitComposing(ic); typeSpace(ic); autoCapitalizeIfNeeded() }
+            KeyAction.Enter -> { commitComposing(ic); sendEnter(ic); autoCapitalizeIfNeeded() }
             KeyAction.Backspace -> backspace(ic)
             KeyAction.Shift -> {
                 val now = System.currentTimeMillis()
@@ -136,6 +145,37 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             KeyAction.OpenSettings -> startActivity(
                 Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
+        }
+    }
+
+    private fun typeSpace(ic: InputConnection) {
+        val before = ic.getTextBeforeCursor(2, 0)?.toString().orEmpty()
+        if (store.settings.value.doubleSpacePeriod && composingAllowed && shouldReplaceDoubleSpace(before)) {
+            ic.deleteSurroundingText(1, 0)
+            ic.commitText(". ", 1)
+        } else {
+            ic.commitText(" ", 1)
+        }
+    }
+
+    /** Đầu ô nhập hoặc sau dấu kết câu thì bật Shift một lần (chỉ khi đang ở trang chữ và đang OFF). */
+    private fun autoCapitalizeIfNeeded() {
+        if (!store.settings.value.autoCapitalize || !composingAllowed) return
+        if (keyboardState.shift != ShiftState.OFF || keyboardState.page != KeyboardPage.LETTERS) return
+        val before = currentInputConnection?.getTextBeforeCursor(10, 0)?.toString() ?: return
+        if (shouldAutoCapitalize(before)) keyboardState = keyboardState.copy(shift = ShiftState.ONCE)
+    }
+
+    private fun feedback(action: KeyAction) {
+        val s = store.settings.value
+        if (s.soundOn) {
+            val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            am.playSoundEffect(if (action == KeyAction.Space) AudioManager.FX_KEYPRESS_SPACEBAR else AudioManager.FX_KEYPRESS_STANDARD)
+        }
+        if (s.vibrateOn) {
+            @Suppress("DEPRECATION")
+            val v = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            v?.vibrate(VibrationEffect.createOneShot(12, VibrationEffect.DEFAULT_AMPLITUDE))
         }
     }
 

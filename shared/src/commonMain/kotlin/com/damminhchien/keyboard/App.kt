@@ -1,18 +1,19 @@
 package com.damminhchien.keyboard
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.settings.SettingsStore
+import com.damminhchien.keyboard.ui.app.AppScaffold
 
 @Composable
-fun App() {
+fun App(
+    store: SettingsStore,
+    imeStatus: ImeStatus,
+    onOpenImeSettings: () -> Unit,
+    onPickIme: () -> Unit,
+) {
     MaterialTheme {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(Greeting().greet())
-        }
+        AppScaffold(store, imeStatus, onOpenImeSettings, onPickIme)
     }
 }
