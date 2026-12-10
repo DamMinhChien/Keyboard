@@ -104,10 +104,34 @@ class KeyboardSettingsV2Test {
     }
 }
 
+class KeyboardSettingsLongPressTest {
+    @Test fun defaults_areShorterThanAndroidAndCommitOnRelease() {
+        val s = KeyboardSettings()
+        assertEquals(300, s.longPressMillis)
+        assertEquals(true, s.longPressOnRelease)
+    }
+
+    @Test fun roundTrip() {
+        val s = KeyboardSettings(longPressMillis = 450, longPressOnRelease = false)
+        assertEquals(s, settingsFromMap(s.toMap()))
+    }
+
+    @Test fun outOfRange_isClamped() {
+        assertEquals(MIN_LONG_PRESS_MILLIS, settingsFromMap(mapOf("longPressMillis" to 10)).longPressMillis)
+        assertEquals(MAX_LONG_PRESS_MILLIS, settingsFromMap(mapOf("longPressMillis" to 99999)).longPressMillis)
+    }
+
+    @Test fun wrongTypes_fallBackToDefaults() {
+        val s = settingsFromMap(mapOf("longPressMillis" to "fast", "longPressOnRelease" to 1))
+        assertEquals(300, s.longPressMillis)
+        assertEquals(true, s.longPressOnRelease)
+    }
+}
+
 class KeyboardSettingsClipboardTest {
     @Test fun defaults() {
         val s = KeyboardSettings()
-        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, s.clipboardRetention)
         assertEquals(true, s.clipboardImages)
         assertEquals(true, s.keyPreview)
     }
@@ -118,11 +142,11 @@ class KeyboardSettingsClipboardTest {
     }
 
     @Test fun unknownRetention_fallsBackToDefault() =
-        assertEquals(ClipRetention.HOUR_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)
 
     @Test fun wrongTypes_fallBackToDefaults() {
         val s = settingsFromMap(mapOf("clipboardRetention" to 5, "clipboardImages" to "no", "keyPreview" to 1))
-        assertEquals(ClipRetention.HOUR_1, s.clipboardRetention)
+        assertEquals(ClipRetention.MONTH_1, s.clipboardRetention)
         assertEquals(true, s.clipboardImages)
         assertEquals(true, s.keyPreview)
     }

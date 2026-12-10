@@ -1,26 +1,34 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,24 +36,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.theme.ThemeCategory
 import com.damminhchien.keyboard.theme.Themes
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
+import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 
 private val CategoryLabels = mapOf(
-    ThemeCategory.HOT to "Hot",
+    ThemeCategory.HOT to "Nổi bật",
     ThemeCategory.LED to "LED",
-    ThemeCategory.MECHANICAL to "Mechanical",
-    ThemeCategory.GRADIENT to "Gradient",
+    ThemeCategory.MECHANICAL to "Cơ học",
+    ThemeCategory.GRADIENT to "Chuyển màu",
 )
 
 // Kích thước tự nhiên của bàn phím để vẽ thumbnail rồi thu nhỏ.
@@ -56,22 +67,37 @@ private const val KeyboardDesignHeight = 308
 fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
     var category by rememberSaveable { mutableStateOf(ThemeCategory.HOT) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text(
-            "BÀN PHÍM",
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
-        )
-        TabRow(selectedTabIndex = ThemeCategory.entries.indexOf(category)) {
-            ThemeCategory.entries.forEach { c ->
-                Tab(selected = c == category, onClick = { category = c }, text = { Text(CategoryLabels.getValue(c), maxLines = 1, softWrap = false) })
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
+            Text(
+                "Giao diện",
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                "Đang dùng: ${Themes.byId(selectedThemeId).name}",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        TypingTestField(Modifier.padding(bottom = 16.dp))
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(ThemeCategory.entries) { c ->
+                FilterChip(
+                    selected = c == category,
+                    onClick = { category = c },
+                    label = { Text(CategoryLabels.getValue(c), maxLines = 1) },
+                )
             }
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             items(Themes.inCategory(category), key = { it.id }) { theme ->
                 ThemeCard(theme, theme.id == selectedThemeId) { onSelectTheme(theme.id) }
@@ -82,11 +108,22 @@ fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
 
 @Composable
 private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Unit) {
-    Column {
-        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
+    val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant)
+    val description = if (selected) "${theme.name}, đang dùng" else theme.name
+    Column(
+        Modifier
+            .clip(shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description },
+    ) {
+        Box(Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer)) {
             // Đo ở kích thước thiết kế rồi thu nhỏ vừa chiều rộng thẻ.
+            val previewState = remember(theme) { KeyboardUiState(theme = theme, settings = KeyboardSettings()) }
+            CompositionLocalProvider(LocalAnimateKeyEffects provides false) {
             KeyboardContent(
-                uiState = KeyboardUiState(theme = theme, settings = KeyboardSettings()),
+                uiState = previewState,
                 onAction = {},
                 modifier = Modifier.layout { measurable, constraints ->
                     val designW = KeyboardDesignWidth.dp.roundToPx()
@@ -102,24 +139,27 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
                     }
                 },
             )
-            // Lớp bắt chạm phủ lên thumbnail (thumbnail không tương tác).
-            Box(Modifier.matchParentSize().clickable(onClick = onClick))
+            }
+            // Viền vẽ đè lên thumbnail để khung không lệch theo trạng thái chọn.
+            // Lớp bắt chạm phủ lên thumbnail (các phím bên trong nuốt cú chạm nếu không có lớp này).
+            Box(Modifier.matchParentSize().clickable(role = Role.Button, onClick = onClick))
+            Box(Modifier.matchParentSize().border(border, shape))
             if (selected) {
-                Text(
-                    "✓ Đang dùng",
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
-                        .clip(RoundedCornerShape(50)).background(Color(0xCC000000))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                )
+                Box(
+                    Modifier.align(Alignment.TopEnd).padding(10.dp).size(26.dp)
+                        .clip(CircleShape).background(colors.primary),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(16.dp))
+                }
             }
         }
-        Spacer(Modifier.height(6.dp))
         Text(
             theme.name,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            color = if (selected) colors.primary else colors.onSurface,
+            modifier = Modifier.padding(start = 4.dp, top = 8.dp),
         )
     }
 }

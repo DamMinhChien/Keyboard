@@ -1,41 +1,297 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.ui.keyboard.rainbow
+import kotlin.math.PI
+import kotlin.math.sin
 
+private enum class StepState { DONE, ACTIVE, LOCKED }
+
+/** Màn đầu tiên: bàn phím LED chạy hiệu ứng ở trên, hai bước bật và chọn bàn phím hiện lần lượt bên dưới. */
 @Composable
 fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () -> Unit) {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+
+    val step1 = if (status.enabled) StepState.DONE else StepState.ACTIVE
+    val step2 = when {
+        status.selected -> StepState.DONE
+        status.enabled -> StepState.ACTIVE
+        else -> StepState.LOCKED
+    }
     Column(
-        Modifier.fillMaxSize().systemBarsPadding().padding(24.dp),
-        verticalArrangement = Arrangement.Center,
+        Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 24.dp),
     ) {
-        Text("BÀN PHÍM", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(8.dp))
-        Text("Bật và chọn bàn phím để bắt đầu dùng.", style = MaterialTheme.typography.bodyLarge)
+        Reveal(shown, 0) { LedKeyboardHero(Modifier.fillMaxWidth().height(168.dp)) }
         Spacer(Modifier.height(32.dp))
-        Text("Bước 1: Bật bàn phím", style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
-        Button(onClick = onOpenImeSettings, enabled = !status.enabled) {
-            Text(if (status.enabled) "Đã bật" else "Bật bàn phím")
+        Reveal(shown, 1) {
+            Column {
+                Text("Gõ phím, phát sáng", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Hai bước nhanh để bắt đầu dùng.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         Spacer(Modifier.height(24.dp))
-        Text("Bước 2: Chọn bàn phím", style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
-        Button(onClick = onPickIme, enabled = status.enabled && !status.selected) {
-            Text(if (status.selected) "Đã chọn" else "Chọn bàn phím")
+        Reveal(shown, 2) {
+            StepCard(
+                number = 1,
+                title = "Bật bàn phím",
+                description = "Cho phép ứng dụng làm bàn phím trong cài đặt hệ thống.",
+                state = step1,
+                buttonLabel = "Bật bàn phím",
+                doneLabel = "Đã bật",
+                onClick = onOpenImeSettings,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Reveal(shown, 3) {
+            StepCard(
+                number = 2,
+                title = "Chọn làm bàn phím chính",
+                description = "Chọn bàn phím này trong danh sách để bắt đầu gõ.",
+                state = step2,
+                buttonLabel = "Chọn bàn phím",
+                doneLabel = "Đã chọn",
+                onClick = onPickIme,
+            )
+        }
+    }
+}
+
+/** Hiện lần lượt: mờ dần và trượt nhẹ từ dưới, mỗi khối trễ thêm một nhịp. */
+@Composable
+private fun Reveal(visible: Boolean, order: Int, content: @Composable () -> Unit) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(450, delayMillis = order * 120)) +
+            slideInVertically(tween(600, delayMillis = order * 120, easing = FastOutSlowInEasing)) { it / 5 },
+    ) { content() }
+}
+
+/** Bàn phím LED nhỏ: viền từng phím đổi màu cầu vồng và sáng lên theo sóng chạy qua các hàng. */
+@Composable
+private fun LedKeyboardHero(modifier: Modifier = Modifier) {
+    val phase by rememberInfiniteTransition(label = "hero").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart),
+        label = "phase",
+    )
+    Box(
+        modifier.clip(RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(Color(0xFF1B1C2B), Color(0xFF0C0D14)))),
+    ) {
+        Canvas(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 18.dp)) {
+            // Quầng sáng phía dưới đổi màu theo pha.
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(rainbow(phase).copy(alpha = 0.28f), Color.Transparent),
+                    center = Offset(size.width / 2f, size.height),
+                    radius = size.width * 0.6f,
+                ),
+                radius = size.width * 0.6f,
+                center = Offset(size.width / 2f, size.height),
+            )
+            val rows = listOf(10, 9, 7)
+            val gap = 5.dp.toPx()
+            val keyW = (size.width - gap * 9) / 10f
+            val spaceRowCount = 1
+            val totalRows = rows.size + spaceRowCount
+            val keyH = (size.height - gap * (totalRows - 1)) / totalRows
+            val corner = CornerRadius(6.dp.toPx())
+            val stroke = Stroke(width = 1.8.dp.toPx())
+            rows.forEachIndexed { r, n ->
+                val rowW = n * keyW + (n - 1) * gap
+                val startX = (size.width - rowW) / 2f
+                val y = r * (keyH + gap)
+                for (c in 0 until n) {
+                    val x = startX + c * (keyW + gap)
+                    val hue = c / 12f + r * 0.1f + phase
+                    val wave = (sin(2.0 * PI * (phase * 2f - c * 0.09f - r * 0.2f)).toFloat() + 1f) / 2f
+                    val color = rainbow(hue)
+                    drawRoundRect(color.copy(alpha = 0.08f + 0.26f * wave), Offset(x, y), Size(keyW, keyH), corner)
+                    drawRoundRect(color.copy(alpha = 0.55f + 0.45f * wave), Offset(x, y), Size(keyW, keyH), corner, stroke)
+                }
+            }
+            // Phím cách ở hàng cuối.
+            val spaceW = keyW * 5 + gap * 4
+            val x = (size.width - spaceW) / 2f
+            val y = rows.size * (keyH + gap)
+            val color = rainbow(phase + 0.5f)
+            val wave = (sin(2.0 * PI * phase * 2f).toFloat() + 1f) / 2f
+            drawRoundRect(color.copy(alpha = 0.08f + 0.2f * wave), Offset(x, y), Size(spaceW, keyH), corner)
+            drawRoundRect(color.copy(alpha = 0.55f + 0.45f * wave), Offset(x, y), Size(spaceW, keyH), corner, stroke)
+        }
+    }
+}
+
+@Composable
+private fun StepCard(
+    number: Int,
+    title: String,
+    description: String,
+    state: StepState,
+    buttonLabel: String,
+    doneLabel: String,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    // Bước đang chờ bạn làm có viền chàm nhấp nháy nhẹ để kéo mắt tới.
+    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "pulseAlpha",
+    )
+    val container by animateColorAsState(
+        when (state) {
+            StepState.ACTIVE -> colors.surfaceContainerHigh
+            StepState.DONE -> colors.surfaceContainer
+            StepState.LOCKED -> colors.surfaceContainer
+        },
+        label = "container",
+    )
+    val borderColor = when (state) {
+        StepState.ACTIVE -> colors.primary.copy(alpha = pulse)
+        StepState.DONE -> colors.primary.copy(alpha = 0.35f)
+        StepState.LOCKED -> colors.outlineVariant
+    }
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = container,
+        border = BorderStroke(if (state == StepState.ACTIVE) 2.dp else 1.dp, borderColor),
+        modifier = Modifier.fillMaxWidth().alpha(if (state == StepState.LOCKED) 0.6f else 1f),
+    ) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                StepBadge(number, state)
+                Spacer(Modifier.size(14.dp))
+                Column {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+            }
+            AnimatedVisibility(visible = state == StepState.ACTIVE) {
+                Button(
+                    onClick = onClick,
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(48.dp),
+                    shape = RoundedCornerShape(16.dp),
+                ) { Text(buttonLabel, fontWeight = FontWeight.SemiBold) }
+            }
+            AnimatedVisibility(visible = state == StepState.DONE) {
+                Text(
+                    doneLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.primary,
+                    modifier = Modifier.padding(top = 12.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Huy hiệu số bước; khi xong thì số xoay thành dấu tích bật nảy ra. */
+@Composable
+private fun StepBadge(number: Int, state: StepState) {
+    val colors = MaterialTheme.colorScheme
+    val fill by animateColorAsState(
+        when (state) {
+            StepState.DONE -> colors.primary
+            StepState.ACTIVE -> colors.primaryContainer
+            StepState.LOCKED -> colors.surfaceVariant
+        },
+        label = "badgeFill",
+    )
+    Box(Modifier.size(40.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
+        AnimatedContent(
+            targetState = state == StepState.DONE,
+            transitionSpec = {
+                (scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn()) togetherWith
+                    (scaleOut() + fadeOut())
+            },
+            label = "badge",
+        ) { done ->
+            if (done) {
+                Icon(Icons.Filled.Check, contentDescription = "Đã xong", tint = colors.onPrimary)
+            } else {
+                Text(
+                    number.toString(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (state == StepState.ACTIVE) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                )
+            }
         }
     }
 }

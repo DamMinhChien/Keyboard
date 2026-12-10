@@ -4,13 +4,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import com.damminhchien.keyboard.ime.ImeStatus
 import com.damminhchien.keyboard.ui.app.AppActions
+import com.damminhchien.keyboard.ui.app.AppDarkColors
+import com.damminhchien.keyboard.ui.app.AppLightColors
 import com.damminhchien.keyboard.ui.app.AppScaffold
 import com.damminhchien.keyboard.ui.app.LocalAppActions
 
@@ -28,7 +28,7 @@ fun App(
     appActions: AppActions = AppActions(),
 ) {
     // Màu app theo chế độ sáng/tối của hệ thống.
-    val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+    val colors = if (isSystemInDarkTheme()) AppDarkColors else AppLightColors
     MaterialTheme(colorScheme = colors) {
         // Surface đặt nền và màu chữ mặc định theo colorScheme (cả màn Setup không có Scaffold).
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

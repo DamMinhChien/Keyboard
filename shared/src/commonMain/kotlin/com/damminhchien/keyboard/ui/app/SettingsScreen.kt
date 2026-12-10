@@ -35,7 +35,9 @@ import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.MAX_KEYBOARD_HEIGHT_PERCENT
+import com.damminhchien.keyboard.settings.MAX_LONG_PRESS_MILLIS
 import com.damminhchien.keyboard.settings.MIN_KEYBOARD_HEIGHT_PERCENT
+import com.damminhchien.keyboard.settings.MIN_LONG_PRESS_MILLIS
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.withLanguagesEnabled
 import com.damminhchien.keyboard.settings.withVietnameseMethod
@@ -54,11 +56,15 @@ private const val PRIVACY_TEXT =
 /** Bước 5% của thanh trượt chiều cao: 70..130 có 11 điểm dừng ở giữa. */
 private const val HEIGHT_STEP = 5
 
+/** Bước 50 ms của thanh trượt thời gian giữ phím: 150..600 có 8 điểm dừng ở giữa. */
+private const val LONG_PRESS_STEP = 50
+
 @Composable
 fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
         Text("Cài đặt", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+        TypingTestField()
         KeyboardSection(settings, onChange)
         InputSection(settings, onChange)
         SmartSection(settings, onChange)
@@ -104,6 +110,15 @@ private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
     SwitchRow("Âm thanh khi gõ", settings.soundOn) { v -> onChange { it.copy(soundOn = v) } }
     SwitchRow("Rung khi gõ", settings.vibrateOn) { v -> onChange { it.copy(vibrateOn = v) } }
     SwitchRow("Nhấn cách hai lần thành dấu chấm", settings.doubleSpacePeriod) { v -> onChange { it.copy(doubleSpacePeriod = v) } }
+    LongPressSlider(settings.longPressMillis) { ms -> onChange { it.copy(longPressMillis = ms) } }
+    SwitchRow("Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -> onChange { it.copy(longPressOnRelease = v) } }
+    Text(
+        if (settings.longPressOnRelease) "Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ."
+        else "Giữ phím đủ lâu là ký tự phụ được gõ ngay, không cần thả tay.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 20.dp),
+    )
 }
 
 @Composable
@@ -177,6 +192,26 @@ private fun HeightSlider(percent: Int, onFinished: (Int) -> Unit) {
         onValueChangeFinished = { onFinished(snapHeight(dragging)) },
         valueRange = MIN_KEYBOARD_HEIGHT_PERCENT.toFloat()..MAX_KEYBOARD_HEIGHT_PERCENT.toFloat(),
         steps = (MAX_KEYBOARD_HEIGHT_PERCENT - MIN_KEYBOARD_HEIGHT_PERCENT) / HEIGHT_STEP - 1,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+    )
+}
+
+/** Thanh trượt thời gian giữ phím, bước 50 ms. */
+@Composable
+private fun LongPressSlider(millis: Int, onFinished: (Int) -> Unit) {
+    var dragging by remember(millis) { mutableFloatStateOf(millis.toFloat()) }
+    Label("Thời gian giữ phím: ${(dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP} ms")
+    Slider(
+        value = dragging,
+        onValueChange = { dragging = it },
+        onValueChangeFinished = {
+            onFinished(
+                ((dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP)
+                    .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
+            )
+        },
+        valueRange = MIN_LONG_PRESS_MILLIS.toFloat()..MAX_LONG_PRESS_MILLIS.toFloat(),
+        steps = (MAX_LONG_PRESS_MILLIS - MIN_LONG_PRESS_MILLIS) / LONG_PRESS_STEP - 1,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
     )
 }

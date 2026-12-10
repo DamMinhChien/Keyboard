@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.positionChange
@@ -15,31 +16,55 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-/** Đổi quãng kéo tích luỹ [accumulated] (px) thành số bước ký tự (cắt về 0) và phần dư. */
-fun dragSteps(accumulated: Float, stepPx: Float): Pair<Int, Float> {
-    if (stepPx <= 0f) return 0 to accumulated
-    val steps = (accumulated / stepPx).toInt()
-    return steps to (accumulated - steps * stepPx)
-}
-
-/** Chạm thường: [onTap] khi nhả, [onLongPress] khi giữ (null thì không có giữ lâu). */
+/**
+ * Chạm thường: [onTap] khi nhả trước [longPressMillis]. Giữ đủ lâu thì gọi [onLongPressArmed] (để đổi bong bóng),
+ * rồi [onLongPress] ngay ([commitOnRelease] = false) hoặc khi thả tay ([commitOnRelease] = true, kéo ra ngoài phím thì huỷ).
+ * [onLongPress] null nghĩa là phím không có giữ lâu.
+ */
 internal suspend fun PointerInputScope.detectKeyTap(
     onPressedChange: (Boolean) -> Unit,
     onTap: () -> Unit,
     onLongPress: (() -> Unit)?,
+    longPressMillis: Long = 400L,
+    commitOnRelease: Boolean = false,
+    onLongPressArmed: () -> Unit = {},
 ) {
-    detectTapGestures(
-        onPress = {
-            onPressedChange(true)
-            try {
-                tryAwaitRelease()
-            } finally {
-                onPressedChange(false)
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
+        onPressedChange(true)
+        try {
+            if (onLongPress == null) {
+                val up = waitForUpOrCancellation()
+                if (up != null) {
+                    up.consume()
+                    onTap()
+                }
+            } else {
+                var finished = false
+                var up: PointerInputChange? = null
+                withTimeoutOrNull(longPressMillis) {
+                    up = waitForUpOrCancellation()
+                    finished = true
+                }
+                if (finished) {
+                    up?.let {
+                        it.consume()
+                        onTap()
+                    }
+                } else {
+                    onLongPressArmed()
+                    if (!commitOnRelease) onLongPress()
+                    val end = waitForUpOrCancellation()
+                    if (commitOnRelease && end != null) {
+                        end.consume()
+                        onLongPress()
+                    }
+                }
             }
-        },
-        onTap = { onTap() },
-        onLongPress = onLongPress?.let { f -> { _: Offset -> f() } },
-    )
+        } finally {
+            onPressedChange(false)
+        }
+    }
 }
 
 /**
