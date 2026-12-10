@@ -1,5 +1,24 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.roundToInt
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -134,21 +153,10 @@ fun AppScaffold(
         LaunchedEffect(tabRequest) { navigator.current = tabOf(startTab) }
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
+            // Mỗi màn tự chừa thanh trạng thái, thanh dưới tự chừa thanh điều hướng: không để Scaffold cộng thêm lần nữa.
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
-                // Thanh dưới kiểu cong: mục đang chọn nổi lên thành vòng tròn có viền sáng, nhãn chữ nằm dưới icon.
-                Box(Modifier.fillMaxWidth()) {
-                    Surface(
-                        modifier = Modifier.matchParentSize().padding(top = NavLift),
-                        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        shadowElevation = 12.dp,
-                    ) {}
-                    Row(Modifier.navigationBarsPadding().fillMaxWidth().height(NavHeight)) {
-                        TabItem(HomeTab)
-                        TabItem(FontsTab)
-                        TabItem(SettingsTab)
-                    }
-                }
+                BottomNav(listOf(HomeTab, FontsTab, SettingsTab), navigator.current) { navigator.current = it }
             },
         ) { padding ->
             val holder = rememberSaveableStateHolder()
@@ -169,52 +177,98 @@ fun AppScaffold(
     }
 }
 
-private val NavLift = 24.dp
-private val NavHeight = 90.dp
+private val NavHump = 26.dp
+private val NavHeight = 92.dp
 private val NavCircle = 56.dp
+private val NavHumpHalfWidth = 46.dp
+private val NavCorner = 18.dp
 
+/** Mép trên của thanh có một gò tròn nhô lên quanh mục đang chọn; [centerX] (px) là tâm gò, trượt theo mục chọn. */
+private class HumpShape(private val centerX: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val h = with(density) { NavHump.toPx() }
+        val r = with(density) { NavCorner.toPx() }
+        val w = with(density) { NavHumpHalfWidth.toPx() }
+        val cx = centerX.coerceIn(r + w, size.width - r - w)
+        val path = Path().apply {
+            moveTo(0f, size.height)
+            lineTo(0f, h + r)
+            arcTo(Rect(0f, h, 2 * r, h + 2 * r), 180f, 90f, false)
+            lineTo(cx - w, h)
+            cubicTo(cx - w * 0.5f, h, cx - w * 0.62f, 0f, cx, 0f)
+            cubicTo(cx + w * 0.62f, 0f, cx + w * 0.5f, h, cx + w, h)
+            lineTo(size.width - r, h)
+            arcTo(Rect(size.width - 2 * r, h, size.width, h + 2 * r), 270f, 90f, false)
+            lineTo(size.width, size.height)
+            close()
+        }
+        return Outline.Generic(path)
+    }
+}
+
+/** Thanh dưới hình học: gò tròn trượt tới mục đang chọn, vòng tròn viền sáng nằm trong gò, nhãn chữ dưới icon. */
 @Composable
-private fun RowScope.TabItem(tab: Tab) {
-    val navigator = LocalTabNavigator.current
-    val selected = navigator.current == tab
+private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val lift by animateFloatAsState(if (selected) 1f else 0f, tween(300, easing = FastOutSlowInEasing), label = "navLift")
-    val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")
+    val density = LocalDensity.current
+    var widthPx by remember { mutableStateOf(0f) }
+    val index = tabs.indexOf(current).coerceAtLeast(0)
+    val fraction by animateFloatAsState((index + 0.5f) / tabs.size, tween(340, easing = FastOutSlowInEasing), label = "navHump")
+    val minCenter = with(density) { (NavCorner + NavHumpHalfWidth).toPx() }
+    val centerX = if (widthPx <= 0f) 0f else (fraction * widthPx).coerceIn(minCenter, widthPx - minCenter)
     val ring = remember {
         Brush.sweepGradient(listOf(Color(0xFF00E5FF), Color(0xFFBF5AF2), Color(0xFFFF2DAA), Color(0xFFFFD60A), Color(0xFF00E5FF)))
     }
-    Column(
-        Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .selectable(selected = selected, role = Role.Tab, onClick = { navigator.current = tab }),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(Modifier.size(NavCircle + 4.dp), contentAlignment = Alignment.Center) {
-            if (lift > 0f) {
-                Box(
+    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    Box(Modifier.fillMaxWidth().height(NavHeight + bottomInset).onSizeChanged { widthPx = it.width.toFloat() }) {
+        Surface(
+            modifier = Modifier.matchParentSize(),
+            shape = HumpShape(centerX),
+            // Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng.
+            color = if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh,
+            shadowElevation = 16.dp,
+        ) {}
+        Row(Modifier.matchParentSize().padding(top = NavHump, bottom = bottomInset)) {
+            tabs.forEach { tab ->
+                val selected = tab == current
+                val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")
+                Column(
                     Modifier
-                        .size(NavCircle)
-                        .graphicsLayer { scaleX = lift; scaleY = lift; alpha = lift }
-                        .shadow(10.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
-                        .background(colors.surface, CircleShape)
-                        .border(2.5.dp, ring, CircleShape),
-                )
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) }),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Spacer(Modifier.height(10.dp))
+                    // Mục đang chọn: icon nằm trong vòng tròn nổi, chỗ này chừa trống.
+                    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                        if (!selected) Icon(iconOf(tab, false), contentDescription = null, tint = tint)
+                    }
+                    Text(
+                        tab.options.title,
+                        color = tint,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        maxLines = 1,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
             }
-            Icon(
-                iconOf(tab, selected),
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.offset(y = (10 * (1f - lift)).dp),
-            )
         }
-        Text(
-            tab.options.title,
-            color = tint,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            maxLines = 1,
-            modifier = Modifier.padding(top = 2.dp),
-        )
+        if (widthPx > 0f) {
+            Box(
+                Modifier
+                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), 4.dp.roundToPx()) }
+                    .size(NavCircle)
+                    .shadow(10.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
+                    .background(if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh, CircleShape)
+                    .border(2.5.dp, ring, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Crossfade(current, label = "navIcon") { t ->
+                    Icon(iconOf(t, true), contentDescription = t.options.title, tint = colors.primary)
+                }
+            }
+        }
     }
 }

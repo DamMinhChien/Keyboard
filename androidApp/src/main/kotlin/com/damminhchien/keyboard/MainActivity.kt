@@ -92,8 +92,10 @@ class MainActivity : ComponentActivity() {
 
     private fun refreshImeStatus() {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        val enabled = imm.enabledInputMethodList.map { it.id }
-        val default = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-        imeStatus = computeImeStatus(enabled, default, myId)
+        // Id có thể ở dạng rút gọn ("pkg/.ime.X", do adb ime set) hoặc đầy đủ; chuẩn hoá để so sánh đúng.
+        fun full(id: String?) = id?.let { ComponentName.unflattenFromString(it)?.flattenToString() } ?: id
+        val enabled = imm.enabledInputMethodList.map { full(it.id).orEmpty() }
+        val default = full(Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD))
+        imeStatus = computeImeStatus(enabled, default, full(myId).orEmpty())
     }
 }
