@@ -12,13 +12,20 @@ class TextFontTest {
 
     @Test fun normal_leavesTextUntouched() = assertEquals(sample, TextFonts.normal.apply(sample))
 
+    @Test fun noBoldOrItalicStyles_becauseTheyAreNotFonts() {
+        val ids = TextFonts.all.map { it.id }
+        for (bad in listOf("bold", "italic", "bold_italic", "bold_script", "sans_bold", "sans_italic")) {
+            assertTrue(bad !in ids, bad)
+        }
+    }
+
     @Test fun ids_areUniqueAndNormalFirst() {
         assertEquals(TextFonts.all.size, TextFonts.all.map { it.id }.toSet().size)
         assertEquals("normal", TextFonts.all.first().id)
     }
 
-    @Test fun bold_mapsLettersAndDigits() {
-        assertEquals("\uD835\uDC00\uD835\uDC1A\uD835\uDFCF", TextFonts.byId("bold").apply("Aa1"))
+    @Test fun mono_mapsLettersAndDigits() {
+        assertEquals("\uD835\uDE70\uD835\uDE8A\uD835\uDFF7", TextFonts.byId("mono").apply("Aa1"))
     }
 
     @Test fun script_usesLetterlikeExceptions() {
@@ -31,14 +38,14 @@ class TextFontTest {
     }
 
     @Test fun vietnameseAccent_keepsBaseStyledPlusCombiningMark() {
-        assertEquals(TextFonts.byId("bold").apply("a") + "\u0309", TextFonts.byId("bold").apply("\u1EA3"))
+        assertEquals(TextFonts.byId("mono").apply("a") + "\u0309", TextFonts.byId("mono").apply("\u1EA3"))
     }
 
     @Test fun d_withStroke_getsStrokeMark() {
-        assertEquals(TextFonts.byId("bold").apply("d") + "\u0335", TextFonts.byId("bold").apply("\u0111"))
+        assertEquals(TextFonts.byId("mono").apply("d") + "\u0335", TextFonts.byId("mono").apply("\u0111"))
     }
 
-    @Test fun punctuationAndSpaces_passThrough() = assertEquals(" ,.!?", TextFonts.byId("bold").apply(" ,.!?"))
+    @Test fun punctuationAndSpaces_passThrough() = assertEquals(" ,.!?", TextFonts.byId("mono").apply(" ,.!?"))
 
     @Test fun strike_appendsMarkAfterEachLetter() = assertEquals("a\u0336b\u0336", TextFonts.byId("strike").apply("ab"))
 
@@ -61,7 +68,7 @@ class TextFontTest {
     }
 
     @Test fun settings_roundTripAndFallback() {
-        val s = KeyboardSettings(fontId = "bold")
+        val s = KeyboardSettings(fontId = "mono")
         assertEquals(s, settingsFromMap(s.toMap()))
         assertEquals("normal", settingsFromMap(mapOf("fontId" to "khong-co")).fontId)
         assertEquals("normal", KeyboardSettings().fontId)

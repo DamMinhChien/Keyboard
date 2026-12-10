@@ -243,7 +243,7 @@ private fun RowScope.KeyCell(
     val theme = ui.theme
     val spec = keySpec(key, ui)
     // Khối pointerInput sống qua nhiều lần dựng lại nên luôn đọc bản mới nhất qua State.
-    val keyFamily = remember(ui.settings.keyFontId) { systemFontFamily(KeyFonts.byId(ui.settings.keyFontId).systemFamily) }
+    val keyFamily = rememberKeyFontFamily(KeyFonts.byId(ui.settings.keyFontId))
     val latestSpec by rememberUpdatedState(spec)
     val latestAction by rememberUpdatedState(onAction)
     val latestPreview by rememberUpdatedState(onPreview)

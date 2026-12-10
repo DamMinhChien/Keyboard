@@ -1,6 +1,9 @@
 package com.damminhchien.keyboard.ui.keyboard
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
+import com.damminhchien.keyboard.font.KeyFont
 
-/** FontFamily thật cho tên họ font của hệ thống; null hoặc không có trên máy thì dùng font mặc định. */
-expect fun systemFontFamily(name: String?): FontFamily
+/** FontFamily thật của [font]: file font nhúng trong app, hoặc font hệ thống; không nạp được thì dùng font mặc định. */
+@Composable
+expect fun rememberKeyFontFamily(font: KeyFont): FontFamily

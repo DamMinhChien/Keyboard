@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.settings.KeyboardSettings
-import com.damminhchien.keyboard.ui.keyboard.systemFontFamily
+import com.damminhchien.keyboard.ui.keyboard.rememberKeyFontFamily
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,7 +78,7 @@ fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> Key
                     FontCard(
                         name = font.name,
                         sample = SAMPLE,
-                        family = systemFontFamily(font.systemFamily),
+                        family = rememberKeyFontFamily(font),
                         selected = font.id == settings.keyFontId,
                     ) { onChange { it.copy(keyFontId = font.id) } }
                 }
