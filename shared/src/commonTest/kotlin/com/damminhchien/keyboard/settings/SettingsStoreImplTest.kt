@@ -27,4 +27,19 @@ class SettingsStoreImplTest {
         assertEquals(true, s.showNumberRow)
         assertEquals(InputMode.TELEX, s.inputMode)
     }
+
+    @Test fun intAndEnumSettings_persist() {
+        val backing = MapSettings()
+        SettingsStoreImpl(backing).update {
+            it.copy(
+                keyboardHeightPercent = 115,
+                oneHandedMode = OneHandedMode.RIGHT,
+                layout = com.damminhchien.keyboard.keyboard.KeyboardLayoutType.AZERTY,
+            )
+        }
+        val reopened = SettingsStoreImpl(backing).settings.value
+        assertEquals(115, reopened.keyboardHeightPercent)
+        assertEquals(OneHandedMode.RIGHT, reopened.oneHandedMode)
+        assertEquals(com.damminhchien.keyboard.keyboard.KeyboardLayoutType.AZERTY, reopened.layout)
+    }
 }

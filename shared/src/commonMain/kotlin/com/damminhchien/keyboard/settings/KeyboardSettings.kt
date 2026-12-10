@@ -1,18 +1,36 @@
 package com.damminhchien.keyboard.settings
 
 import com.damminhchien.keyboard.ime.InputMode
+import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 import com.damminhchien.keyboard.theme.Themes
+
+const val MIN_KEYBOARD_HEIGHT_PERCENT = 70
+const val MAX_KEYBOARD_HEIGHT_PERCENT = 130
 
 data class KeyboardSettings(
     val showNumberRow: Boolean = true,
     val showSpecialKeys: Boolean = true,
     val showToolbar: Boolean = true,
+    /** Chế độ gõ đang dùng: TELEX/VNI là Tiếng Việt, ENGLISH là tiếng Anh. */
     val inputMode: InputMode = InputMode.TELEX,
     val soundOn: Boolean = false,
     val vibrateOn: Boolean = true,
     val doubleSpacePeriod: Boolean = true,
     val autoCapitalize: Boolean = true,
     val themeId: String = Themes.default.id,
+    val layout: KeyboardLayoutType = KeyboardLayoutType.QWERTY,
+    /** Kiểu gõ Tiếng Việt để quay về khi chạm quả địa cầu từ English (chỉ TELEX hoặc VNI). */
+    val vietnameseMethod: InputMode = InputMode.TELEX,
+    val vietnameseEnabled: Boolean = true,
+    val englishEnabled: Boolean = true,
+    /** Gợi ý từ khi gõ tiếng Anh. */
+    val showSuggestions: Boolean = true,
+    /** Gõ vuốt (chỉ tiếng Anh, cần từ điển). */
+    val swipeTyping: Boolean = true,
+    /** Nhớ văn bản đã sao chép (chỉ trong bộ nhớ, trừ mục đã ghim). */
+    val clipboardHistory: Boolean = true,
+    val keyboardHeightPercent: Int = 100,
+    val oneHandedMode: OneHandedMode = OneHandedMode.OFF,
 )
 
 fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
@@ -25,21 +43,57 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "doubleSpacePeriod" to doubleSpacePeriod,
     "autoCapitalize" to autoCapitalize,
     "themeId" to themeId,
+    "layout" to layout.name,
+    "vietnameseMethod" to vietnameseMethod.name,
+    "vietnameseEnabled" to vietnameseEnabled,
+    "englishEnabled" to englishEnabled,
+    "showSuggestions" to showSuggestions,
+    "swipeTyping" to swipeTyping,
+    "clipboardHistory" to clipboardHistory,
+    "keyboardHeightPercent" to keyboardHeightPercent,
+    "oneHandedMode" to oneHandedMode.name,
 )
 
-/** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định. */
+/** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định; các trường mâu thuẫn được chỉnh cho nhất quán. */
 fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
     val d = KeyboardSettings()
     fun bool(key: String, default: Boolean) = m[key] as? Boolean ?: default
+    fun <E : Enum<E>> enumOf(key: String, values: List<E>, default: E): E =
+        (m[key] as? String)?.let { n -> values.firstOrNull { it.name == n } } ?: default
+
+    var inputMode = enumOf("inputMode", InputMode.entries, d.inputMode)
+    val storedMethod = enumOf("vietnameseMethod", InputMode.entries, d.vietnameseMethod)
+    // Đang gõ Tiếng Việt thì chế độ hiện tại là kiểu gõ; bản cài đặt cũ chưa có khóa này cũng giữ được VNI.
+    val vietnameseMethod = when {
+        inputMode != InputMode.ENGLISH -> inputMode
+        storedMethod != InputMode.ENGLISH -> storedMethod
+        else -> InputMode.TELEX
+    }
+    var vietnameseEnabled = bool("vietnameseEnabled", d.vietnameseEnabled)
+    val englishEnabled = bool("englishEnabled", d.englishEnabled)
+    if (!vietnameseEnabled && !englishEnabled) vietnameseEnabled = true
+    if (inputMode == InputMode.ENGLISH && !englishEnabled) inputMode = vietnameseMethod
+    if (inputMode != InputMode.ENGLISH && !vietnameseEnabled) inputMode = InputMode.ENGLISH
+
     return KeyboardSettings(
         showNumberRow = bool("showNumberRow", d.showNumberRow),
         showSpecialKeys = bool("showSpecialKeys", d.showSpecialKeys),
         showToolbar = bool("showToolbar", d.showToolbar),
-        inputMode = (m["inputMode"] as? String)?.let { n -> InputMode.entries.firstOrNull { it.name == n } } ?: d.inputMode,
+        inputMode = inputMode,
         soundOn = bool("soundOn", d.soundOn),
         vibrateOn = bool("vibrateOn", d.vibrateOn),
         doubleSpacePeriod = bool("doubleSpacePeriod", d.doubleSpacePeriod),
         autoCapitalize = bool("autoCapitalize", d.autoCapitalize),
         themeId = m["themeId"] as? String ?: d.themeId,
+        layout = enumOf("layout", KeyboardLayoutType.entries, d.layout),
+        vietnameseMethod = vietnameseMethod,
+        vietnameseEnabled = vietnameseEnabled,
+        englishEnabled = englishEnabled,
+        showSuggestions = bool("showSuggestions", d.showSuggestions),
+        swipeTyping = bool("swipeTyping", d.swipeTyping),
+        clipboardHistory = bool("clipboardHistory", d.clipboardHistory),
+        keyboardHeightPercent = ((m["keyboardHeightPercent"] as? Int) ?: d.keyboardHeightPercent)
+            .coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT),
+        oneHandedMode = enumOf("oneHandedMode", OneHandedMode.entries, d.oneHandedMode),
     )
 }

@@ -23,7 +23,8 @@ class Composer(var mode: InputMode) {
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
-        InputMode.ENGLISH -> false
+        // Tiếng Anh cũng ghép từ (để gợi ý/gõ vuốt thay được cả từ); dấu nháy chỉ ghép khi đã có chữ: "don't".
+        InputMode.ENGLISH -> c.isAsciiLetter() || (c == '\'' && raw.isNotEmpty())
         InputMode.TELEX -> c.isAsciiLetter()
         InputMode.VNI -> c.isAsciiLetter() || (c in '0'..'9' && raw.isNotEmpty())
     }
@@ -54,6 +55,12 @@ class Composer(var mode: InputMode) {
             raw.deleteAt(raw.length - 1)
         } while (raw.isNotEmpty() && display.length >= current.length)
         return true
+    }
+
+    /** Thay cả từ đang ghép (gợi ý, gõ vuốt). Chỉ dùng cho tiếng Anh, nơi chữ hiển thị chính là chuỗi thô. */
+    fun setText(text: String) {
+        raw.setLength(0)
+        raw.append(text)
     }
 
     fun take(): String = display.also { clear() }

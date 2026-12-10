@@ -15,6 +15,7 @@ class SettingsStoreImpl(private val storage: Settings) : SettingsStore {
         for ((k, v) in next.toMap()) when (v) {
             is Boolean -> storage.putBoolean(k, v)
             is String -> storage.putString(k, v)
+            is Int -> storage.putInt(k, v)
         }
         state.value = next
     }
@@ -24,6 +25,7 @@ class SettingsStoreImpl(private val storage: Settings) : SettingsStore {
         for ((key, default) in KeyboardSettings().toMap()) {
             map[key] = when (default) {
                 is Boolean -> runCatching { storage.getBooleanOrNull(key) }.getOrNull()
+                is Int -> runCatching { storage.getIntOrNull(key) }.getOrNull()
                 else -> runCatching { storage.getStringOrNull(key) }.getOrNull()
             }
         }

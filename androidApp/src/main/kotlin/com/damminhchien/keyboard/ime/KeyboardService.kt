@@ -168,6 +168,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             KeyAction.OpenSettings -> startActivity(
                 Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
+            else -> Unit // TODO tạm: các thao tác mới được nối ở bước tích hợp
         }
     }
 
@@ -214,7 +215,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     }
 
     private fun typeChar(ic: InputConnection, c: Char) {
-        if (composer.accepts(c)) {
+        if (composingAllowed && composer.accepts(c)) {
             composer.append(c)
             ic.setComposingText(composer.display, 1)
         } else {

@@ -46,10 +46,29 @@ class ComposerTest {
         assertEquals("", c.display)
     }
 
-    @Test fun english_acceptsNothing() {
+    @Test fun english_acceptsLettersAndInnerApostrophe() {
         val c = Composer(InputMode.ENGLISH)
-        assertFalse(c.accepts('a'))
+        assertTrue(c.accepts('a'))
         assertFalse(c.accepts('1'))
+        assertFalse(c.accepts('\''), "chưa có chữ thì dấu nháy là dấu câu, không ghép vào từ")
+        "don".forEach { c.append(it) }
+        assertTrue(c.accepts('\''))
+        c.append('\''); c.append('t')
+        assertEquals("don't", c.display)
+    }
+
+    @Test fun setText_replacesWordBeingComposed() {
+        val c = type(InputMode.ENGLISH, "helo")
+        c.setText("hello")
+        assertEquals("hello", c.display)
+        assertTrue(c.backspace())
+        assertEquals("hell", c.display)
+    }
+
+    @Test fun setText_empty_endsComposing() {
+        val c = type(InputMode.ENGLISH, "ab")
+        c.setText("")
+        assertFalse(c.isComposing)
     }
 
     @Test fun telex_acceptsLettersButNotDigitsOrPunctuation() {
