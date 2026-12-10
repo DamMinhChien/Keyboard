@@ -26,6 +26,8 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.UnfoldMore
 import androidx.compose.material.icons.outlined.Tune
@@ -57,6 +59,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,16 +75,21 @@ import com.damminhchien.keyboard.settings.MIN_LONG_PRESS_MILLIS
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.withLanguagesEnabled
 import com.damminhchien.keyboard.settings.withVietnameseMethod
+import com.damminhchien.keyboard.update.ReleaseInfo
+import com.damminhchien.keyboard.update.UpdateResult
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /** Hàm sửa cài đặt: nhận bản biến đổi, lưu kết quả. */
 private typealias SettingsChange = ((KeyboardSettings) -> KeyboardSettings) -> Unit
 
-private const val PRIVACY_TEXT =
-    "1. Không thu thập, không lưu, không gửi nội dung bạn gõ.\n" +
-        "2. Ứng dụng không dùng mạng.\n" +
-        "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.\n" +
-        "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó."
+private val PRIVACY_TEXT = listOf(
+    "1. Không thu thập, không lưu, không gửi nội dung bạn gõ.",
+    "2. Bàn phím không dùng mạng. Màn hình ứng dụng chỉ hỏi GitHub xem có bản mới không " +
+        "(không gửi dữ liệu cá nhân), bạn có thể tắt ở mục Cập nhật.",
+    "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.",
+    "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó.",
+).joinToString("\n")
 
 private val ABOUT_TEXT = listOf(
     "Bàn phím Android gõ tiếng Việt Telex/VNI và tiếng Anh, có giao diện LED, phông chữ, emoji, " +
@@ -112,6 +120,7 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
         SmartSection(settings, onChange)
         ClipboardSection(settings, onChange)
         VoiceSection()
+        UpdateSection(settings, onChange)
         SupportSection()
     }
 }
@@ -232,6 +241,50 @@ private fun VoiceSection() {
     }
 }
 
+/** Trạng thái dòng "Kiểm tra cập nhật" để hiện chữ bên phải. */
+private sealed interface CheckState {
+    data object Idle : CheckState
+    data object Checking : CheckState
+    data object UpToDate : CheckState
+    data object Failed : CheckState
+}
+
+@Composable
+private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) {
+    val actions = LocalAppActions.current
+    val scope = rememberCoroutineScope()
+    var state by remember { mutableStateOf<CheckState>(CheckState.Idle) }
+    var found by remember { mutableStateOf<ReleaseInfo?>(null) }
+    SettingsCard("CẬP NHẬT") {
+        item {
+            val status = when (state) {
+                CheckState.Idle -> "Phiên bản ${actions.appVersion}"
+                CheckState.Checking -> "Đang kiểm tra…"
+                CheckState.UpToDate -> "Đã mới nhất"
+                CheckState.Failed -> "Lỗi, thử lại"
+            }
+            LinkRow(Icons.Outlined.SystemUpdate, "Kiểm tra cập nhật", status) {
+                if (state != CheckState.Checking) {
+                    state = CheckState.Checking
+                    scope.launch {
+                        when (val result = actions.checkUpdate()) {
+                            is UpdateResult.Available -> { found = result.release; state = CheckState.Idle }
+                            UpdateResult.UpToDate -> state = CheckState.UpToDate
+                            UpdateResult.Failed -> state = CheckState.Failed
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            SwitchRow(Icons.Outlined.Sync, "Tự kiểm tra khi mở ứng dụng", settings.autoCheckUpdate) { v ->
+                onChange { it.copy(autoCheckUpdate = v) }
+            }
+        }
+    }
+    found?.let { UpdateDialog(it, actions.openUrl) { found = null } }
+}
+
 @Composable
 private fun SupportSection() {
     var showPrivacy by remember { mutableStateOf(false) }
@@ -245,13 +298,21 @@ private fun SupportSection() {
 }
 
 @Composable
-private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun LinkRow(icon: ImageVector, label: String, value: String? = null, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RowIcon(icon)
         Text(label, modifier = Modifier.weight(1f).padding(start = 16.dp))
+        if (value != null) {
+            Text(
+                value,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
+        }
         Icon(
             Icons.AutoMirrored.Outlined.KeyboardArrowRight,
             contentDescription = null,

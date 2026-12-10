@@ -31,6 +31,7 @@ kotlin {
             api(libs.kotlinx.coroutines.core)
             api(libs.multiplatform.settings)
             api(libs.koin.core)
+            implementation(libs.kotlinx.serialization.json)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

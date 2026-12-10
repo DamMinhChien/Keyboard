@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
@@ -18,14 +19,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
 import com.damminhchien.keyboard.ime.ImeStatus
 import com.damminhchien.keyboard.ime.KeyboardService
 import com.damminhchien.keyboard.ime.computeImeStatus
 import com.damminhchien.keyboard.ui.app.AppActions
+import com.damminhchien.keyboard.update.ReleaseInfo
+import com.damminhchien.keyboard.update.UpdateChecker
+import com.damminhchien.keyboard.update.UpdateResult
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private var imeStatus by mutableStateOf(ImeStatus(enabled = false, selected = false))
     private var micGranted by mutableStateOf(false)
+
+    /** Bản mới do lần tự kiểm tra tìm thấy, chờ người dùng xem. */
+    private var availableUpdate by mutableStateOf<ReleaseInfo?>(null)
+    private val updateChecker by lazy { UpdateChecker(this, appVersion) }
+    private val appVersion: String
+        get() = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
 
     /** Tab bàn phím yêu cầu mở; [tabRequest] tăng mỗi lần có yêu cầu mới để app chuyển tab. */
     private var startTab by mutableStateOf(AppIntents.TAB_HOME)
@@ -65,7 +77,10 @@ class MainActivity : ComponentActivity() {
             .settings.value.customTheme?.imageName
         Thread { BackgroundImageStore(this).deleteUnused(inUse) }.start()
         // Chỉ xử lý intent khi mở mới; xoay màn hình không xin quyền lại.
-        if (savedInstanceState == null) handleIntent(intent)
+        if (savedInstanceState == null) {
+            handleIntent(intent)
+            autoCheckUpdate()
+        }
         setContent {
             App(
                 imeStatus = imeStatus,
@@ -73,11 +88,30 @@ class MainActivity : ComponentActivity() {
                 onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },
                 startTab = startTab,
                 tabRequest = tabRequest,
-                appActions = AppActions(micGranted, { requestMic() }) { onPicked ->
-                    pendingBackgroundPick = onPicked
-                    pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
+                appActions = AppActions(
+                    micGranted = micGranted,
+                    onRequestMic = { requestMic() },
+                    pickBackgroundImage = { onPicked ->
+                        pendingBackgroundPick = onPicked
+                        pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    appVersion = appVersion,
+                    checkUpdate = { updateChecker.check(System.currentTimeMillis()) },
+                    availableUpdate = availableUpdate,
+                    onDismissUpdate = { availableUpdate = null },
+                    openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
+                ),
             )
+        }
+    }
+
+    /** Tự hỏi GitHub nếu người dùng chưa tắt và đã quá một ngày kể từ lần trước. */
+    private fun autoCheckUpdate() {
+        val store = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
+        if (!store.settings.value.autoCheckUpdate || !updateChecker.isAutoCheckDue(System.currentTimeMillis())) return
+        lifecycleScope.launch {
+            val result = updateChecker.check(System.currentTimeMillis())
+            if (result is UpdateResult.Available) availableUpdate = result.release
         }
     }
 

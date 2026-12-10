@@ -16,6 +16,7 @@ import com.damminhchien.keyboard.ui.app.AppActions
 import com.damminhchien.keyboard.ui.app.AppDarkColors
 import com.damminhchien.keyboard.ui.app.AppLightColors
 import com.damminhchien.keyboard.ui.app.AppScaffold
+import com.damminhchien.keyboard.ui.app.UpdateDialog
 import com.damminhchien.keyboard.ui.app.LocalAppActions
 
 /**
@@ -45,6 +46,7 @@ fun App(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             CompositionLocalProvider(LocalAppActions provides appActions, LocalAppDark provides dark) {
                 AppScaffold(imeStatus, onOpenImeSettings, onPickIme, startTab, tabRequest)
+                appActions.availableUpdate?.let { UpdateDialog(it, appActions.openUrl, appActions.onDismissUpdate) }
             }
         }
     }
