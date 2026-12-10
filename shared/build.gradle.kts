@@ -20,37 +20,12 @@ kotlin {
         }
     }
 
-    jvm()
-
-    // === UNCOMMENT BELOW TO ENABLE iOS TARGETS ===
-    /*
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "Shared"
-            isStatic = true
-        }
-    }
-    */
-    
     sourceSets {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
             implementation(libs.ktor.client.okhttp)
         }
-        jvmMain.dependencies {
-            implementation(libs.compose.uiToolingPreview)
-            implementation(libs.ktor.client.okhttp)
-        }
-        // === UNCOMMENT BELOW TO ENABLE iOS DEPENDENCIES ===
-        /*
-        iosMain.dependencies {
-            implementation(libs.ktor.client.darwin)
-        }
-        */
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
@@ -108,14 +83,10 @@ room {
 dependencies {
     add("kspCommonMainMetadata", libs.androidx.room.compiler)
     add("kspAndroid", libs.androidx.room.compiler)
-    add("kspJvm", libs.androidx.room.compiler)
-    // === UNCOMMENT BELOW TO ENABLE iOS KSP ===
-    // add("kspIosArm64", libs.androidx.room.compiler)
-    // add("kspIosSimulatorArm64", libs.androidx.room.compiler)
 }
 
 configure<LibraryExtension> {
-    namespace = "tech.whatfordinner.whatfordinner.shared"
+    namespace = "com.damminhchien.keyboard.shared"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {

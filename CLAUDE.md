@@ -1,6 +1,6 @@
 # Keyboard
 
-Ứng dụng Android (bàn phím). Kotlin + Jetpack Compose, Gradle Kotlin DSL. Dựng từ template Kotlin Multiplatform: `androidApp/` (app Android), `shared/` (code dùng chung), `desktopApp/`, `iosApp/` (chưa dùng; mục tiêu chính là Android).
+Ứng dụng Android (bàn phím). Kotlin + Jetpack Compose, Gradle Kotlin DSL. Package `com.damminhchien.keyboard`. Module `androidApp/` (app) và `shared/` (code dùng chung, chỉ target Android; đã bỏ desktop và iOS).
 
 ## Nguyên tắc làm việc
 

@@ -3,7 +3,7 @@
 ## Tổng quan
 - Tên: Keyboard — ứng dụng Android (bàn phím).
 - Stack: Kotlin + Jetpack Compose, Gradle Kotlin DSL, version catalog `gradle/libs.versions.toml`.
-- Dựng từ template Kotlin Multiplatform (`androidApp`, `shared`, `desktopApp`, `iosApp`); mục tiêu chính là Android.
+- Package `com.damminhchien.keyboard`. Module `androidApp` (app) và `shared` (code dùng chung, chỉ target Android; đã bỏ desktop và iOS).
 - Quy ước chi tiết: `CLAUDE.md` ở gốc repo. Tài liệu: `docs/`.
 
 ## CodeGraphContext
@@ -12,7 +12,7 @@
 
 ## Verify
 - Build: `./gradlew :androidApp:assembleDebug`
-- Test: `./gradlew :shared:testDebugUnitTest` (và test của module khác nếu có).
+- Test: `./gradlew :shared:testDebugUnitTest :androidApp:testDebugUnitTest`.
 - Chưa có CI → xanh ở máy là bằng chứng duy nhất; báo rõ phần chưa kiểm.
 
 ## Commit

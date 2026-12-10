@@ -6,11 +6,11 @@ plugins {
 }
 
 configure<ApplicationExtension> {
-    namespace = "tech.whatfordinner.whatfordinner"
+    namespace = "com.damminhchien.keyboard"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "tech.whatfordinner.whatfordinner"
+        applicationId = "com.damminhchien.keyboard"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = libs.versions.android.versionCode.get().toInt()
