@@ -53,6 +53,8 @@ data class KeyboardSettings(
     val fontId: String = TextFonts.NORMAL_ID,
     /** Font thật của chữ trên phím (id trong KeyFonts). */
     val keyFontId: String = KeyFonts.DEFAULT_ID,
+    /** Giao diện của app (không phải bàn phím): "system", "light" hoặc "dark". */
+    val appDarkMode: String = "system",
 )
 
 fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
@@ -81,6 +83,7 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "longPressOnRelease" to longPressOnRelease,
     "fontId" to fontId,
     "keyFontId" to keyFontId,
+    "appDarkMode" to appDarkMode,
 )
 
 /** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định; các trường mâu thuẫn được chỉnh cho nhất quán. */
@@ -130,6 +133,7 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         longPressMillis = ((m["longPressMillis"] as? Int) ?: d.longPressMillis)
             .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
         longPressOnRelease = bool("longPressOnRelease", d.longPressOnRelease),
+        appDarkMode = (m["appDarkMode"] as? String)?.takeIf { it in listOf("system", "light", "dark") } ?: d.appDarkMode,
         keyFontId = (m["keyFontId"] as? String)?.takeIf { id -> KeyFonts.all.any { it.id == id } } ?: d.keyFontId,
         fontId = (m["fontId"] as? String)?.takeIf { id -> TextFonts.all.any { it.id == id } } ?: d.fontId,
     )

@@ -53,11 +53,7 @@ fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> Key
     var section by rememberSaveable { mutableStateOf(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
-            Text(
-                "Phông chữ",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
+            ScreenTitle("Phông chữ")
         }
         TypingTestField(Modifier.padding(bottom = 16.dp))
         LazyRow(

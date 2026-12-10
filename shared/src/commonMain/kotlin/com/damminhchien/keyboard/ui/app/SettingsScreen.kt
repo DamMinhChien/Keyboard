@@ -62,8 +62,7 @@ private const val LONG_PRESS_STEP = 50
 @Composable
 fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
-        Text("Cài đặt", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+        ScreenTitle("Cài đặt", Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         TypingTestField()
         KeyboardSection(settings, onChange)
         InputSection(settings, onChange)
