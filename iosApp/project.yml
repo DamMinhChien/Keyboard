@@ -1,0 +1,84 @@
+# XcodeGen: trên máy Mac chạy `xcodegen` trong thư mục iosApp/ để sinh Keyboard.xcodeproj.
+# Chưa từng được chạy thử (viết trên Windows); xem iosApp/README.md.
+name: Keyboard
+
+options:
+  bundleIdPrefix: com.damminhchien
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: vi
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Điền Team ID của bạn (hoặc chọn Team trong Xcode: Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  Keyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Keyboard.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: KeyboardExtension
+        embed: true
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard.KeyboardExtension
+        PRODUCT_NAME: KeyboardExtension
+        INFOPLIST_FILE: KeyboardExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KeyboardExtension/KeyboardExtension.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        # Extension chỉ được dùng API an toàn cho extension.
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+
+  KeyboardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      # Chỉ lõi (không import UI) nên test không cần app chủ.
+      - path: Shared/Core
+      - path: Tests
+      # Hai file CSV của Android làm dữ liệu test, nạp làm resource của bundle test.
+      - path: ../shared/src/androidUnitTest/resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard.Tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Keyboard:
+    build:
+      targets:
+        Keyboard: all
+        KeyboardExtension: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KeyboardTests
