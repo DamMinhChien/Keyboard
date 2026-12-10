@@ -32,9 +32,27 @@ class PanelDataStore(private val storage: Settings) {
         storage.putString(KEY_RECENT_EMOJIS, ListCodec.encode(recent))
     }
 
-    private companion object {
-        const val KEY_CLIPBOARD = "clipboard_history_v2"
-        const val KEY_RECENT_EMOJIS = "recent_emojis"
-        const val KEY_LAST_CLIP = "last_clip_timestamp"
+    companion object {
+        /** Tên file SharedPreferences riêng của dữ liệu bảng; được loại khỏi sao lưu (xem res/xml/backup_*.xml). */
+        const val FILE_NAME = "keyboard_panel_data"
+
+        /**
+         * Chuyển dữ liệu bảng từ kho cũ (chung với cài đặt) sang kho riêng, mỗi khóa một lần:
+         * khóa đã có ở [to] thì giữ nguyên bản mới, khóa chỉ có ở [from] thì chép sang rồi xoá khỏi [from].
+         */
+        fun migrate(from: Settings, to: Settings) {
+            for (key in listOf(KEY_CLIPBOARD, KEY_RECENT_EMOJIS)) {
+                val old = runCatching { from.getStringOrNull(key) }.getOrNull() ?: continue
+                if (!to.hasKey(key)) to.putString(key, old)
+                from.remove(key)
+            }
+            val oldTs = runCatching { from.getLongOrNull(KEY_LAST_CLIP) }.getOrNull() ?: return
+            if (!to.hasKey(KEY_LAST_CLIP)) to.putLong(KEY_LAST_CLIP, oldTs)
+            from.remove(KEY_LAST_CLIP)
+        }
+
+        private const val KEY_CLIPBOARD = "clipboard_history_v2"
+        private const val KEY_RECENT_EMOJIS = "recent_emojis"
+        private const val KEY_LAST_CLIP = "last_clip_timestamp"
     }
 }

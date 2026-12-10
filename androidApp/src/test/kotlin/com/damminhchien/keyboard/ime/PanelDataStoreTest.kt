@@ -45,4 +45,26 @@ class PanelDataStoreTest {
         PanelDataStore(backing).saveRecentEmojis(listOf("😀", "👍", "a:b"))
         assertEquals(listOf("😀", "👍", "a:b"), PanelDataStore(backing).loadRecentEmojis())
     }
+
+    @Test fun migrate_movesPanelDataToNewStoreAndLeavesSettings() {
+        val old = MapSettings()
+        PanelDataStore(old).saveRecentEmojis(listOf("😀"))
+        PanelDataStore(old).saveLastClipTimestamp(42L)
+        old.putString("themeId", "dark")
+        val fresh = MapSettings()
+        PanelDataStore.migrate(old, fresh)
+        assertEquals(listOf("😀"), PanelDataStore(fresh).loadRecentEmojis())
+        assertEquals(42L, PanelDataStore(fresh).loadLastClipTimestamp())
+        assertTrue(PanelDataStore(old).loadRecentEmojis().isEmpty())
+        assertEquals("dark", old.getStringOrNull("themeId"))
+    }
+
+    @Test fun migrate_neverOverwritesNewerData() {
+        val old = MapSettings()
+        PanelDataStore(old).saveRecentEmojis(listOf("old"))
+        val fresh = MapSettings()
+        PanelDataStore(fresh).saveRecentEmojis(listOf("new"))
+        PanelDataStore.migrate(old, fresh)
+        assertEquals(listOf("new"), PanelDataStore(fresh).loadRecentEmojis())
+    }
 }

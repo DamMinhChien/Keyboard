@@ -90,7 +90,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
         val koin = GlobalContext.get()
         store = koin.get<SettingsStore>()
-        val panelData = PanelDataStore(koin.get<Settings>())
+        val panelData = PanelDataStore(koin.get<Settings>(org.koin.core.qualifier.named(com.damminhchien.keyboard.KeyboardApplication.PANEL_STORE)))
         images = ClipImageStore(this)
         thumbnails = ThumbnailCache(images)
         watcher = ClipboardWatcher(this, store, panelData, images).also { it.start() }

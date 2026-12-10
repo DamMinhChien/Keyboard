@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 trở lên: loại lịch sử bảng tạm khỏi cả sao lưu đám mây lẫn chuyển máy qua cáp. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="keyboard_panel_data.xml" />
+        <exclude domain="file" path="clips/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="keyboard_panel_data.xml" />
+        <exclude domain="file" path="clips/" />
+    </device-transfer>
+</data-extraction-rules>
