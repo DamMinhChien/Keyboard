@@ -1,6 +1,38 @@
 package com.damminhchien.keyboard.ui.app
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.AlternateEmail
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Gesture
+import androidx.compose.material.icons.outlined.Height
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.PanTool
+import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Tag
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material.icons.outlined.ZoomIn
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +93,12 @@ private const val LONG_PRESS_STEP = 50
 
 @Composable
 fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
+    val dark = LocalAppDark.current
+    val pageColor = if (dark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer
+    Column(
+        Modifier.fillMaxSize().background(pageColor).statusBarsPadding()
+            .verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp),
+    ) {
         ScreenTitle("Cài đặt", Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         TypingTestField()
         KeyboardSection(settings, onChange)
@@ -76,90 +113,110 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
 @Composable
 private fun KeyboardSection(settings: KeyboardSettings, onChange: SettingsChange) {
     Group("BÀN PHÍM")
-    Label("Bố cục bàn phím")
-    ChipRow(KeyboardLayoutType.entries.map { it to it.label }, settings.layout) { layout ->
-        onChange { it.copy(layout = layout) }
+    SettingsCard {
+        item {
+            BlockRow(Icons.Outlined.Dashboard, "Bố cục bàn phím") {
+                ChipRow(KeyboardLayoutType.entries.map { it to it.label }, settings.layout) { layout ->
+                    onChange { it.copy(layout = layout) }
+                }
+            }
+        }
+        item { SwitchRow(Icons.Outlined.Tag, "Hiển thị hàng phím số", settings.showNumberRow) { v -> onChange { it.copy(showNumberRow = v) } } }
+        item { SwitchRow(Icons.Outlined.AlternateEmail, "Hiển thị phím ký tự đặc biệt", settings.showSpecialKeys) { v -> onChange { it.copy(showSpecialKeys = v) } } }
+        item { SwitchRow(Icons.Outlined.Tune, "Hiển thị thanh công cụ", settings.showToolbar) { v -> onChange { it.copy(showToolbar = v) } } }
+        item { HeightSlider(settings.keyboardHeightPercent) { percent -> onChange { it.copy(keyboardHeightPercent = percent) } } }
+        item {
+            BlockRow(Icons.Outlined.PanTool, "Chế độ một tay") {
+                val modes = listOf(OneHandedMode.OFF to "Tắt", OneHandedMode.LEFT to "Trái", OneHandedMode.RIGHT to "Phải")
+                ChipRow(modes, settings.oneHandedMode) { mode -> onChange { it.copy(oneHandedMode = mode) } }
+            }
+        }
     }
-    SwitchRow("Hàng số", settings.showNumberRow) { v -> onChange { it.copy(showNumberRow = v) } }
-    SwitchRow("Phím ký tự đặc biệt", settings.showSpecialKeys) { v -> onChange { it.copy(showSpecialKeys = v) } }
-    SwitchRow("Thanh công cụ", settings.showToolbar) { v -> onChange { it.copy(showToolbar = v) } }
-    HeightSlider(settings.keyboardHeightPercent) { percent -> onChange { it.copy(keyboardHeightPercent = percent) } }
-    Label("Chế độ một tay")
-    val modes = listOf(OneHandedMode.OFF to "Tắt", OneHandedMode.LEFT to "Trái", OneHandedMode.RIGHT to "Phải")
-    ChipRow(modes, settings.oneHandedMode) { mode -> onChange { it.copy(oneHandedMode = mode) } }
 }
 
 @Composable
 private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
     Group("PHƯƠNG PHÁP NHẬP")
-    Label("Ngôn ngữ bàn phím")
-    val onlyVietnamese = settings.vietnameseEnabled && !settings.englishEnabled
-    val onlyEnglish = settings.englishEnabled && !settings.vietnameseEnabled
-    // Ô của ngôn ngữ duy nhất còn bật bị khóa để luôn có ít nhất một ngôn ngữ.
-    CheckboxRow("Tiếng Việt", settings.vietnameseEnabled, enabled = !onlyVietnamese) { v ->
-        onChange { it.withLanguagesEnabled(vietnamese = v, english = it.englishEnabled) }
+    SettingsCard {
+        item {
+            val onlyVietnamese = settings.vietnameseEnabled && !settings.englishEnabled
+            val onlyEnglish = settings.englishEnabled && !settings.vietnameseEnabled
+            BlockRow(Icons.Outlined.Language, "Ngôn ngữ bàn phím") {
+                // Ô của ngôn ngữ duy nhất còn bật bị khóa để luôn có ít nhất một ngôn ngữ.
+                CheckboxRow("Tiếng Việt", settings.vietnameseEnabled, enabled = !onlyVietnamese) { v ->
+                    onChange { it.withLanguagesEnabled(vietnamese = v, english = it.englishEnabled) }
+                }
+                CheckboxRow("English (US)", settings.englishEnabled, enabled = !onlyEnglish) { v ->
+                    onChange { it.withLanguagesEnabled(vietnamese = it.vietnameseEnabled, english = v) }
+                }
+            }
+        }
+        item {
+            BlockRow(Icons.Outlined.Keyboard, "Kiểu gõ Tiếng Việt") {
+                ChipRow(listOf(InputMode.TELEX to "Telex", InputMode.VNI to "VNI"), settings.vietnameseMethod) { method ->
+                    onChange { it.withVietnameseMethod(method) }
+                }
+            }
+        }
+        item { SwitchRow(Icons.Outlined.Notifications, "Âm thanh khi nhấn phím", settings.soundOn) { v -> onChange { it.copy(soundOn = v) } } }
+        item { SwitchRow(Icons.Outlined.Vibration, "Rung khi gõ phím", settings.vibrateOn) { v -> onChange { it.copy(vibrateOn = v) } } }
+        item { SwitchRow(Icons.Outlined.MoreHoriz, "Đúp phím cách chèn dấu chấm", settings.doubleSpacePeriod) { v -> onChange { it.copy(doubleSpacePeriod = v) } } }
+        item { LongPressSlider(settings.longPressMillis) { ms -> onChange { it.copy(longPressMillis = ms) } } }
+        item { SwitchRow(Icons.Outlined.TouchApp, "Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -> onChange { it.copy(longPressOnRelease = v) } } }
     }
-    CheckboxRow("English (US)", settings.englishEnabled, enabled = !onlyEnglish) { v ->
-        onChange { it.withLanguagesEnabled(vietnamese = it.vietnameseEnabled, english = v) }
-    }
-    Label("Kiểu gõ Tiếng Việt")
-    ChipRow(listOf(InputMode.TELEX to "Telex", InputMode.VNI to "VNI"), settings.vietnameseMethod) { method ->
-        onChange { it.withVietnameseMethod(method) }
-    }
-    SwitchRow("Âm thanh khi gõ", settings.soundOn) { v -> onChange { it.copy(soundOn = v) } }
-    SwitchRow("Rung khi gõ", settings.vibrateOn) { v -> onChange { it.copy(vibrateOn = v) } }
-    SwitchRow("Nhấn cách hai lần thành dấu chấm", settings.doubleSpacePeriod) { v -> onChange { it.copy(doubleSpacePeriod = v) } }
-    LongPressSlider(settings.longPressMillis) { ms -> onChange { it.copy(longPressMillis = ms) } }
-    SwitchRow("Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -> onChange { it.copy(longPressOnRelease = v) } }
-    Text(
+    CardHint(
         if (settings.longPressOnRelease) "Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ (kể cả mở bảng emoji ở dấu phẩy)."
         else "Giữ phím đủ lâu là ký tự phụ hoặc bảng emoji hiện ngay, không cần thả tay.",
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 20.dp),
     )
 }
 
 @Composable
 private fun SmartSection(settings: KeyboardSettings, onChange: SettingsChange) {
     Group("BÀN PHÍM THÔNG MINH")
-    SwitchRow("Tự động viết hoa", settings.autoCapitalize) { v -> onChange { it.copy(autoCapitalize = v) } }
-    // Gợi ý từ và gõ vuốt đang hoãn nên ẩn công tắc (giá trị vẫn nằm trong cài đặt).
+    SettingsCard {
+        item { SwitchRow(Icons.Outlined.TextFields, "Tự động viết hoa", settings.autoCapitalize) { v -> onChange { it.copy(autoCapitalize = v) } } }
+        // Gợi ý từ và gõ vuốt đang hoãn nên ẩn công tắc (giá trị vẫn nằm trong cài đặt).
+    }
 }
 
 @Composable
 private fun ClipboardSection(settings: KeyboardSettings, onChange: SettingsChange) {
     Group("BẢNG TẠM")
-    SwitchRow("Lưu lịch sử bảng tạm", settings.clipboardHistory) { v -> onChange { it.copy(clipboardHistory = v) } }
-    if (settings.clipboardHistory) {
-        Label("Thời gian lưu")
-        ChipRow(ClipRetention.entries.map { it to it.label }, settings.clipboardRetention) { r ->
-            onChange { it.copy(clipboardRetention = r) }
+    SettingsCard {
+        item { SwitchRow(Icons.Outlined.ContentPaste, "Lưu lịch sử bảng tạm", settings.clipboardHistory) { v -> onChange { it.copy(clipboardHistory = v) } } }
+        if (settings.clipboardHistory) {
+            item {
+                BlockRow(Icons.Outlined.Schedule, "Thời gian lưu") {
+                    ChipRow(ClipRetention.entries.map { it to it.label }, settings.clipboardRetention) { r ->
+                        onChange { it.copy(clipboardRetention = r) }
+                    }
+                }
+            }
+            item { SwitchRow(Icons.Outlined.Image, "Lưu ảnh đã sao chép", settings.clipboardImages) { v -> onChange { it.copy(clipboardImages = v) } } }
         }
-        Text(
-            "Mục đã ghim không bao giờ tự xoá.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 4.dp),
-        )
-        SwitchRow("Lưu ảnh đã sao chép", settings.clipboardImages) { v -> onChange { it.copy(clipboardImages = v) } }
+        item { SwitchRow(Icons.Outlined.ZoomIn, "Phóng to phím khi chạm", settings.keyPreview) { v -> onChange { it.copy(keyPreview = v) } } }
     }
-    SwitchRow("Phóng to phím khi chạm", settings.keyPreview) { v -> onChange { it.copy(keyPreview = v) } }
+    if (settings.clipboardHistory) CardHint("Mục đã ghim không bao giờ tự xoá.")
 }
 
 @Composable
 private fun VoiceSection() {
     val actions = LocalAppActions.current
     Group("GIỌNG NÓI")
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("Quyền micro", modifier = Modifier.weight(1f))
-        if (actions.micGranted) {
-            Text("Đã cấp", color = MaterialTheme.colorScheme.primary)
-        } else {
-            Button(onClick = actions.onRequestMic) { Text("Cấp quyền") }
+    SettingsCard {
+        item {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RowIcon(Icons.Outlined.Mic)
+                Text("Quyền micro", modifier = Modifier.weight(1f).padding(start = 16.dp))
+                if (actions.micGranted) {
+                    Text("Đã cấp", color = MaterialTheme.colorScheme.primary)
+                } else {
+                    Button(onClick = actions.onRequestMic) { Text("Cấp quyền") }
+                }
+            }
         }
     }
 }
@@ -168,7 +225,18 @@ private fun VoiceSection() {
 private fun SupportSection() {
     var showPrivacy by remember { mutableStateOf(false) }
     Group("HỖ TRỢ")
-    Text("Chính sách quyền riêng tư", modifier = Modifier.fillMaxWidth().clickable { showPrivacy = true }.padding(horizontal = 20.dp, vertical = 14.dp))
+    SettingsCard {
+        item {
+            Row(
+                Modifier.fillMaxWidth().clickable { showPrivacy = true }.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RowIcon(Icons.Outlined.PrivacyTip)
+                Text("Chính sách quyền riêng tư", modifier = Modifier.weight(1f).padding(start = 16.dp))
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
     if (showPrivacy) {
         AlertDialog(
             onDismissRequest = { showPrivacy = false },
@@ -183,36 +251,37 @@ private fun SupportSection() {
 @Composable
 private fun HeightSlider(percent: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
-    val shown = dragging.roundToInt()
-    Label("Chiều cao bàn phím: $shown%")
-    Slider(
-        value = dragging,
-        onValueChange = { dragging = it },
-        onValueChangeFinished = { onFinished(snapHeight(dragging)) },
-        valueRange = MIN_KEYBOARD_HEIGHT_PERCENT.toFloat()..MAX_KEYBOARD_HEIGHT_PERCENT.toFloat(),
-        steps = (MAX_KEYBOARD_HEIGHT_PERCENT - MIN_KEYBOARD_HEIGHT_PERCENT) / HEIGHT_STEP - 1,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-    )
+    BlockRow(Icons.Outlined.Height, "Chiều cao bàn phím", value = "${dragging.roundToInt()}%") {
+        Slider(
+            value = dragging,
+            onValueChange = { dragging = it },
+            onValueChangeFinished = { onFinished(snapHeight(dragging)) },
+            valueRange = MIN_KEYBOARD_HEIGHT_PERCENT.toFloat()..MAX_KEYBOARD_HEIGHT_PERCENT.toFloat(),
+            steps = (MAX_KEYBOARD_HEIGHT_PERCENT - MIN_KEYBOARD_HEIGHT_PERCENT) / HEIGHT_STEP - 1,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 /** Thanh trượt thời gian giữ phím, bước 50 ms. */
 @Composable
 private fun LongPressSlider(millis: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(millis) { mutableFloatStateOf(millis.toFloat()) }
-    Label("Thời gian giữ phím: ${(dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP} ms")
-    Slider(
-        value = dragging,
-        onValueChange = { dragging = it },
-        onValueChangeFinished = {
-            onFinished(
-                ((dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP)
-                    .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
-            )
-        },
-        valueRange = MIN_LONG_PRESS_MILLIS.toFloat()..MAX_LONG_PRESS_MILLIS.toFloat(),
-        steps = (MAX_LONG_PRESS_MILLIS - MIN_LONG_PRESS_MILLIS) / LONG_PRESS_STEP - 1,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-    )
+    BlockRow(Icons.Outlined.Gesture, "Thời gian giữ phím", value = "${(dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP} ms") {
+        Slider(
+            value = dragging,
+            onValueChange = { dragging = it },
+            onValueChangeFinished = {
+                onFinished(
+                    ((dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP)
+                        .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
+                )
+            },
+            valueRange = MIN_LONG_PRESS_MILLIS.toFloat()..MAX_LONG_PRESS_MILLIS.toFloat(),
+            steps = (MAX_LONG_PRESS_MILLIS - MIN_LONG_PRESS_MILLIS) / LONG_PRESS_STEP - 1,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 /** Làm tròn về bội số 5 gần nhất trong khoảng cho phép. */
@@ -222,7 +291,7 @@ private fun snapHeight(value: Float): Int =
 @Composable
 private fun <T> ChipRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+        Modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         options.forEach { (value, label) ->
@@ -231,26 +300,92 @@ private fun <T> ChipRow(options: List<Pair<T, String>>, selected: T, onSelect: (
     }
 }
 
+/** Tiêu đề nhóm, chữ nhỏ xám nằm trên thẻ. */
 @Composable
 private fun Group(title: String) {
-    Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 20.dp, top = 20.dp, bottom = 6.dp))
+    Text(
+        title,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 36.dp, top = 22.dp, bottom = 8.dp),
+    )
 }
 
-/** Nhãn nhỏ đặt trên hàng chip hoặc thanh trượt. */
+/** Chú thích nhỏ ngay dưới một thẻ. */
 @Composable
-private fun Label(text: String) {
-    Text(text, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 4.dp))
+private fun CardHint(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 36.dp, end = 36.dp, top = 8.dp),
+    )
 }
 
+/** Các mục của một thẻ; [SettingsCard] vẽ vạch ngăn giữa các mục. */
+private class CardItems {
+    val list = mutableListOf<@Composable () -> Unit>()
+    fun item(content: @Composable () -> Unit) {
+        list += content
+    }
+}
+
+/** Thẻ bo góc chứa một nhóm cài đặt, các mục cách nhau bằng vạch mảnh. */
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable { onChecked(!checked) }.padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+private fun SettingsCard(build: CardItems.() -> Unit) {
+    val items = CardItems().apply(build).list
+    val dark = LocalAppDark.current
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface,
     ) {
-        Text(label, modifier = Modifier.weight(1f))
+        Column {
+            items.forEachIndexed { index, content ->
+                if (index > 0) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(start = 72.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                    )
+                }
+                content()
+            }
+        }
+    }
+}
+
+/** Ô vuông bo góc chứa biểu tượng đầu mỗi dòng. */
+@Composable
+private fun RowIcon(icon: ImageVector) {
+    Box(
+        Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Dòng có tiêu đề (và giá trị bên phải) với phần điều khiển (chip, thanh trượt, ô chọn) nằm bên dưới. */
+@Composable
+private fun BlockRow(icon: ImageVector, title: String, value: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RowIcon(icon)
+            Text(title, modifier = Modifier.weight(1f).padding(start = 16.dp))
+            if (value != null) Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Column(Modifier.padding(top = 8.dp)) { content() }
+    }
+}
+
+@Composable
+private fun SwitchRow(icon: ImageVector, label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable { onChecked(!checked) }.padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RowIcon(icon)
+        Text(label, modifier = Modifier.weight(1f).padding(horizontal = 16.dp))
         Switch(checked = checked, onCheckedChange = onChecked)
     }
 }
@@ -258,7 +393,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChecked: (Boolean) -> U
 @Composable
 private fun CheckboxRow(label: String, checked: Boolean, enabled: Boolean, onChecked: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(enabled = enabled) { onChecked(!checked) }.padding(horizontal = 20.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().clickable(enabled = enabled) { onChecked(!checked) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = onChecked, enabled = enabled)
