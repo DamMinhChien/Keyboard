@@ -113,8 +113,8 @@ private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
     LongPressSlider(settings.longPressMillis) { ms -> onChange { it.copy(longPressMillis = ms) } }
     SwitchRow("Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -> onChange { it.copy(longPressOnRelease = v) } }
     Text(
-        if (settings.longPressOnRelease) "Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ."
-        else "Giữ phím đủ lâu là ký tự phụ được gõ ngay, không cần thả tay.",
+        if (settings.longPressOnRelease) "Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ (kể cả mở bảng emoji ở dấu phẩy)."
+        else "Giữ phím đủ lâu là ký tự phụ hoặc bảng emoji hiện ngay, không cần thả tay.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 20.dp),
