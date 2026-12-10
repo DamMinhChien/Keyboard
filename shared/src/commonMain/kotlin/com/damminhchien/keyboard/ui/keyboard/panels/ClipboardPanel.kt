@@ -103,14 +103,6 @@ fun ClipboardPanel(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
             )
-        } else {
-            Text(
-                "Mục chưa ghim tự xoá sau ${retention.label}",
-                color = textColor.copy(alpha = 0.6f),
-                fontSize = 11.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
-            )
         }
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (shown.isEmpty()) {

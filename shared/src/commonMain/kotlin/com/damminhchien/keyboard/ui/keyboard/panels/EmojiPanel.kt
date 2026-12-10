@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material3.Icon
@@ -83,11 +84,18 @@ fun EmojiPanel(
     val isEmoticon = selected == EmojiCategory.EMOTICONS
 
     Column(modifier.fillMaxWidth().height(height)) {
-        // Hàng tab danh mục
-        Row(
-            Modifier.fillMaxWidth().height(TopRowHeight).horizontalScroll(rememberScrollState()),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        // Hàng tab danh mục, nút quay lại ở góc trên trái
+        Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(TopRowHeight).clickable { onAction(KeyAction.ClosePanel) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = iconColor)
+            }
+            Row(
+                Modifier.weight(1f).height(TopRowHeight).horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             EmojiCategory.entries.forEach { cat ->
                 val active = cat == selected
                 Box(
@@ -123,6 +131,7 @@ fun EmojiPanel(
                         )
                     }
                 }
+            }
             }
         }
         // Lưới emoji
