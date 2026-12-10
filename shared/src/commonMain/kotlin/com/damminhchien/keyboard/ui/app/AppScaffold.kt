@@ -74,6 +74,8 @@ import com.damminhchien.keyboard.settings.SettingsStore
 import com.damminhchien.keyboard.settings.withThemeSelected
 import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
 import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import org.koin.compose.koinInject
 
 /** Khóa tab Cài đặt, trùng `AppIntents.TAB_SETTINGS` bên androidApp. */
@@ -256,9 +258,9 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                         .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) }),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(Spacing.lg))
                     // Mục đang chọn: icon nằm trong vòng tròn nổi, chỗ này chừa trống.
-                    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(IconSize.xxl), contentAlignment = Alignment.Center) {
                         if (!selected) Icon(iconOf(tab, false), contentDescription = null, tint = tint)
                     }
                     Text(
@@ -267,7 +269,7 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                         maxLines = 1,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = Spacing.xs),
                     )
                 }
             }
@@ -275,11 +277,11 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
         if (widthPx > 0f) {
             Box(
                 Modifier
-                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), 4.dp.roundToPx()) }
+                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), Spacing.xs.roundToPx()) }
                     .size(NavCircle)
-                    .shadow(10.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
+                    .shadow(NavCircleShadow, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
                     .background(if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh, CircleShape)
-                    .border(2.5.dp, ring, CircleShape),
+                    .border(NavCircleRing, ring, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Crossfade(current, label = "navIcon") { t ->
@@ -289,3 +291,6 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
         }
     }
 }
+
+private val NavCircleShadow = 10.dp
+private val NavCircleRing = 2.5.dp

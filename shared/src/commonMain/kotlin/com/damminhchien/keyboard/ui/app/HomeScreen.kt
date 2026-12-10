@@ -60,6 +60,11 @@ import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.theme.ThemeCategory
 import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.ui.BorderWidth
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
@@ -99,13 +104,13 @@ fun HomeScreen(
     }
     val custom = remember(customTheme) { customTheme?.toTheme() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
+        Column(Modifier.padding(start = Spacing.xxl, end = Spacing.xxl, top = Spacing.md, bottom = Spacing.xl)) {
             ScreenTitle("Giao diện")
         }
-        TypingTestField(Modifier.padding(bottom = 16.dp))
+        TypingTestField(Modifier.padding(bottom = Spacing.xl))
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xxl),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxxl),
         ) {
             items(ThemeFilter.entries) { f ->
                 CategoryTab(f.label, f == filter) { filter = f }
@@ -113,9 +118,14 @@ fun HomeScreen(
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            contentPadding = PaddingValues(
+                start = Spacing.xxl,
+                end = Spacing.xxl,
+                top = Spacing.xxl,
+                bottom = Spacing.xxxl,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxl),
         ) {
             val shown = when (filter) {
                 ThemeFilter.ALL -> listOfNotNull(custom) + Themes.all
@@ -133,7 +143,7 @@ fun HomeScreen(
                         "Chưa có theme nào. Chọn một theme, nó sẽ hiện ở đây.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 24.dp),
+                        modifier = Modifier.padding(vertical = Spacing.xxxl),
                     )
                 }
             }
@@ -150,8 +160,12 @@ fun HomeScreen(
 @Composable
 private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Unit)? = null, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
-    val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant)
+    val shape = RoundedCornerShape(Corner.xl)
+    val border = if (selected) {
+        BorderStroke(BorderWidth.thick, colors.primary)
+    } else {
+        BorderStroke(BorderWidth.thin, colors.outlineVariant)
+    }
     val description = if (selected) "${theme.name}, đang dùng" else theme.name
     Column(
         Modifier
@@ -167,22 +181,32 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
             Box(Modifier.matchParentSize().border(border, shape))
             if (onEdit != null) {
                 Box(
-                    Modifier.align(Alignment.TopStart).padding(10.dp).size(30.dp)
+                    Modifier.align(Alignment.TopStart).padding(Spacing.lg).size(ControlSize.badgeLarge)
                         .clip(CircleShape).background(colors.surface.copy(alpha = 0.9f))
                         .clickable(role = Role.Button, onClick = onEdit)
                         .semantics { contentDescription = "Sửa theme của tôi" },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Edit, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(16.dp))
+                    Icon(
+                        Icons.Filled.Edit,
+                        contentDescription = null,
+                        tint = colors.onSurface,
+                        modifier = Modifier.size(IconSize.md),
+                    )
                 }
             }
             if (selected) {
                 Box(
-                    Modifier.align(Alignment.TopEnd).padding(10.dp).size(26.dp)
+                    Modifier.align(Alignment.TopEnd).padding(Spacing.lg).size(ControlSize.badgeSmall)
                         .clip(CircleShape).background(colors.primary),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(16.dp))
+                    Icon(
+                        Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = colors.onPrimary,
+                        modifier = Modifier.size(IconSize.md),
+                    )
                 }
             }
         }
@@ -191,7 +215,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
             style = MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) colors.primary else colors.onSurface,
-            modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            modifier = Modifier.padding(start = Spacing.xs, top = Spacing.md),
         )
     }
 }
@@ -204,9 +228,9 @@ internal fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) 
     val underline by animateDpAsState(if (selected) 24.dp else 0.dp, label = "tabUnderline")
     Column(
         Modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Corner.sm))
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
-            .padding(vertical = 6.dp),
+            .padding(vertical = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -216,8 +240,11 @@ internal fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) 
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1,
         )
-        Spacer(Modifier.height(4.dp))
-        Box(Modifier.width(underline).height(3.dp).clip(RoundedCornerShape(2.dp)).background(colors.primary))
+        Spacer(Modifier.height(Spacing.xs))
+        Box(
+            Modifier.width(underline).height(BorderWidth.thick)
+                .clip(RoundedCornerShape(Corner.xxs)).background(colors.primary),
+        )
     }
 }
 
@@ -250,20 +277,25 @@ internal fun ThemePreview(theme: KeyboardTheme) {
 @Composable
 private fun CreateThemeCard(onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(Corner.xl)
     Column(Modifier.clip(shape).clickable(role = Role.Button, onClick = onClick)) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(KeyboardDesignWidth.toFloat() / KeyboardDesignHeight)
-                .clip(shape).background(colors.surfaceContainer).border(BorderStroke(1.dp, colors.outlineVariant), shape),
+                .clip(shape).background(colors.surfaceContainer).border(BorderStroke(BorderWidth.thin, colors.outlineVariant), shape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(40.dp))
+            Icon(
+                Icons.Filled.Add,
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(ControlSize.iconBox),
+            )
         }
         Text(
             "Tạo theme riêng",
             style = MaterialTheme.typography.titleMedium,
             color = colors.primary,
-            modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            modifier = Modifier.padding(start = Spacing.xs, top = Spacing.md),
         )
     }
 }

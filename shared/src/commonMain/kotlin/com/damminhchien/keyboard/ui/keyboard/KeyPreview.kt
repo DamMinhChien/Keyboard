@@ -15,8 +15,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
 import kotlin.math.roundToInt
 
 /** Phím đang được nhấn: nhãn và vùng của phím theo toạ độ root. */
@@ -26,7 +27,7 @@ internal data class KeyPreviewState(val label: String, val bounds: Rect)
 @Composable
 internal fun KeyPreviewBubble(theme: KeyboardTheme, label: String, rect: PreviewRect) {
     val density = LocalDensity.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(Corner.md)
     Box(
         Modifier
             .offset { IntOffset(rect.left.roundToInt(), rect.top.roundToInt()) }
@@ -35,6 +36,6 @@ internal fun KeyPreviewBubble(theme: KeyboardTheme, label: String, rect: Preview
             .background(Color(theme.keyColor), shape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = Color(theme.keyTextColor), fontSize = 30.sp, maxLines = 1)
+        Text(label, color = Color(theme.keyTextColor), fontSize = FontSize.display, maxLines = 1)
     }
 }

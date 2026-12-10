@@ -21,10 +21,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.IconSize
 
 private fun ToolbarItem.icon(): ImageVector = when (this) {
     ToolbarItem.SETTINGS -> Icons.Outlined.Settings
@@ -59,7 +59,7 @@ internal fun Toolbar(theme: KeyboardTheme, settings: KeyboardSettings, onAction:
                     item.icon(),
                     contentDescription = item.description(),
                     tint = if (active) theme.accentColor() else Color(theme.toolbarIconColor),
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(IconSize.lg),
                 )
             }
         }

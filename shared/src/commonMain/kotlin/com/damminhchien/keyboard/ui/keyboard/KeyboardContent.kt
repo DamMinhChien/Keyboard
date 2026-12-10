@@ -54,6 +54,9 @@ import com.damminhchien.keyboard.keyboard.ShiftState
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.spaceLabel
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.panels.ClipboardPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EditPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EmojiPanel
@@ -98,7 +101,7 @@ fun KeyboardContent(
             .onGloballyPositioned { rootBounds = it.boundsInRoot() },
     ) {
         OneHandedFrame(settings.oneHandedMode, frameHeight, theme, onAction) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.xxs, vertical = Spacing.xs)) {
                 val panel = uiState.panel
                 if (panel != null) {
                     // Bảng tự vẽ tiêu đề, thay cả thanh công cụ lẫn thân phím và giữ nguyên chiều cao.
@@ -205,7 +208,12 @@ private fun ColumnScope.SideIconButton(
         Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = description, tint = Color(theme.toolbarIconColor), modifier = Modifier.size(24.dp))
+        Icon(
+            icon,
+            contentDescription = description,
+            tint = Color(theme.toolbarIconColor),
+            modifier = Modifier.size(IconSize.xl),
+        )
     }
 }
 
@@ -273,7 +281,7 @@ private fun RowScope.KeyCell(
     }
 
     Box(
-        Modifier.weight(spec.weight).fillMaxSize().padding(2.dp)
+        Modifier.weight(spec.weight).fillMaxSize().padding(Spacing.xxs)
             .onGloballyPositioned { bounds = it.boundsInRoot() }
             .themedKey(theme, pressed, spec.function, col, phase)
             .then(if (spec.highlighted) Modifier.background(Color(theme.keyTextColor)) else Modifier)
@@ -322,7 +330,7 @@ private fun RowScope.KeyCell(
                 EnterIcon.SEARCH -> Icons.Outlined.Search
                 EnterIcon.SEND -> Icons.AutoMirrored.Outlined.Send
             }
-            Icon(vector, contentDescription = spec.label, tint = textColor, modifier = Modifier.size(24.dp))
+            Icon(vector, contentDescription = spec.label, tint = textColor, modifier = Modifier.size(IconSize.xl))
         } else {
             Text(
                 spec.label,
@@ -338,8 +346,8 @@ private fun RowScope.KeyCell(
             Text(
                 spec.hint.toString(),
                 color = Color(theme.keyTextColor).copy(alpha = 0.6f),
-                fontSize = 10.sp,
-                modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 2.dp),
+                fontSize = FontSize.xxs,
+                modifier = Modifier.align(Alignment.TopEnd).padding(end = Spacing.xs, top = Spacing.xxs),
             )
         }
         if (spec.hintIcon != null) {
@@ -347,13 +355,14 @@ private fun RowScope.KeyCell(
                 spec.hintIcon,
                 contentDescription = null,
                 tint = Color(theme.keyTextColor).copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 3.dp).size(11.dp),
+                modifier = Modifier.align(Alignment.TopEnd)
+                    .padding(end = Spacing.xs, top = HintTopPadding).size(HintIconSize),
             )
         }
         if (spec.underline) {
             Box(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
-                    .width(16.dp).height(2.dp).background(textColor),
+                Modifier.align(Alignment.BottomCenter).padding(bottom = Spacing.sm)
+                    .width(UnderlineWidth).height(Spacing.xxs).background(textColor),
             )
         }
     }
@@ -434,3 +443,7 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
         }
     }
 }
+
+private val HintTopPadding = 3.dp
+private val HintIconSize = 11.dp
+private val UnderlineWidth = 16.dp

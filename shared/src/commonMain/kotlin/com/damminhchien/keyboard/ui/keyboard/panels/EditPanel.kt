@@ -36,8 +36,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.EditCommand
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
@@ -61,7 +63,7 @@ fun EditPanel(
     val selectBackground = if (selecting) theme.accentColor().copy(alpha = 0.35f) else Color(theme.keyColor)
     Column(modifier.fillMaxWidth().height(height)) {
         PanelHeader(title = "Sửa văn bản", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
-        Row(Modifier.fillMaxWidth().weight(3f).padding(horizontal = 2.dp)) {
+        Row(Modifier.fillMaxWidth().weight(3f).padding(horizontal = Spacing.xxs)) {
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.LEFT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft)
             }
@@ -80,7 +82,7 @@ fun EditPanel(
             }
         }
         // Hàng dưới cao khoảng một phím.
-        Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp, vertical = 0.dp)) {
+        Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs, vertical = 0.dp)) {
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.HOME, onAction, icon = Icons.Outlined.FirstPage)
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.END, onAction, icon = Icons.Outlined.LastPage)
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.CUT, onAction, label = "CẮT")
@@ -106,8 +108,8 @@ private fun EditPanelCell(
     val currentOnAction by rememberUpdatedState(onAction)
     val action = KeyAction.Edit(command)
     Box(
-        modifier.padding(2.dp)
-            .clip(RoundedCornerShape(6.dp))
+        modifier.padding(Spacing.xxs)
+            .clip(RoundedCornerShape(Corner.xs))
             .background(if (pressed) Color(theme.keyPressedColor) else background)
             .pointerInput(command, repeat) {
                 detectTapGestures(
@@ -147,7 +149,7 @@ private fun EditPanelCell(
             Text(
                 label,
                 color = Color(theme.keyTextColor),
-                fontSize = 13.sp,
+                fontSize = FontSize.md,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
             )

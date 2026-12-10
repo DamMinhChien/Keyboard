@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.update
 
 import android.content.Context
 import android.util.Log
+import com.damminhchien.keyboard.AppInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -37,7 +38,7 @@ class UpdateChecker(context: Context, private val currentVersion: String) {
             connection.connectTimeout = TIMEOUT_MILLIS
             connection.readTimeout = TIMEOUT_MILLIS
             connection.setRequestProperty("Accept", "application/vnd.github+json")
-            connection.setRequestProperty("User-Agent", "Keyboard-Android")
+            connection.setRequestProperty("User-Agent", AppInfo.USER_AGENT)
             val code = connection.responseCode
             if (code != HttpURLConnection.HTTP_OK) throw IOException("HTTP $code")
             return connection.inputStream.bufferedReader().use { it.readText() }
@@ -50,7 +51,7 @@ class UpdateChecker(context: Context, private val currentVersion: String) {
         const val TAG = "UpdateChecker"
         const val PREFS = "update_check"
         const val KEY_LAST_CHECK = "last_check_millis"
-        const val LATEST_RELEASE_URL = "https://api.github.com/repos/DamMinhChien/Keyboard/releases/latest"
+        const val LATEST_RELEASE_URL = "https://api.github.com/repos/${AppInfo.GITHUB_REPO}/releases/latest"
         const val TIMEOUT_MILLIS = 10_000
         const val AUTO_CHECK_INTERVAL_MILLIS = 24L * 60 * 60 * 1000
     }

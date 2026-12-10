@@ -30,8 +30,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.AppInfo
 import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.settings.KeyboardSettings
+import com.damminhchien.keyboard.ui.BorderWidth
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.rememberKeyFontFamily
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.runtime.getValue
@@ -41,7 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
 import com.damminhchien.keyboard.font.TextFonts
 
-private const val SAMPLE = "Gõ thử Keyboard 123"
+private const val SAMPLE = "Gõ thử ${AppInfo.NAME} 123"
 
 /**
  * Tab Phông chữ có hai phần: font thật cho chữ trên phím (đổi giao diện bàn phím), và kiểu chữ Unicode
@@ -51,22 +56,27 @@ private const val SAMPLE = "Gõ thử Keyboard 123"
 fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
     var section by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
+        Column(Modifier.padding(start = Spacing.xxl, end = Spacing.xxl, top = Spacing.md, bottom = Spacing.xl)) {
             ScreenTitle("Phông chữ")
         }
-        TypingTestField(Modifier.padding(bottom = 16.dp))
+        TypingTestField(Modifier.padding(bottom = Spacing.xl))
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xxl),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxxl),
         ) {
             item { CategoryTab("Chữ trên phím", section == 0) { section = 0 } }
             item { CategoryTab("Chữ gõ ra", section == 1) { section = 1 } }
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(
+                start = Spacing.xxl,
+                end = Spacing.xxl,
+                top = Spacing.xl,
+                bottom = Spacing.xxxl,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
             if (section == 0) {
                 items(KeyFonts.all, key = { "k" + it.id }) { font ->
@@ -94,8 +104,12 @@ fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> Key
 @Composable
 private fun FontCard(name: String, sample: String, family: FontFamily, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
-    val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant)
+    val shape = RoundedCornerShape(Corner.xl)
+    val border = if (selected) {
+        BorderStroke(BorderWidth.thick, colors.primary)
+    } else {
+        BorderStroke(BorderWidth.thin, colors.outlineVariant)
+    }
     Surface(
         shape = shape,
         color = colors.surface,
@@ -105,7 +119,7 @@ private fun FontCard(name: String, sample: String, family: FontFamily, selected:
             .heightIn(min = 112.dp)
             .clickable(role = Role.Button, onClick = onClick),
     ) {
-        Box(Modifier.padding(14.dp)) {
+        Box(Modifier.padding(Spacing.xl)) {
             Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     name,
@@ -118,15 +132,20 @@ private fun FontCard(name: String, sample: String, family: FontFamily, selected:
                     fontFamily = family,
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = Spacing.md),
                 )
             }
             if (selected) {
                 Box(
-                    Modifier.align(Alignment.TopEnd).size(22.dp).background(colors.primary, CircleShape),
+                    Modifier.align(Alignment.TopEnd).size(IconSize.lg).background(colors.primary, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Check, contentDescription = "Đang dùng", tint = colors.onPrimary, modifier = Modifier.size(14.dp))
+                    Icon(
+                        Icons.Filled.Check,
+                        contentDescription = "Đang dùng",
+                        tint = colors.onPrimary,
+                        modifier = Modifier.size(IconSize.sm),
+                    )
                 }
             }
         }

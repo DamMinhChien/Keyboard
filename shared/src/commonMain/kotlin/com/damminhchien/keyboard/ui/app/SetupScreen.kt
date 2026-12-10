@@ -61,6 +61,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.rainbow
 import kotlin.math.PI
 import kotlin.math.sin
@@ -81,14 +84,14 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
     }
     Column(
         Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 24.dp),
+            .padding(horizontal = Spacing.xxxl, vertical = Spacing.xxxl),
     ) {
-        Reveal(shown, 0) { LedKeyboardHero(Modifier.fillMaxWidth().height(168.dp)) }
-        Spacer(Modifier.height(32.dp))
+        Reveal(shown, 0) { LedKeyboardHero(Modifier.fillMaxWidth().height(HeroHeight)) }
+        Spacer(Modifier.height(Spacing.huge))
         Reveal(shown, 1) {
             Column {
                 Text("Gõ phím, phát sáng", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(Spacing.sm))
                 Text(
                     "Hai bước nhanh để bắt đầu dùng.",
                     style = MaterialTheme.typography.bodyLarge,
@@ -96,7 +99,7 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
                 )
             }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxxl))
         Reveal(shown, 2) {
             StepCard(
                 number = 1,
@@ -108,7 +111,7 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
                 onClick = onOpenImeSettings,
             )
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Spacing.lg))
         Reveal(shown, 3) {
             StepCard(
                 number = 2,
@@ -143,10 +146,10 @@ private fun LedKeyboardHero(modifier: Modifier = Modifier) {
         label = "phase",
     )
     Box(
-        modifier.clip(RoundedCornerShape(28.dp))
+        modifier.clip(RoundedCornerShape(Corner.xxxl))
             .background(Brush.verticalGradient(listOf(Color(0xFF1B1C2B), Color(0xFF0C0D14)))),
     ) {
-        Canvas(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 18.dp)) {
+        Canvas(Modifier.fillMaxSize().padding(horizontal = Spacing.xl, vertical = Spacing.xxl)) {
             // Quầng sáng phía dưới đổi màu theo pha.
             drawCircle(
                 brush = Brush.radialGradient(
@@ -222,30 +225,30 @@ private fun StepCard(
         StepState.LOCKED -> colors.outlineVariant
     }
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(Corner.xxl),
         color = container,
         border = BorderStroke(if (state == StepState.ACTIVE) 2.dp else 1.dp, borderColor),
         modifier = Modifier.fillMaxWidth().alpha(if (state == StepState.LOCKED) 0.6f else 1f),
     ) {
-        Column(Modifier.padding(18.dp)) {
+        Column(Modifier.padding(Spacing.xxl)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StepBadge(number, state)
-                Spacer(Modifier.size(14.dp))
+                Spacer(Modifier.size(Spacing.xl))
                 Column {
                     Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
                         description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp),
+                        modifier = Modifier.padding(top = Spacing.xxs),
                     )
                 }
             }
             AnimatedVisibility(visible = state == StepState.ACTIVE) {
                 Button(
                     onClick = onClick,
-                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(48.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl).height(ControlSize.touchTarget),
+                    shape = RoundedCornerShape(Corner.lg),
                 ) { Text(buttonLabel, fontWeight = FontWeight.SemiBold) }
             }
             AnimatedVisibility(visible = state == StepState.DONE) {
@@ -253,7 +256,7 @@ private fun StepCard(
                     doneLabel,
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.primary,
-                    modifier = Modifier.padding(top = 12.dp),
+                    modifier = Modifier.padding(top = Spacing.lg),
                 )
             }
         }
@@ -272,7 +275,7 @@ private fun StepBadge(number: Int, state: StepState) {
         },
         label = "badgeFill",
     )
-    Box(Modifier.size(40.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(ControlSize.iconBox).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
         AnimatedContent(
             targetState = state == StepState.DONE,
             transitionSpec = {
@@ -294,3 +297,5 @@ private fun StepBadge(number: Int, state: StepState) {
         }
     }
 }
+
+private val HeroHeight = 168.dp

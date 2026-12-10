@@ -75,6 +75,10 @@ import com.damminhchien.keyboard.settings.MIN_LONG_PRESS_MILLIS
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.withLanguagesEnabled
 import com.damminhchien.keyboard.settings.withVietnameseMethod
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.update.ReleaseInfo
 import com.damminhchien.keyboard.update.UpdateResult
 import kotlinx.coroutines.launch
@@ -111,9 +115,9 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
     val pageColor = if (dark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer
     Column(
         Modifier.fillMaxSize().background(pageColor).statusBarsPadding()
-            .verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp),
+            .verticalScroll(rememberScrollState()).padding(top = Spacing.md, bottom = Spacing.xxxl),
     ) {
-        ScreenTitle("Cài đặt", Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+        ScreenTitle("Cài đặt", Modifier.padding(horizontal = Spacing.xxl, vertical = Spacing.xs))
         TypingTestField()
         KeyboardSection(settings, onChange)
         InputSection(settings, onChange)
@@ -226,11 +230,11 @@ private fun VoiceSection() {
     SettingsCard("GIỌNG NÓI") {
         item {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().padding(horizontal = Spacing.xl, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RowIcon(Icons.Outlined.Mic)
-                Text("Quyền micro", modifier = Modifier.weight(1f).padding(start = 16.dp))
+                Text("Quyền micro", modifier = Modifier.weight(1f).padding(start = Spacing.xl))
                 if (actions.micGranted) {
                     Text("Đã cấp", color = MaterialTheme.colorScheme.primary)
                 } else {
@@ -300,17 +304,17 @@ private fun SupportSection() {
 @Composable
 private fun LinkRow(icon: ImageVector, label: String, value: String? = null, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = Spacing.xl, vertical = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RowIcon(icon)
-        Text(label, modifier = Modifier.weight(1f).padding(start = 16.dp))
+        Text(label, modifier = Modifier.weight(1f).padding(start = Spacing.xl))
         if (value != null) {
             Text(
                 value,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 8.dp),
+                modifier = Modifier.padding(horizontal = Spacing.md),
             )
         }
         Icon(
@@ -385,15 +389,15 @@ private fun <T> ChoiceRow(
     val selectedIndex = options.indexOfFirst { it.first == selected }.coerceAtLeast(0)
     Column(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(horizontal = 16.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(Spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RowIcon(icon)
-            Text(title, modifier = Modifier.weight(1f).padding(start = 16.dp))
+            Text(title, modifier = Modifier.weight(1f).padding(start = Spacing.xl))
             Text(
                 options[selectedIndex].second,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 8.dp),
+                modifier = Modifier.padding(horizontal = Spacing.md),
             )
             Icon(
                 if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.UnfoldMore,
@@ -406,7 +410,7 @@ private fun <T> ChoiceRow(
                 labels = options.map { it.second },
                 selectedIndex = selectedIndex,
                 onSelect = { index -> onSelect(options[index].first) },
-                modifier = Modifier.padding(start = 72.dp, end = 16.dp, bottom = 8.dp),
+                modifier = Modifier.padding(start = 72.dp, end = Spacing.xl, bottom = Spacing.md),
             )
         }
     }
@@ -419,7 +423,7 @@ private fun Group(title: String) {
         title,
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 36.dp, top = 22.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = 36.dp, top = Spacing.xxxl, bottom = Spacing.md),
     )
 }
 
@@ -430,7 +434,7 @@ private fun CardHint(text: String) {
         text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 36.dp, end = 36.dp, top = 8.dp),
+        modifier = Modifier.padding(start = 36.dp, end = 36.dp, top = Spacing.md),
     )
 }
 
@@ -451,8 +455,8 @@ private fun SettingsCard(title: String, build: CardItems.() -> Unit) {
     Column {
         Group(title)
         Surface(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(24.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xl),
+            shape = RoundedCornerShape(Corner.xxl),
             color = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface,
         ) {
             Column {
@@ -474,34 +478,41 @@ private fun SettingsCard(title: String, build: CardItems.() -> Unit) {
 @Composable
 private fun RowIcon(icon: ImageVector) {
     Box(
-        Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+        Modifier.size(ControlSize.iconBox).clip(RoundedCornerShape(Corner.md))
+            .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(
+            icon,
+            contentDescription = null,
+            modifier = Modifier.size(IconSize.lg),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 /** Dòng có tiêu đề (và giá trị bên phải) với phần điều khiển (chip, thanh trượt, ô chọn) nằm bên dưới. */
 @Composable
 private fun BlockRow(icon: ImageVector, title: String, value: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.xl, vertical = Spacing.lg)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RowIcon(icon)
-            Text(title, modifier = Modifier.weight(1f).padding(start = 16.dp))
+            Text(title, modifier = Modifier.weight(1f).padding(start = Spacing.xl))
             if (value != null) Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Column(Modifier.padding(top = 8.dp)) { content() }
+        Column(Modifier.padding(top = Spacing.md)) { content() }
     }
 }
 
 @Composable
 private fun SwitchRow(icon: ImageVector, label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChecked(!checked) }.padding(horizontal = 16.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clickable { onChecked(!checked) }
+            .padding(horizontal = Spacing.xl, vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RowIcon(icon)
-        Text(label, modifier = Modifier.weight(1f).padding(horizontal = 16.dp))
+        Text(label, modifier = Modifier.weight(1f).padding(horizontal = Spacing.xl))
         Switch(checked = checked, onCheckedChange = onChecked)
     }
 }

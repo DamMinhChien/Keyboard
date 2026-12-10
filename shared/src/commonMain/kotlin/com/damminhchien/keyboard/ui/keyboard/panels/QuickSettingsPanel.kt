@@ -38,9 +38,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.BorderWidth
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
@@ -58,11 +62,11 @@ fun QuickSettingsPanel(
         PanelHeader(title = "Cài đặt nhanh", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
         // Lưới 4 cột chia đều phần cao còn lại: mọi ô cùng kích thước, hàng nào cũng có khoảng thở.
         Column(
-            Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = Spacing.md),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             quickTiles(settings).chunked(4).forEach { row ->
-                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     row.forEach { tile ->
                         QuickTileCell(tile, theme, Modifier.weight(1f).fillMaxHeight()) { onAction(quickTileAction(tile.id)) }
                     }
@@ -77,7 +81,7 @@ fun QuickSettingsPanel(
 @Composable
 private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modifier, onClick: () -> Unit) {
     val accent = theme.accentColor()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(Corner.md)
     // Ô đang bật: nền ngả màu nhấn, viền màu nhấn, chữ đậm. Ô đang tắt: nền phím thường, icon và chữ mờ hơn.
     val keyColor = Color(theme.keyColor)
     val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor).copy(alpha = 0.7f)
@@ -86,18 +90,18 @@ private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modif
         modifier
             .clip(shape)
             .background(if (tile.active) accent.copy(alpha = 0.28f).compositeOver(keyColor) else keyColor)
-            .then(if (tile.active) Modifier.border(1.5.dp, accent, shape) else Modifier)
+            .then(if (tile.active) Modifier.border(BorderWidth.medium, accent, shape) else Modifier)
             .clickable(onClick = onClick)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(tile.id.quickTileIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.height(4.dp))
+        Icon(tile.id.quickTileIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(IconSize.lg))
+        Spacer(Modifier.height(Spacing.xs))
         Text(
             tile.label,
             color = textColor,
-            fontSize = 11.sp,
+            fontSize = FontSize.xs,
             fontWeight = if (tile.active) FontWeight.SemiBold else FontWeight.Normal,
             textAlign = TextAlign.Center,
             maxLines = 2,

@@ -49,6 +49,9 @@ import com.damminhchien.keyboard.theme.MIN_KEY_OPACITY
 import com.damminhchien.keyboard.theme.argbToHsv
 import com.damminhchien.keyboard.theme.hsvToArgb
 import com.damminhchien.keyboard.theme.toTheme
+import com.damminhchien.keyboard.ui.BorderWidth
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Spacing
 import kotlin.math.roundToInt
 
 /** Phần của theme đang được chỉnh màu. */
@@ -86,9 +89,9 @@ internal fun CustomThemeEditor(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = Spacing.xxxl)) {
                 Row(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp),
+                    Modifier.fillMaxWidth().padding(start = Spacing.xxl, end = Spacing.md, top = Spacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -97,7 +100,10 @@ internal fun CustomThemeEditor(
                     )
                     IconButton(onClick = onDismiss) { Icon(Icons.Filled.Close, contentDescription = "Đóng") }
                 }
-                Box(Modifier.padding(horizontal = 20.dp, vertical = 12.dp).clip(RoundedCornerShape(18.dp))) {
+                Box(
+                    Modifier.padding(horizontal = Spacing.xxl, vertical = Spacing.lg)
+                        .clip(RoundedCornerShape(Corner.xl)),
+                ) {
                     ThemePreview(draft.toTheme())
                 }
 
@@ -120,9 +126,9 @@ internal fun CustomThemeEditor(
                 }
                 if (draft.background == CustomBackground.IMAGE) {
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                        Modifier.fillMaxWidth().padding(horizontal = Spacing.xxl, vertical = Spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
                     ) {
                         OutlinedButton(onClick = {
                             actions.pickBackgroundImage { name -> if (name != null) draft = draft.copy(imageName = name) }
@@ -148,8 +154,9 @@ internal fun CustomThemeEditor(
                     }
                 }
                 Row(
-                    Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    Modifier.horizontalScroll(rememberScrollState())
+                        .padding(horizontal = Spacing.xxl, vertical = Spacing.md),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
                 ) {
                     SWATCHES.forEach { argb ->
                         ColorDot(argb, 34, selected = draft.colorOf(target) == argb) {
@@ -168,8 +175,8 @@ internal fun CustomThemeEditor(
                 ) { draft = draft.copy(keyOpacity = it.roundToInt()) }
 
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.xxl, vertical = Spacing.xxl),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (onDelete != null) {
@@ -208,15 +215,15 @@ private fun CustomTheme.withColor(t: ColorTarget, argb: Long): CustomTheme = whe
 private fun Section(title: String) {
     Text(
         title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp),
+        modifier = Modifier.padding(start = Spacing.xxl, top = Spacing.xl, bottom = Spacing.xs),
     )
 }
 
 @Composable
 private fun ChipsRow(content: @Composable () -> Unit) {
     Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Spacing.xxl),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) { content() }
 }
@@ -224,7 +231,11 @@ private fun ChipsRow(content: @Composable () -> Unit) {
 @Composable
 private fun ColorDot(argb: Long, sizeDp: Int, selected: Boolean = false, onClick: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
-    val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outline)
+    val border = if (selected) {
+        BorderStroke(BorderWidth.thick, colors.primary)
+    } else {
+        BorderStroke(BorderWidth.thin, colors.outline)
+    }
     Box(
         Modifier.size(sizeDp.dp).clip(CircleShape).background(Color(argb)).border(border, CircleShape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
@@ -233,7 +244,7 @@ private fun ColorDot(argb: Long, sizeDp: Int, selected: Boolean = false, onClick
 
 @Composable
 private fun LabeledSlider(label: String, value: String, current: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
-    Column(Modifier.padding(horizontal = 20.dp)) {
+    Column(Modifier.padding(horizontal = Spacing.xxl)) {
         Row {
             Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             if (value.isNotEmpty()) Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant)

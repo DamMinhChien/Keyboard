@@ -42,10 +42,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.emoji.EmojiCategory
 import com.damminhchien.keyboard.emoji.EmojiData
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
 import com.damminhchien.keyboard.ui.keyboard.accentColor
@@ -118,9 +122,9 @@ fun EmojiPanel(
                 Text(
                     "Emoji bạn dùng gần đây sẽ hiện ở đây",
                     color = textColor.copy(alpha = 0.7f),
-                    fontSize = 14.sp,
+                    fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),
                 )
             } else {
                 EmojiGrid(items, isEmoticon, textColor, onAction)
@@ -175,18 +179,24 @@ private fun EmojiGrid(items: List<String>, isEmoticon: Boolean, textColor: Color
         items(items) { text ->
             Box(
                 Modifier
-                    .then(if (isEmoticon) Modifier.heightIn(min = 44.dp) else Modifier.aspectRatio(1f))
+                    .then(
+                        if (isEmoticon) {
+                            Modifier.heightIn(min = ControlSize.touchTargetCompact)
+                        } else {
+                            Modifier.aspectRatio(1f)
+                        },
+                    )
                     .clickable { onAction(KeyAction.CommitText(text)) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text,
-                    fontSize = if (isEmoticon) 15.sp else 26.sp,
+                    fontSize = if (isEmoticon) FontSize.xl else FontSize.emoji,
                     color = textColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 2.dp),
+                    modifier = Modifier.padding(horizontal = Spacing.xxs),
                 )
             }
         }
@@ -197,11 +207,11 @@ private fun EmojiGrid(items: List<String>, isEmoticon: Boolean, textColor: Color
 @Composable
 private fun EmojiBottomRow(theme: KeyboardTheme, textColor: Color, iconColor: Color, onAction: (KeyAction) -> Unit) {
     Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
-        BottomKey(theme, { onAction(KeyAction.ClosePanel) }, Modifier.padding(start = 6.dp)) {
-            Text("ABC", color = textColor, fontSize = 14.sp, maxLines = 1)
+        BottomKey(theme, { onAction(KeyAction.ClosePanel) }, Modifier.padding(start = Spacing.sm)) {
+            Text("ABC", color = textColor, fontSize = FontSize.lg, maxLines = 1)
         }
         Box(Modifier.weight(1f))
-        BottomKey(theme, { onAction(KeyAction.Backspace) }, Modifier.padding(end = 6.dp)) {
+        BottomKey(theme, { onAction(KeyAction.Backspace) }, Modifier.padding(end = Spacing.sm)) {
             Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
         }
     }
@@ -216,9 +226,9 @@ private fun BottomKey(
 ) {
     Box(
         modifier
-            .height(34.dp)
+            .height(ControlSize.chipHeight)
             .widthIn(min = 56.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Corner.sm))
             .background(Color(theme.functionKeyColor))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -235,7 +245,8 @@ private const val STICKER_COLUMNS = 4
 private fun CategoryTab(cat: EmojiCategory, active: Boolean, theme: KeyboardTheme, onClick: () -> Unit) {
     val accent = theme.accentColor()
     Box(
-        Modifier.widthIn(min = 44.dp).height(TopRowHeight).clickable(onClick = onClick).padding(horizontal = 8.dp),
+        Modifier.widthIn(min = ControlSize.touchTargetCompact).height(TopRowHeight).clickable(onClick = onClick)
+            .padding(horizontal = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
         if (cat == EmojiCategory.RECENT) {
@@ -243,12 +254,12 @@ private fun CategoryTab(cat: EmojiCategory, active: Boolean, theme: KeyboardThem
                 Icons.Outlined.AccessTime,
                 contentDescription = cat.label,
                 tint = if (active) accent else Color(theme.toolbarIconColor),
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(IconSize.lg),
             )
         } else {
             Text(
                 cat.tabGlyph(),
-                fontSize = 20.sp,
+                fontSize = FontSize.heading,
                 color = if (active) accent else Color(theme.keyTextColor).copy(alpha = 0.75f),
                 maxLines = 1,
             )
@@ -262,14 +273,15 @@ private fun CategoryTab(cat: EmojiCategory, active: Boolean, theme: KeyboardThem
 private fun StickerTabButton(active: Boolean, theme: KeyboardTheme, onClick: () -> Unit) {
     val accent = theme.accentColor()
     Box(
-        Modifier.width(44.dp).height(TopRowHeight).clickable(onClick = onClick).padding(horizontal = 8.dp),
+        Modifier.width(ControlSize.touchTargetCompact).height(TopRowHeight).clickable(onClick = onClick)
+            .padding(horizontal = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             Icons.Outlined.Image,
             contentDescription = "Sticker và GIF của tôi",
             tint = if (active) accent else Color(theme.toolbarIconColor),
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(IconSize.lg),
         )
         if (active) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp).background(accent))
     }
@@ -284,13 +296,13 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
     if (names.isEmpty() && deleting) deleting = false
     Column(Modifier.fillMaxSize()) {
         Row(
-            Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 10.dp),
+            Modifier.fillMaxWidth().height(SearchBarHeight).padding(horizontal = SearchBarPadding),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 notice ?: if (deleting) "Chạm ảnh để xóa" else "Chạm ảnh để gửi",
                 color = textColor.copy(alpha = 0.7f),
-                fontSize = 13.sp,
+                fontSize = FontSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -299,32 +311,34 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
                 Text(
                     if (deleting) "Xong" else "Xóa",
                     color = if (deleting) theme.accentColor() else textColor,
-                    fontSize = 14.sp,
-                    modifier = Modifier.clickable { deleting = !deleting }.padding(horizontal = 8.dp, vertical = 4.dp),
+                    fontSize = FontSize.lg,
+                    modifier = Modifier.clickable { deleting = !deleting }
+                        .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 )
             }
         }
         LazyVerticalGrid(columns = GridCells.Fixed(STICKER_COLUMNS), modifier = Modifier.fillMaxSize()) {
             item {
                 Box(
-                    Modifier.aspectRatio(1f).padding(4.dp).clip(RoundedCornerShape(8.dp))
+                    Modifier.aspectRatio(1f).padding(Spacing.xs).clip(RoundedCornerShape(Corner.sm))
                         .background(Color(theme.functionKeyColor)).clickable(onClick = tab.onAdd),
                     contentAlignment = Alignment.Center,
-                ) { Text("+", color = textColor, fontSize = 30.sp) }
+                ) { Text("+", color = textColor, fontSize = FontSize.display) }
             }
             items(names) { name ->
                 Box(
-                    Modifier.aspectRatio(1f).padding(4.dp).clip(RoundedCornerShape(8.dp))
+                    Modifier.aspectRatio(1f).padding(Spacing.xs).clip(RoundedCornerShape(Corner.sm))
                         .clickable { if (deleting) tab.onRemove(name) else tab.onSend(name) },
                     contentAlignment = Alignment.Center,
                 ) {
                     tab.content(name, Modifier.fillMaxSize())
                     if (deleting) {
                         Box(
-                            Modifier.align(Alignment.TopEnd).size(20.dp).clip(RoundedCornerShape(10.dp))
+                            Modifier.align(Alignment.TopEnd).size(DeleteBadgeSize)
+                                .clip(RoundedCornerShape(DeleteBadgeSize / 2))
                                 .background(Color(DELETE_BADGE)),
                             contentAlignment = Alignment.Center,
-                        ) { Text("✕", color = Color.White, fontSize = 12.sp) }
+                        ) { Text("✕", color = Color.White, fontSize = FontSize.sm) }
                     }
                 }
             }
@@ -333,3 +347,7 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
 }
 
 private const val DELETE_BADGE = 0xFFE53935
+
+private val SearchBarHeight = 32.dp
+private val SearchBarPadding = 10.dp
+private val DeleteBadgeSize = 20.dp

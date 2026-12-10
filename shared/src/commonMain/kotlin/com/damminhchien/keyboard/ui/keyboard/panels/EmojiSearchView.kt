@@ -34,9 +34,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.emoji.searchEmoji
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
 
@@ -55,7 +58,7 @@ private fun RowScope.SearchKey(
     content: @Composable () -> Unit,
 ) {
     Box(
-        Modifier.weight(weight).fillMaxSize().padding(2.dp).clip(RoundedCornerShape(6.dp))
+        Modifier.weight(weight).fillMaxSize().padding(Spacing.xxs).clip(RoundedCornerShape(Corner.xs))
             .background(Color(fill)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
@@ -63,12 +66,12 @@ private fun RowScope.SearchKey(
 
 @Composable
 private fun RowScope.SearchLabelKey(label: String, weight: Float, fill: Long, textColor: Color, onClick: () -> Unit) {
-    SearchKey(weight, fill, onClick) { Text(label, color = textColor, fontSize = 18.sp, maxLines = 1) }
+    SearchKey(weight, fill, onClick) { Text(label, color = textColor, fontSize = FontSize.title, maxLines = 1) }
 }
 
 @Composable
 private fun SearchHint(text: String, color: Color) {
-    Text(text, color = color.copy(alpha = HINT_ALPHA), fontSize = 14.sp)
+    Text(text, color = color.copy(alpha = HINT_ALPHA), fontSize = FontSize.lg)
 }
 
 /** Chế độ tìm emoji: ô gõ, một hàng kết quả cuộn ngang và bàn phím chữ nhỏ bên dưới. */
@@ -92,14 +95,15 @@ internal fun EmojiSearchView(
                 Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Thoát tìm kiếm", tint = iconColor)
             }
             Box(
-                Modifier.weight(1f).height(34.dp).padding(end = 8.dp).clip(RoundedCornerShape(17.dp))
+                Modifier.weight(1f).height(ControlSize.chipHeight).padding(end = Spacing.md)
+                    .clip(RoundedCornerShape(ControlSize.chipHeight / 2))
                     .background(Color(theme.functionKeyColor)).padding(horizontal = 14.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
                     query.ifEmpty { "Tìm emoji (gõ không dấu cũng được)" },
                     color = if (query.isEmpty()) textColor.copy(alpha = 0.55f) else textColor,
-                    fontSize = 15.sp,
+                    fontSize = FontSize.xl,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -112,17 +116,17 @@ internal fun EmojiSearchView(
                 else -> LazyRow(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                     items(results) { e ->
                         Box(
-                            Modifier.widthIn(min = 48.dp).fillMaxHeight()
+                            Modifier.widthIn(min = ControlSize.touchTarget).fillMaxHeight()
                                 .clickable { onAction(KeyAction.CommitText(e)) },
                             contentAlignment = Alignment.Center,
-                        ) { Text(e, fontSize = 28.sp, color = textColor, maxLines = 1) }
+                        ) { Text(e, fontSize = FontSize.emojiLarge, color = textColor, maxLines = 1) }
                     }
                 }
             }
         }
         SearchRows.forEachIndexed { i, row ->
             val middle = i == 1
-            Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp)) {
+            Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs)) {
                 if (middle) Box(Modifier.weight(HALF_KEY))
                 row.forEach { c -> SearchLabelKey(c.toString(), 1f, theme.keyColor, textColor) { query += c } }
                 if (middle) Box(Modifier.weight(HALF_KEY))
@@ -133,7 +137,7 @@ internal fun EmojiSearchView(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp)) {
+        Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs)) {
             SearchLabelKey("Xong", DONE_KEY, theme.functionKeyColor, textColor, onExit)
             SearchLabelKey("dấu cách", SPACE_KEY, theme.keyColor, textColor) {
                 if (query.isNotEmpty() && !query.endsWith(" ")) query += " "

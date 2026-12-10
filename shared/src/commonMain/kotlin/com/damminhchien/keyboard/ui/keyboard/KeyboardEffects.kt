@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyEffect
 import com.damminhchien.keyboard.theme.KeyShape
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.BorderWidth
+import com.damminhchien.keyboard.ui.Corner
 
 /** Màu cầu vồng theo vị trí t trong [0,1) (vòng lặp). */
 internal fun rainbow(t: Float): Color = Color.hsv(((t % 1f) + 1f) % 1f * 360f, 0.85f, 1f)
@@ -57,9 +59,9 @@ internal fun rememberEffectPhase(effect: KeyEffect): State<Float> {
 }
 
 internal fun keyShapeFor(theme: KeyboardTheme): Shape = when (theme.keyShape) {
-    KeyShape.FLAT -> RoundedCornerShape(6.dp)
-    KeyShape.ROUNDED -> RoundedCornerShape(8.dp)
-    KeyShape.MECHANICAL -> RoundedCornerShape(6.dp)
+    KeyShape.FLAT -> RoundedCornerShape(Corner.xs)
+    KeyShape.ROUNDED -> RoundedCornerShape(Corner.sm)
+    KeyShape.MECHANICAL -> RoundedCornerShape(Corner.xs)
 }
 
 /** Nền gradient của theme, kèm khói chuyển động cho theme SMOKE (xấp xỉ, chờ Chiến duyệt). */
@@ -141,7 +143,7 @@ internal fun Modifier.themedKey(
             KeyEffect.KEY_GLOW -> if (accents.isNotEmpty()) {
                 val c = Color(accents[(col * accents.size).toInt().coerceIn(0, accents.size - 1)])
                 drawRoundRect(Brush.radialGradient(listOf(c.copy(alpha = 0.22f), Color.Transparent)), cornerRadius = corner)
-                drawRoundRect(c.copy(alpha = 0.9f), cornerRadius = corner, style = Stroke(1.5.dp.toPx()))
+                drawRoundRect(c.copy(alpha = 0.9f), cornerRadius = corner, style = Stroke(BorderWidth.medium.toPx()))
             }
             KeyEffect.RGB_BORDER ->
                 drawRoundRect(rainbow(col + phase.value), cornerRadius = corner, style = Stroke(2.dp.toPx()))
@@ -151,9 +153,9 @@ internal fun Modifier.themedKey(
             // Mép dưới tối tạo cảm giác phím cơ.
             drawRoundRect(
                 Color.Black.copy(alpha = 0.35f),
-                topLeft = Offset(0f, size.height - 3.dp.toPx()),
-                size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx()),
-                cornerRadius = CornerRadius(3.dp.toPx()),
+                topLeft = Offset(0f, size.height - BorderWidth.thick.toPx()),
+                size = androidx.compose.ui.geometry.Size(size.width, BorderWidth.thick.toPx()),
+                cornerRadius = CornerRadius(BorderWidth.thick.toPx()),
             )
         }
     }

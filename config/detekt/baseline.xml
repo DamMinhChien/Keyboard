@@ -159,13 +159,9 @@
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.UP, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowUp)</ID>
     <ID>MaxLineLength:EmojiPanel.kt:var selected by remember { mutableStateOf(if (recent.isNotEmpty()) EmojiCategory.RECENT else EmojiCategory.SMILEYS) }</ID>
     <ID>MaxLineLength:EmojiSupport.kt:EmojiSupport$*</ID>
-    <ID>MaxLineLength:FontsScreen.kt:Icon(Icons.Filled.Check, contentDescription = "Đang dùng", tint = colors.onPrimary, modifier = Modifier.size(14.dp))</ID>
     <ID>MaxLineLength:HomeScreen.kt:.</ID>
-    <ID>MaxLineLength:HomeScreen.kt:Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(16.dp))</ID>
-    <ID>MaxLineLength:HomeScreen.kt:Icon(Icons.Filled.Edit, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(16.dp))</ID>
     <ID>MaxLineLength:KeyGestures.kt:*</ID>
     <ID>MaxLineLength:KeyboardContent.kt:.</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:Icon(icon, contentDescription = description, tint = Color(theme.toolbarIconColor), modifier = Modifier.size(24.dp))</ID>
     <ID>MaxLineLength:KeyboardContent.kt:Key.Letters -&gt; KeySpec("ABC", KeyAction.GoPage(KeyboardPage.LETTERS), weight = 1.5f, function = true, fontSize = 16)</ID>
     <ID>MaxLineLength:KeyboardContent.kt:Key.Symbols -&gt; KeySpec("?123", KeyAction.GoPage(KeyboardPage.SYMBOLS1), weight = 1.5f, function = true, fontSize = 16)</ID>
     <ID>MaxLineLength:KeyboardContent.kt:KeySpec(d.glyph, KeyAction.Shift, weight = 1.5f, function = true, highlighted = d.highlighted, underline = d.underline)</ID>
@@ -193,7 +189,6 @@
     <ID>MaxLineLength:SecretBox.kt:SecretBox$/** Luồng đọc: đọc IV rồi giải mã phần còn lại; null nếu thiếu IV hoặc lấy khóa lỗi. Đọc tới hết luồng mới kiểm được tag. */</ID>
     <ID>MaxLineLength:SettingsScreen.kt:((value / HEIGHT_STEP).roundToInt() * HEIGHT_STEP).coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:BlockRow</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:if</ID>
     <ID>MaxLineLength:SettingsScreen.kt:item { HeightSlider(settings.keyboardHeightPercent) { percent -&gt; onChange { it.copy(keyboardHeightPercent = percent) } } }</ID>
     <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.AlternateEmail, "Hiển thị phím ký tự đặc biệt", settings.showSpecialKeys) { v -&gt; onChange { it.copy(showSpecialKeys = v) } } }</ID>
@@ -217,7 +212,6 @@
     <ID>MaxLineLength:TypingHelpersTest.kt:TypingHelpersTest$@Test fun moveRightLimitedByTextAfter</ID>
     <ID>MaxLineLength:VNI.kt:VNI$*</ID>
     <ID>MaxLineLength:VietImeTest.kt:VietImeTest$message = "Failed test case: &lt;${item.first}&gt;" + if (exceptionMessage != "") ": Exception: $exceptionMessage" else ""</ID>
-    <ID>MaxLineLength:VoicePanel.kt:Modifier.size(80.dp).then(if (onClick != null) Modifier.clip(CircleShape).clickable(onClick = onClick) else Modifier)</ID>
     <ID>MaxLineLength:VoicePanel.kt:VoiceButtons(theme, "Hủy" to KeyAction.CancelVoice, "Xong" to KeyAction.StopVoice, onAction = onAction)</ID>
     <ID>MaxLineLength:VoicePanel.kt:VoiceButtons(theme, "Thử lại" to KeyAction.StartVoice, "Đóng" to KeyAction.CancelVoice, onAction = onAction)</ID>
     <ID>MixedConditionOperators:VNI.kt:VNI$lowercaseInitial</ID>
@@ -261,7 +255,6 @@
     <ID>StateParam:KeyboardContent.kt:phase: State&lt;Float&gt;</ID>
     <ID>StateParam:KeyboardEffects.kt:phase: State&lt;Float&gt;</ID>
     <ID>StringShouldBeRawString:ClipboardCodecTest.kt:ClipboardCodecTest$"dòng 1\ndòng 2\tTab: 12:34 \"q\" \\ 😀 5:x"</ID>
-    <ID>StringShouldBeRawString:SettingsScreen.kt:"1. Không thu thập, không lưu, không gửi nội dung bạn gõ.\n" + "2. Ứng dụng không dùng mạng.\n" + "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.\n" + "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó."</ID>
     <ID>StringShouldBeRawString:WordListParserTest.kt:WordListParserTest$"# danh sách từ\n\n \nword 5\n # chú thích thụt lề\n"</ID>
     <ID>StringShouldBeRawString:WordListParserTest.kt:WordListParserTest$"\n\n\r\n"</ID>
     <ID>StringShouldBeRawString:WordListParserTest.kt:WordListParserTest$"one 3\r\ntwo 2\r\nthree\r\n"</ID>

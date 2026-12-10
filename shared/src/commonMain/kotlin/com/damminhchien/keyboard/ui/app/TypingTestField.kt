@@ -12,7 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.Spacing
 
 /** Ô gõ thử: chỉnh theme hay cài đặt xong thì chạm vào đây để thấy bàn phím mới ngay trong app. */
 @Composable
@@ -21,8 +22,8 @@ fun TypingTestField(modifier: Modifier = Modifier) {
     OutlinedTextField(
         value = text,
         onValueChange = { text = it },
-        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = Spacing.xxl),
+        shape = RoundedCornerShape(Corner.lg),
         label = { Text("Gõ thử bàn phím") },
         placeholder = { Text("Chạm vào đây để thử gõ") },
         minLines = 1,
