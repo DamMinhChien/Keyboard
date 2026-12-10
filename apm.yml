@@ -1,0 +1,28 @@
+name: keyboard-agent-config
+version: 0.1.0
+description: Nguồn duy nhất cho rule / skill / agent của Keyboard, biên dịch ra .claude (Claude Code)
+
+targets:
+  - claude
+  - antigravity
+  - codex
+
+includes: auto
+
+dependencies:
+  apm:
+    # superpowers có hook, chỉ cho chạy ở Claude Code (APM từ chối hook lan sang codex/antigravity)
+    - git: obra/superpowers
+      targets: [claude]
+  mcp:
+    # KHÔNG khai khóa ở đây: `${VAR}` trong `headers` bị APM nướng giá trị thật vào file commit.
+    # MCP có token viết tay trong .mcp.json ở gốc repo (plain text, đã gitignore).
+    - name: codegraphcontext
+      registry: false
+      transport: stdio
+      command: cgc
+      args: ["mcp", "start"]
+
+compilation:
+  agents_md:
+    mode: managed_section

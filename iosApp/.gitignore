@@ -1,0 +1,21 @@
+# Xcode user-specific data
+xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Xcode build outputs & DerivedData
+build/
+DerivedData/
+
+# Swift Package Manager & CocoaPods
+.swiftpm/
+Pods/
+
+# OS generated files
+.DS_Store
+
+# Whitelist project files
+!project.pbxproj
+!xcshareddata/
+!contents.xcworkspacedata

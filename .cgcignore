@@ -1,0 +1,28 @@
+# Build, phụ thuộc
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/.cxx/
+**/.externalNativeBuild/
+**/node_modules/
+**/*.apk
+**/*.aab
+**/*.jar
+**/*.class
+**/Pods/
+**/DerivedData/
+
+# Bộ công cụ agent (APM) và bản sao
+apm_modules/
+.apm/
+.apm-local/
+.agents/
+.codex/
+.claude/skills/
+.github/
+
+# Log, bí mật
+**/*.log
+local.properties
+.mcp.json

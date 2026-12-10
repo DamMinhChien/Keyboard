@@ -1,0 +1,57 @@
+# ==========================================
+# Kotlin Multiplatform & Gradle Build
+# ==========================================
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local configuration & Secrets
+local.properties
+
+# Android Studio & Native builds
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.hprof
+
+# IDE
+*.iml
+.idea/
+
+# ==========================================
+# iOS & Xcode (iosApp)
+# ==========================================
+xcuserdata/
+DerivedData/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Swift Package Manager & CocoaPods
+.swiftpm/
+Pods/
+
+# Whitelist Xcode essential files
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+
+# ==========================================
+# Node / Misc Dependencies
+# ==========================================
+node_modules/
+.DS_Store
+
+# ==========================================
+# Agent tooling: .apm/ là nguồn, .claude/.agents/.codex là bản sinh (commit như LandManagement)
+# ==========================================
+apm_modules/
+.claude/settings.local.json
+
+# MCP cục bộ: có thể chứa token plain text
+.mcp.json

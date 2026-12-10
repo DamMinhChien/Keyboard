@@ -1,0 +1,12 @@
+{
+  "name": "apm-p-4b9717dd",
+  "owner": {
+    "name": "APM"
+  },
+  "plugins": [
+    {
+      "name": "superpowers",
+      "source": "./superpowers"
+    }
+  ]
+}
