@@ -127,6 +127,15 @@ deployments:
   content_hash: sha256:d42fc616d3659784075d1b26340d880bf8023213ff34e4a662f95c79d746a4f8
 - kind: project-relative
   target: antigravity
+  value: .agents/rules/10-mcp-tu-dong-dung.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
+- kind: project-relative
+  target: antigravity
   value: .agents/skills/brainstorming
   runtime: null
   scope: project
@@ -1709,6 +1718,15 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:8ed309d9dedb69681cdcfb799aedfc730ebb22e0d93d524223b81467613d81b7
+- kind: project-relative
+  target: claude
+  value: .claude/rules/10-mcp-tu-dong-dung.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
 - kind: project-relative
   target: claude
   value: .claude/skills/brainstorming
@@ -3331,6 +3349,7 @@ mcp_target_servers:
   - codegraphcontext
 local_deployed_files:
 - .agents/rules/00-project-keyboard.md
+- .agents/rules/10-mcp-tu-dong-dung.md
 - .agents/skills/brainstorming
 - .agents/skills/brainstorming/LICENSE
 - .agents/skills/brainstorming/SKILL.md
@@ -3507,6 +3526,7 @@ local_deployed_files:
 - .claude/agents/researcher.md
 - .claude/agents/verifier.md
 - .claude/rules/00-project-keyboard.md
+- .claude/rules/10-mcp-tu-dong-dung.md
 - .claude/skills/brainstorming
 - .claude/skills/brainstorming/LICENSE
 - .claude/skills/brainstorming/SKILL.md
@@ -3684,6 +3704,7 @@ local_deployed_files:
 - .codex/agents/verifier.toml
 local_deployed_file_hashes:
   .agents/rules/00-project-keyboard.md: sha256:d42fc616d3659784075d1b26340d880bf8023213ff34e4a662f95c79d746a4f8
+  .agents/rules/10-mcp-tu-dong-dung.md: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .agents/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e
@@ -3843,6 +3864,7 @@ local_deployed_file_hashes:
   .claude/agents/researcher.md: sha256:85db77434918c50837a7960dc8b4d75f5cc2442fff8eb8e33e9cbcd6a8da4b5a
   .claude/agents/verifier.md: sha256:982a8b100a0ddebd9c39866408de4650d3ec716fe41f6200184546f792aae352
   .claude/rules/00-project-keyboard.md: sha256:8ed309d9dedb69681cdcfb799aedfc730ebb22e0d93d524223b81467613d81b7
+  .claude/rules/10-mcp-tu-dong-dung.md: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .claude/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e
