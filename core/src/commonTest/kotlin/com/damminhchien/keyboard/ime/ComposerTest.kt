@@ -6,6 +6,55 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ComposerTest {
+    @Test fun resume_telex_addsToneToExistingWord() {
+        val c = Composer(InputMode.TELEX)
+        assertTrue(c.resume("chao", 'f'))
+        assertEquals("chào", c.display)
+    }
+
+    @Test fun resume_vni_addsToneToExistingWord() {
+        val c = Composer(InputMode.VNI)
+        assertTrue(c.resume("chao", '2'))
+        assertEquals("chào", c.display)
+    }
+
+    @Test fun resume_keepsCapital() {
+        val c = Composer(InputMode.TELEX)
+        assertTrue(c.resume("Chao", 'f'))
+        assertEquals("Chào", c.display)
+    }
+
+    @Test fun resume_rejectsKeyThatDoesNotTransform() {
+        val c = Composer(InputMode.TELEX)
+        assertFalse(c.resume("xin", 'k'))
+        assertFalse(c.isComposing)
+    }
+
+    @Test fun resume_rejectsWordWithDiacriticsOrDigitsOrEmpty() {
+        val c = Composer(InputMode.TELEX)
+        assertFalse(c.resume("chào", 'f'))
+        assertFalse(c.resume("abc1", 'f'))
+        assertFalse(c.resume("", 'f'))
+        assertFalse(c.isComposing)
+    }
+
+    @Test fun resume_neverInEnglishMode() {
+        assertFalse(Composer(InputMode.ENGLISH).resume("chao", 'f'))
+    }
+
+    @Test fun resume_thenBackspace_behavesLikeTypedWord() {
+        val c = Composer(InputMode.TELEX)
+        assertTrue(c.resume("chao", 'f'))
+        assertTrue(c.backspace())
+        assertEquals("chà", c.display)
+    }
+
+    @Test fun resume_refusesWhileAlreadyComposing() {
+        val c = type(InputMode.TELEX, "ch")
+        assertFalse(c.resume("chao", 'f'))
+        assertEquals("ch", c.display)
+    }
+
     private fun type(mode: InputMode, text: String): Composer =
         Composer(mode).also { c -> text.forEach { c.append(it) } }
 

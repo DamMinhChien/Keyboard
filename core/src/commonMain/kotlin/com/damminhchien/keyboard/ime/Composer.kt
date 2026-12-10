@@ -57,6 +57,23 @@ class Composer(var mode: InputMode) {
         return true
     }
 
+    /**
+     * Nhặt lại từ [word] đã có sẵn trong ô nhập (con trỏ ở cuối từ) khi gõ phím bỏ dấu [c], ví dụ "chao" + `f` -> "chào".
+     * Chỉ nhận từ toàn chữ cái ASCII (chưa dấu) và chỉ khi [c] thật sự biến đổi từ; ngược lại trả false và không đổi gì.
+     */
+    fun resume(word: String, c: Char): Boolean {
+        if (isComposing || mode == InputMode.ENGLISH || word.isEmpty() || !word.all { it.isAsciiLetter() }) return false
+        raw.append(word)
+        val accepted = accepts(c)
+        if (accepted) raw.append(c)
+        val combined = word + c
+        if (!accepted || displayOf(combined) == combined) {
+            raw.clear()
+            return false
+        }
+        return true
+    }
+
     /** Thay cả từ đang ghép (gợi ý, gõ vuốt). Chỉ dùng cho tiếng Anh, nơi chữ hiển thị chính là chuỗi thô. */
     fun setText(text: String) {
         raw.setLength(0)

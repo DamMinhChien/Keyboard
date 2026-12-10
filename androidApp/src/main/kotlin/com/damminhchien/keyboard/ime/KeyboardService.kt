@@ -15,6 +15,7 @@ import android.text.InputType
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.runtime.LaunchedEffect
@@ -475,7 +476,34 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         }
     }
 
+    /**
+     * Con trỏ nằm ngay sau một từ đã có sẵn (không có chữ chọn, sau con trỏ không dính chữ) và [c] là phím bỏ dấu:
+     * nhặt lại từ đó thành từ đang soạn để "chao" + f ra "chào" thay vì chèn chữ f rời. True nếu đã xử lý.
+     */
+    private fun resumeWordBeforeCursor(ic: InputConnection, c: Char): Boolean {
+        if (!composingAllowed || composer.isComposing || composer.mode == InputMode.ENGLISH) return false
+        if (!ic.getSelectedText(0).isNullOrEmpty()) return false
+        if (ic.getTextAfterCursor(1, 0)?.firstOrNull()?.isLetter() == true) return false
+        val before = ic.getTextBeforeCursor(WORD_LOOKBEHIND, 0)?.toString().orEmpty()
+        val word = before.takeLastWhile { it.isLetter() }
+        // Từ dài hơn vùng đọc được thì có thể bị cắt đầu: bỏ qua cho chắc.
+        if (word.isEmpty() || word.length >= WORD_LOOKBEHIND) return false
+        // setComposingRegion nhận vị trí tuyệt đối: lấy vị trí con trỏ; ô nhập không cho biết thì thôi.
+        val cursor = ic.getExtractedText(ExtractedTextRequest(), 0)?.let { it.startOffset + it.selectionStart } ?: return false
+        if (cursor < word.length) return false
+        if (!composer.resume(word, c)) return false
+        ic.beginBatchEdit()
+        ic.setComposingRegion(cursor - word.length, cursor)
+        ic.setComposingText(styled(composer.display), 1)
+        ic.endBatchEdit()
+        return true
+    }
+
     private fun typeChar(ic: InputConnection, c: Char) {
+        if (resumeWordBeforeCursor(ic, c)) {
+            keyboardState = keyboardState.afterLetter()
+            return
+        }
         if (composingAllowed && composer.accepts(c)) {
             composer.append(c)
             ic.setComposingText(styled(composer.display), 1)
