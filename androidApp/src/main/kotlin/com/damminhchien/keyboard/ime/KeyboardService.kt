@@ -46,7 +46,7 @@ import com.damminhchien.keyboard.keyboard.shouldAutoCapitalize
 import com.damminhchien.keyboard.keyboard.shouldReplaceDoubleSpace
 import com.damminhchien.keyboard.settings.SettingsStore
 import com.damminhchien.keyboard.settings.toggledLanguage
-import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.settings.activeTheme
 import com.damminhchien.keyboard.ui.keyboard.ClipOp
 import com.damminhchien.keyboard.ui.keyboard.EditCommand
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
@@ -115,7 +115,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                     watcher.sweep()
                 }
                 val uiState = KeyboardUiState(
-                    theme = Themes.byId(settings.themeId),
+                    theme = settings.activeTheme(),
                     settings = settings,
                     keyboardState = keyboardState,
                     inputMode = effectiveMode(settings.inputMode),

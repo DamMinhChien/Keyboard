@@ -28,7 +28,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.foundation.layout.aspectRatio
+import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
+import com.damminhchien.keyboard.theme.CustomTheme
+import com.damminhchien.keyboard.theme.toTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -73,8 +79,25 @@ private const val KeyboardDesignWidth = 360
 private const val KeyboardDesignHeight = 308
 
 @Composable
-fun HomeScreen(selectedThemeId: String, recentThemeIds: List<String>, onSelectTheme: (String) -> Unit) {
+fun HomeScreen(
+    selectedThemeId: String,
+    recentThemeIds: List<String>,
+    customTheme: CustomTheme?,
+    onSelectTheme: (String) -> Unit,
+    onSaveCustom: (CustomTheme) -> Unit,
+    onDeleteCustom: () -> Unit,
+) {
     var filter by rememberSaveable { mutableStateOf(ThemeFilter.ALL) }
+    var editing by remember { mutableStateOf(false) }
+    if (editing) {
+        CustomThemeEditor(
+            initial = customTheme,
+            onSave = { editing = false; onSaveCustom(it) },
+            onDelete = customTheme?.let { { editing = false; onDeleteCustom() } },
+            onDismiss = { editing = false },
+        )
+    }
+    val custom = remember(customTheme) { customTheme?.toTheme() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
             ScreenTitle("Giao diện")
@@ -95,9 +118,14 @@ fun HomeScreen(selectedThemeId: String, recentThemeIds: List<String>, onSelectTh
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             val shown = when (filter) {
-                ThemeFilter.ALL -> Themes.all
-                ThemeFilter.RECENT -> recentThemeIds.mapNotNull { id -> Themes.all.firstOrNull { it.id == id } }
+                ThemeFilter.ALL -> listOfNotNull(custom) + Themes.all
+                ThemeFilter.RECENT -> recentThemeIds.mapNotNull { id ->
+                    if (id == CUSTOM_THEME_ID) custom else Themes.all.firstOrNull { it.id == id }
+                }
                 else -> Themes.inCategory(filter.category!!)
+            }
+            if (filter == ThemeFilter.ALL && custom == null) {
+                item(key = "create_custom", contentType = "create") { CreateThemeCard { editing = true } }
             }
             if (shown.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -110,14 +138,17 @@ fun HomeScreen(selectedThemeId: String, recentThemeIds: List<String>, onSelectTh
                 }
             }
             items(shown, key = { it.id }, contentType = { "theme" }) { theme ->
-                ThemeCard(theme, theme.id == selectedThemeId) { onSelectTheme(theme.id) }
+                ThemeCard(
+                    theme, theme.id == selectedThemeId,
+                    onEdit = if (theme.id == CUSTOM_THEME_ID) ({ editing = true }) else null,
+                ) { onSelectTheme(theme.id) }
             }
         }
     }
 }
 
 @Composable
-private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Unit) {
+private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Unit)? = null, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(18.dp)
     val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant)
@@ -129,31 +160,22 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
             .semantics(mergeDescendants = true) { contentDescription = description },
     ) {
         Box(Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer)) {
-            // Đo ở kích thước thiết kế rồi thu nhỏ vừa chiều rộng thẻ.
-            val previewState = remember(theme) { KeyboardUiState(theme = theme, settings = KeyboardSettings()) }
-            CompositionLocalProvider(LocalAnimateKeyEffects provides false) {
-            KeyboardContent(
-                uiState = previewState,
-                onAction = {},
-                modifier = Modifier.layout { measurable, constraints ->
-                    val designW = KeyboardDesignWidth.dp.roundToPx()
-                    val designH = KeyboardDesignHeight.dp.roundToPx()
-                    val scale = constraints.maxWidth.toFloat() / designW
-                    val placeable = measurable.measure(Constraints.fixed(designW, designH))
-                    layout(constraints.maxWidth, (designH * scale).toInt()) {
-                        placeable.placeWithLayer(0, 0) {
-                            scaleX = scale
-                            scaleY = scale
-                            transformOrigin = TransformOrigin(0f, 0f)
-                        }
-                    }
-                },
-            )
-            }
+            ThemePreview(theme)
             // Viền vẽ đè lên thumbnail để khung không lệch theo trạng thái chọn.
             // Lớp bắt chạm phủ lên thumbnail (các phím bên trong nuốt cú chạm nếu không có lớp này).
             Box(Modifier.matchParentSize().clickable(role = Role.Button, onClick = onClick))
             Box(Modifier.matchParentSize().border(border, shape))
+            if (onEdit != null) {
+                Box(
+                    Modifier.align(Alignment.TopStart).padding(10.dp).size(30.dp)
+                        .clip(CircleShape).background(colors.surface.copy(alpha = 0.9f))
+                        .clickable(role = Role.Button, onClick = onEdit)
+                        .semantics { contentDescription = "Sửa theme của tôi" },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Filled.Edit, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(16.dp))
+                }
+            }
             if (selected) {
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(10.dp).size(26.dp)
@@ -196,5 +218,52 @@ internal fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) 
         )
         Spacer(Modifier.height(4.dp))
         Box(Modifier.width(underline).height(3.dp).clip(RoundedCornerShape(2.dp)).background(colors.primary))
+    }
+}
+
+/** Bàn phím thu nhỏ của [theme]: đo ở kích thước thiết kế rồi thu nhỏ vừa chiều rộng. */
+@Composable
+internal fun ThemePreview(theme: KeyboardTheme) {
+    val previewState = remember(theme) { KeyboardUiState(theme = theme, settings = KeyboardSettings()) }
+    CompositionLocalProvider(LocalAnimateKeyEffects provides false) {
+        KeyboardContent(
+            uiState = previewState,
+            onAction = {},
+            modifier = Modifier.layout { measurable, constraints ->
+                val designW = KeyboardDesignWidth.dp.roundToPx()
+                val designH = KeyboardDesignHeight.dp.roundToPx()
+                val scale = constraints.maxWidth.toFloat() / designW
+                val placeable = measurable.measure(Constraints.fixed(designW, designH))
+                layout(constraints.maxWidth, (designH * scale).toInt()) {
+                    placeable.placeWithLayer(0, 0) {
+                        scaleX = scale
+                        scaleY = scale
+                        transformOrigin = TransformOrigin(0f, 0f)
+                    }
+                }
+            },
+        )
+    }
+}
+
+/** Ô mời tạo theme riêng, cùng tỉ lệ với thẻ theme. */
+@Composable
+private fun CreateThemeCard(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
+    Column(Modifier.clip(shape).clickable(role = Role.Button, onClick = onClick)) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(KeyboardDesignWidth.toFloat() / KeyboardDesignHeight)
+                .clip(shape).background(colors.surfaceContainer).border(BorderStroke(1.dp, colors.outlineVariant), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Filled.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(40.dp))
+        }
+        Text(
+            "Tạo theme riêng",
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.primary,
+            modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+        )
     }
 }

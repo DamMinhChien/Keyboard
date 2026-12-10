@@ -20,4 +20,8 @@ data class KeyboardTheme(
     val keyShape: KeyShape,
     val effect: KeyEffect,
     val accentColors: List<Long> = emptyList(),
+    /** Tên tệp ảnh nền (theme tự tạo); null là nền màu. */
+    val backgroundImage: String? = null,
+    /** Độ tối phủ lên ảnh nền, 0..1. */
+    val backgroundDim: Float = 0f,
 )

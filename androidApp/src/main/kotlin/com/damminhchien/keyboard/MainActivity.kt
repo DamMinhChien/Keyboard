@@ -11,6 +11,7 @@ import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.runtime.getValue
@@ -34,6 +35,23 @@ class MainActivity : ComponentActivity() {
         micGranted = granted
     }
 
+    /** Hàm nhận kết quả của lần chọn ảnh nền đang chờ. */
+    private var pendingBackgroundPick: ((String?) -> Unit)? = null
+
+    private val pickBackground = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val done = pendingBackgroundPick
+        pendingBackgroundPick = null
+        if (uri == null) {
+            done?.invoke(null)
+        } else {
+            // Giải mã và thu nhỏ ảnh ngoài luồng chính.
+            Thread {
+                val name = BackgroundImageStore(this).importFrom(uri)
+                runOnUiThread { done?.invoke(name) }
+            }.start()
+        }
+    }
+
     private val myId: String
         get() = ComponentName(this, KeyboardService::class.java).flattenToShortString()
 
@@ -42,6 +60,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         refreshMicGranted()
+        // Dọn ảnh nền của các lần chọn đã bỏ (không còn được theme tự tạo dùng).
+        val inUse = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
+            .settings.value.customTheme?.imageName
+        Thread { BackgroundImageStore(this).deleteUnused(inUse) }.start()
         // Chỉ xử lý intent khi mở mới; xoay màn hình không xin quyền lại.
         if (savedInstanceState == null) handleIntent(intent)
         setContent {
@@ -51,7 +73,10 @@ class MainActivity : ComponentActivity() {
                 onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },
                 startTab = startTab,
                 tabRequest = tabRequest,
-                appActions = AppActions(micGranted) { requestMic() },
+                appActions = AppActions(micGranted, { requestMic() }) { onPicked ->
+                    pendingBackgroundPick = onPicked
+                    pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
             )
         }
     }

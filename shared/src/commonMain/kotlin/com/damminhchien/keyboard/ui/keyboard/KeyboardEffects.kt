@@ -20,7 +20,11 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyEffect
@@ -59,10 +63,19 @@ internal fun keyShapeFor(theme: KeyboardTheme): Shape = when (theme.keyShape) {
 }
 
 /** Nền gradient của theme, kèm khói chuyển động cho theme SMOKE (xấp xỉ, chờ Chiến duyệt). */
+@Composable
 internal fun Modifier.themeBackground(theme: KeyboardTheme, phase: State<Float>): Modifier {
     val colors = theme.backgroundColors.map { Color(it) }
     val brush = Brush.verticalGradient(if (colors.size == 1) listOf(colors[0], colors[0]) else colors)
     val base = this.background(brush)
+    val image = theme.backgroundImage?.let { rememberBackgroundImage(it) }
+    if (image != null) {
+        val dim = theme.backgroundDim
+        return base.drawBehind {
+            drawCoverImage(image)
+            if (dim > 0f) drawRect(Color.Black.copy(alpha = dim))
+        }
+    }
     if (theme.effect != KeyEffect.SMOKE || theme.accentColors.isEmpty()) return base
     return base.drawBehind {
         val p = phase.value
@@ -79,6 +92,19 @@ internal fun Modifier.themeBackground(theme: KeyboardTheme, phase: State<Float>)
             )
         }
     }
+}
+
+/** Vẽ [image] phủ kín vùng vẽ, giữ tỉ lệ và cắt phần thừa ở giữa. */
+private fun DrawScope.drawCoverImage(image: ImageBitmap) {
+    val scale = maxOf(size.width / image.width, size.height / image.height)
+    val srcW = (size.width / scale).toInt().coerceIn(1, image.width)
+    val srcH = (size.height / scale).toInt().coerceIn(1, image.height)
+    drawImage(
+        image = image,
+        srcOffset = IntOffset((image.width - srcW) / 2, (image.height - srcH) / 2),
+        srcSize = IntSize(srcW, srcH),
+        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+    )
 }
 
 internal fun keyTextColorFor(theme: KeyboardTheme, col: Float, function: Boolean): Color {
