@@ -78,6 +78,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.key
+import androidx.compose.ui.layout.layout
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import cafe.adriel.voyager.navigator.tab.TabOptions
@@ -159,18 +162,29 @@ fun AppScaffold(
                 BottomNav(listOf(HomeTab, FontsTab, SettingsTab), navigator.current) { navigator.current = it }
             },
         ) { padding ->
-            val holder = rememberSaveableStateHolder()
+            val tabs = remember { listOf(HomeTab, FontsTab, SettingsTab) }
+            // Mỗi tab dựng một lần (khi mở lần đầu) rồi giữ nguyên: chuyển tab chỉ đổi tab hiển thị,
+            // không dựng lại lưới thumbnail nặng nên không giật. Tab ẩn có kích thước 0: không vẽ, không nhận chạm.
+            val visited = remember { mutableStateListOf<String>() }
+            if (navigator.current.key !in visited) visited.add(navigator.current.key)
             Box(Modifier.padding(padding)) {
-                // Chuyển tab: tab mới mờ dần hiện lên, trượt nhẹ từ dưới; trạng thái mỗi tab được giữ lại.
-                AnimatedContent(
-                    targetState = navigator.current,
-                    transitionSpec = {
-                        (fadeIn(tween(240, delayMillis = 60)) + slideInVertically(tween(300, easing = FastOutSlowInEasing)) { it / 24 }) togetherWith
-                            fadeOut(tween(120))
-                    },
-                    label = "tab",
-                ) { tab ->
-                    holder.SaveableStateProvider(tab.key) { tab.Content() }
+                tabs.filter { it.key in visited }.forEach { tab ->
+                    val current = tab.key == navigator.current.key
+                    val alpha by animateFloatAsState(if (current) 1f else 0f, tween(180), label = "tabAlpha")
+                    key(tab.key) {
+                        Box(
+                            Modifier
+                                .layout { measurable, constraints ->
+                                    if (alpha == 0f && !current) {
+                                        layout(0, 0) {}
+                                    } else {
+                                        val p = measurable.measure(constraints)
+                                        layout(p.width, p.height) { p.place(0, 0) }
+                                    }
+                                }
+                                .graphicsLayer { this.alpha = alpha },
+                        ) { tab.Content() }
+                    }
                 }
             }
         }
