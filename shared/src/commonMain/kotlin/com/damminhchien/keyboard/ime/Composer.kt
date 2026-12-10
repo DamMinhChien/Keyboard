@@ -9,18 +9,18 @@ class Composer(var mode: InputMode) {
 
     val isComposing: Boolean get() = raw.isNotEmpty()
 
-    val display: String
-        get() {
-            if (raw.isEmpty()) return ""
-            val s = raw.toString()
-            return runCatching {
-                when (mode) {
-                    InputMode.TELEX -> Telex.telexToVietnamese(s)
-                    InputMode.VNI -> VNI.VNIToVietnamese(s)
-                    InputMode.ENGLISH -> s
-                }
-            }.getOrDefault(s).ifEmpty { s }
-        }
+    val display: String get() = displayOf(raw.toString())
+
+    private fun displayOf(s: String): String {
+        if (s.isEmpty()) return ""
+        return runCatching {
+            when (mode) {
+                InputMode.TELEX -> Telex.telexToVietnamese(s)
+                InputMode.VNI -> VNI.VNIToVietnamese(s)
+                InputMode.ENGLISH -> s
+            }
+        }.getOrDefault(s).ifEmpty { s }
+    }
 
     fun accepts(c: Char): Boolean = when (mode) {
         InputMode.ENGLISH -> false
@@ -33,13 +33,26 @@ class Composer(var mode: InputMode) {
         raw.append(c)
     }
 
-    /** Bỏ ký tự thô cuối cho tới khi chữ hiển thị ngắn đi (hoặc hết). False nếu đang rỗng. */
+    /**
+     * Xóa một chữ hiển thị: ưu tiên bỏ ký tự thô (từ cuối về đầu) cho ra đúng chữ hiển thị bớt một ký tự,
+     * để "toans" -> "toá"; không có thì bỏ dần tới khi chữ ngắn đi. False nếu đang rỗng.
+     */
     fun backspace(): Boolean {
         if (raw.isEmpty()) return false
-        val before = display.length
+        val current = display
+        val target = current.dropLast(1)
+        val original = raw.toString()
+        for (i in original.indices.reversed()) {
+            val candidate = StringBuilder(original).deleteAt(i).toString()
+            if (displayOf(candidate) == target) {
+                raw.setLength(0)
+                raw.append(candidate)
+                return true
+            }
+        }
         do {
             raw.deleteAt(raw.length - 1)
-        } while (raw.isNotEmpty() && display.length >= before)
+        } while (raw.isNotEmpty() && display.length >= current.length)
         return true
     }
 

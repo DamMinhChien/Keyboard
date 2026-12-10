@@ -25,6 +25,18 @@ class ComposerTest {
         assertEquals("câ", c.display)
     }
 
+    @Test fun backspace_ofToan_acuteTypedAtEnd_keepsAcute() {
+        val c = type(InputMode.TELEX, "toans")
+        assertTrue(c.backspace())
+        assertEquals("toá", c.display)
+    }
+
+    @Test fun backspace_ofViet_dotTypedAtEnd_keepsMarks() {
+        val c = type(InputMode.TELEX, "vietej")
+        assertTrue(c.backspace())
+        assertEquals("việ", c.display)
+    }
+
     @Test fun backspace_onEmpty_returnsFalse() = assertFalse(Composer(InputMode.TELEX).backspace())
 
     @Test fun backspace_untilEmpty_endsNotComposing() {
