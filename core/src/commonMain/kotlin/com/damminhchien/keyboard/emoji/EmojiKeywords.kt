@@ -5,7 +5,8 @@ package com.damminhchien.keyboard.emoji
  * Mỗi dòng: emoji, dấu cách, rồi các cụm cách nhau bằng dấu chấm phẩy; cụm đầu là tên chính.
  */
 object EmojiKeywords {
-    private class Entry(val name: String, val folded: List<String>)
+    /** [words]: mỗi cụm từ khóa đã bỏ dấu và tách sẵn thành các từ, cụm đầu là tên chính. */
+    private class Entry(val name: String, val words: List<List<String>>)
 
     private val entries: Map<String, Entry> by lazy {
         EMOJI_KEYWORD_DATA.lines().mapNotNull(::parseLine).toMap()
@@ -17,7 +18,7 @@ object EmojiKeywords {
         val rest = if (cut > 0) trimmed.substring(cut + 1) else ""
         val phrases = rest.split(';').map { it.trim() }.filter { it.isNotEmpty() }
         return phrases.firstOrNull()?.let { name ->
-            key(trimmed.substring(0, cut)) to Entry(name, phrases.map(::foldVietnamese))
+            key(trimmed.substring(0, cut)) to Entry(name, phrases.map { foldVietnamese(it).split(' ') })
         }
     }
 
@@ -26,8 +27,8 @@ object EmojiKeywords {
     /** Tên chính (có dấu) của [emoji], null nếu chưa có dữ liệu. */
     fun nameOf(emoji: String): String? = entries[key(emoji)]?.name
 
-    /** Các cụm từ khóa đã bỏ dấu, cụm đầu là tên chính. */
-    internal fun foldedPhrases(emoji: String): List<String>? = entries[key(emoji)]?.folded
+    /** Các cụm từ khóa đã bỏ dấu và tách từ, cụm đầu là tên chính. */
+    internal fun foldedPhrases(emoji: String): List<List<String>>? = entries[key(emoji)]?.words
 }
 
 private const val EMOJI_KEYWORD_DATA = """

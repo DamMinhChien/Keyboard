@@ -13,9 +13,14 @@ import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Giải mã ảnh thu nhỏ từ byte do [read] đọc (theo khóa) và nhớ tạm một ít ảnh gần đây. */
+/** Tổng dung lượng bitmap tối đa được nhớ tạm; đếm theo byte để vài ảnh lớn không chiếm hết RAM của bàn phím. */
+private const val THUMBNAIL_CACHE_BYTES = 4 * 1024 * 1024
+
+/** Giải mã ảnh thu nhỏ từ byte do [read] đọc (theo khóa) và nhớ tạm các ảnh gần đây. */
 class ThumbnailCache(private val read: (String) -> ByteArray?, private val targetPx: Int = 160) {
-    private val cache = LruCache<String, Bitmap>(24)
+    private val cache = object : LruCache<String, Bitmap>(THUMBNAIL_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
+    }
 
     fun cached(uri: String): Bitmap? = cache.get(uri)
 

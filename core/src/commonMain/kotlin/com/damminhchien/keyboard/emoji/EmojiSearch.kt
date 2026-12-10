@@ -48,12 +48,15 @@ fun searchEmoji(query: String, candidates: List<String>, max: Int = 60): List<St
 }
 
 /** 0: khớp đầu từ của tên chính; 1: khớp đầu từ của từ khóa khác; 2: nằm trong từ; -1: không khớp. */
-private fun tokenScore(token: String, phrases: List<String>): Int =
-    phrases.withIndex().mapNotNull { (index, phrase) ->
-        val words = phrase.split(' ')
-        when {
-            words.any { it.startsWith(token) } -> if (index == 0) 0 else 1
-            words.any { it.contains(token) } -> 2
-            else -> null
-        }
-    }.minOrNull() ?: -1
+private fun tokenScore(token: String, phrases: List<List<String>>): Int {
+    val best = phrases.withIndex().minOfOrNull { (index, words) -> phraseScore(token, words, index) } ?: NO_MATCH
+    return if (best == NO_MATCH) -1 else best
+}
+
+private const val NO_MATCH = Int.MAX_VALUE
+
+private fun phraseScore(token: String, words: List<String>, index: Int): Int = when {
+    words.any { it.startsWith(token) } -> if (index == 0) 0 else 1
+    words.any { it.contains(token) } -> 2
+    else -> NO_MATCH
+}

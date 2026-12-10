@@ -58,6 +58,7 @@ import com.damminhchien.keyboard.ui.keyboard.VoiceUiState
 import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.russhwolf.settings.Settings
 import org.koin.core.context.GlobalContext
+import java.util.concurrent.Executors
 import kotlin.math.abs
 
 class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistryOwner {
@@ -86,6 +87,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private var notice by mutableStateOf<String?>(null)
     private var stickerNames by mutableStateOf<List<String>>(emptyList())
     private val noticeHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val ioExecutor = Executors.newSingleThreadExecutor()
     private var lastEditAt = 0L
     private var lastBackspaceFeedbackAt = 0L
 
@@ -102,11 +104,11 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             box,
         )
         images = ClipImageStore(this, box)
-        images.purgePasteCache(olderThanMs = 0L)
+        ioExecutor.execute { images.purgePasteCache(olderThanMs = 0L) }
         thumbnails = ThumbnailCache(images::readBytes)
         stickers = StickerStore(this)
         stickerThumbs = ThumbnailCache({ name -> stickers.fileFor(name)?.readBytes() })
-        stickerNames = stickers.list()
+        refreshStickers()
         watcher = ClipboardWatcher(this, store, panelData, images).also { it.start() }
         emoji = EmojiSupport(panelData).also { it.loadAsync() }
         voiceInput = VoiceInput(this, onState = { voiceState = it }, onResult = ::onVoiceResult)
@@ -190,7 +192,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        stickerNames = stickers.list()
+        refreshStickers()
         currentEnterKind = enterKind(info?.imeOptions ?: 0, info?.inputType ?: 0)
         landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (!restarting) {
@@ -238,6 +240,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
 
     override fun onDestroy() {
         watcher.stop()
+        ioExecutor.shutdown()
         voiceInput.destroy()
         lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
         super.onDestroy()
@@ -459,7 +462,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         }
         if (uri == null || mime == null) {
             showNotice("Không tìm thấy sticker này nữa")
-            stickerNames = stickers.list()
+            refreshStickers()
         } else {
             commitImage(uri, mime)
         }
@@ -471,9 +474,15 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         startActivity(intent)
     }
 
-    private fun removeSticker(name: String) {
-        stickers.remove(name)
-        stickerNames = stickers.list()
+    private fun removeSticker(name: String) = refreshStickers { stickers.remove(name) }
+
+    /** Đọc danh sách sticker trên luồng nền (liệt kê và sắp xếp theo ngày sửa tốn I/O), xong đẩy về luồng chính. */
+    private fun refreshStickers(beforeList: () -> Unit = {}) {
+        ioExecutor.execute {
+            beforeList()
+            val names = stickers.list()
+            noticeHandler.post { stickerNames = names }
+        }
     }
 
     /** Chèn ảnh vào ô nhập nếu nhận ảnh loại [mime]; không thì đưa vào clipboard để dán thủ công. */

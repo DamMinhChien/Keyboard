@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -228,7 +228,7 @@ private class HumpShape(private val centerX: Float) : Shape {
 private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val density = LocalDensity.current
-    var widthPx by remember { mutableStateOf(0f) }
+    var widthPx by remember { mutableFloatStateOf(0f) }
     val index = tabs.indexOf(current).coerceAtLeast(0)
     val fraction by animateFloatAsState((index + 0.5f) / tabs.size, tween(340, easing = FastOutSlowInEasing), label = "navHump")
     val minCenter = with(density) { (NavCorner + NavHumpHalfWidth).toPx() }

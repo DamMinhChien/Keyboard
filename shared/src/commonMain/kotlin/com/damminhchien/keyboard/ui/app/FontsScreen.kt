@@ -35,7 +35,7 @@ import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.ui.keyboard.rememberKeyFontFamily
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
@@ -49,7 +49,7 @@ private const val SAMPLE = "Gõ thử Keyboard 123"
  */
 @Composable
 fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
-    var section by rememberSaveable { mutableStateOf(0) }
+    var section by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
             ScreenTitle("Phông chữ")

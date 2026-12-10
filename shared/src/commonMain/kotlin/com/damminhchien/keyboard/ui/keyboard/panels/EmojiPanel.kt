@@ -6,9 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -48,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.emoji.EmojiCategory
 import com.damminhchien.keyboard.emoji.EmojiData
-import com.damminhchien.keyboard.emoji.searchEmoji
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
@@ -101,33 +97,19 @@ fun EmojiPanel(
     val isEmoticon = selected == EmojiCategory.EMOTICONS
 
     Column(modifier.fillMaxWidth().height(height)) {
-        // Hàng tab danh mục, nút quay lại ở góc trên trái
-        Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(TopRowHeight).clickable { onAction(KeyAction.ClosePanel) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = iconColor)
-            }
-            Box(
-                Modifier.size(TopRowHeight).clickable { searching = true },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Outlined.Search, contentDescription = "Tìm emoji", tint = iconColor)
-            }
-            if (stickerTab != null) StickerTabButton(stickerMode, theme) { stickerMode = true }
-            Row(
-                Modifier.weight(1f).height(TopRowHeight).horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-            EmojiCategory.entries.forEach { cat ->
-                CategoryTab(cat, cat == selected && !stickerMode, theme) {
-                    selected = cat
-                    stickerMode = false
-                }
-            }
-            }
-        }
+        EmojiTopRow(
+            theme = theme,
+            selected = selected,
+            stickerMode = stickerMode,
+            showStickerTab = stickerTab != null,
+            onAction = onAction,
+            onSearch = { searching = true },
+            onStickers = { stickerMode = true },
+            onSelect = {
+                selected = it
+                stickerMode = false
+            },
+        )
         // Lưới emoji hoặc sticker của người dùng
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (stickerMode && stickerTab != null) {
@@ -141,164 +123,110 @@ fun EmojiPanel(
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp),
                 )
             } else {
-                // Biểu tượng chữ dài hơn emoji nên dùng ít cột hơn.
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(if (isEmoticon) 3 else 7),
-                    modifier = Modifier.fillMaxSize(),
-                ) {
-                    items(items) { text ->
-                        Box(
-                            Modifier
-                                .then(if (isEmoticon) Modifier.heightIn(min = 44.dp) else Modifier.aspectRatio(1f))
-                                .clickable { onAction(KeyAction.CommitText(text)) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text,
-                                fontSize = if (isEmoticon) 15.sp else 26.sp,
-                                color = textColor,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 2.dp),
-                            )
-                        }
-                    }
-                }
+                EmojiGrid(items, isEmoticon, textColor, onAction)
             }
         }
-        // Thanh dưới: ABC và xóa lùi
-        Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier
-                    .padding(start = 6.dp)
-                    .height(34.dp)
-                    .widthIn(min = 56.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(theme.functionKeyColor))
-                    .clickable { onAction(KeyAction.ClosePanel) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("ABC", color = textColor, fontSize = 14.sp, maxLines = 1)
-            }
-            Box(Modifier.weight(1f))
-            Box(
-                Modifier
-                    .padding(end = 6.dp)
-                    .height(34.dp)
-                    .widthIn(min = 56.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(theme.functionKeyColor))
-                    .clickable { onAction(KeyAction.Backspace) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
+        EmojiBottomRow(theme, textColor, iconColor, onAction)
+    }
+}
+
+/** Hàng tab danh mục, nút quay lại ở góc trên trái. */
+@Composable
+private fun EmojiTopRow(
+    theme: KeyboardTheme,
+    selected: EmojiCategory,
+    stickerMode: Boolean,
+    showStickerTab: Boolean,
+    onAction: (KeyAction) -> Unit,
+    onSearch: () -> Unit,
+    onStickers: () -> Unit,
+    onSelect: (EmojiCategory) -> Unit,
+) {
+    val iconColor = Color(theme.toolbarIconColor)
+    Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(TopRowHeight).clickable { onAction(KeyAction.ClosePanel) },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = iconColor)
+        }
+        Box(Modifier.size(TopRowHeight).clickable(onClick = onSearch), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Search, contentDescription = "Tìm emoji", tint = iconColor)
+        }
+        if (showStickerTab) StickerTabButton(stickerMode, theme, onStickers)
+        Row(
+            Modifier.weight(1f).height(TopRowHeight).horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            EmojiCategory.entries.forEach { cat ->
+                CategoryTab(cat, cat == selected && !stickerMode, theme) { onSelect(cat) }
             }
         }
     }
 }
 
-private val SearchRows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
-private const val HALF_KEY = 0.5f
-private const val WIDE_KEY = 1.5f
-private const val DONE_KEY = 2f
-private const val SPACE_KEY = 6f
-private const val HINT_ALPHA = 0.7f
+/** Lưới emoji; biểu tượng chữ dài hơn emoji nên dùng ít cột hơn. */
+@Composable
+private fun EmojiGrid(items: List<String>, isEmoticon: Boolean, textColor: Color, onAction: (KeyAction) -> Unit) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(if (isEmoticon) EMOTICON_COLUMNS else EMOJI_COLUMNS),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        items(items) { text ->
+            Box(
+                Modifier
+                    .then(if (isEmoticon) Modifier.heightIn(min = 44.dp) else Modifier.aspectRatio(1f))
+                    .clickable { onAction(KeyAction.CommitText(text)) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text,
+                    fontSize = if (isEmoticon) 15.sp else 26.sp,
+                    color = textColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 2.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Thanh dưới: ABC và xóa lùi. */
+@Composable
+private fun EmojiBottomRow(theme: KeyboardTheme, textColor: Color, iconColor: Color, onAction: (KeyAction) -> Unit) {
+    Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
+        BottomKey(theme, { onAction(KeyAction.ClosePanel) }, Modifier.padding(start = 6.dp)) {
+            Text("ABC", color = textColor, fontSize = 14.sp, maxLines = 1)
+        }
+        Box(Modifier.weight(1f))
+        BottomKey(theme, { onAction(KeyAction.Backspace) }, Modifier.padding(end = 6.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
+        }
+    }
+}
 
 @Composable
-private fun RowScope.SearchKey(
-    weight: Float,
-    fill: Long,
+private fun BottomKey(
+    theme: KeyboardTheme,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     Box(
-        Modifier.weight(weight).fillMaxSize().padding(2.dp).clip(RoundedCornerShape(6.dp))
-            .background(Color(fill)).clickable(onClick = onClick),
+        modifier
+            .height(34.dp)
+            .widthIn(min = 56.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(theme.functionKeyColor))
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
 
-@Composable
-private fun RowScope.SearchLabelKey(label: String, weight: Float, fill: Long, textColor: Color, onClick: () -> Unit) {
-    SearchKey(weight, fill, onClick) { Text(label, color = textColor, fontSize = 18.sp, maxLines = 1) }
-}
-
-@Composable
-private fun SearchHint(text: String, color: Color) {
-    Text(text, color = color.copy(alpha = HINT_ALPHA), fontSize = 14.sp)
-}
-
-/** Chế độ tìm emoji: ô gõ, một hàng kết quả cuộn ngang và bàn phím chữ nhỏ bên dưới. */
-@Composable
-private fun EmojiSearchView(
-    theme: KeyboardTheme,
-    candidates: List<String>,
-    height: Dp,
-    onAction: (KeyAction) -> Unit,
-    onExit: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val textColor = Color(theme.keyTextColor)
-    val iconColor = Color(theme.toolbarIconColor)
-    var query by remember { mutableStateOf("") }
-    val results = remember(query, candidates) { searchEmoji(query, candidates) }
-
-    Column(modifier.fillMaxWidth().height(height)) {
-        Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(TopRowHeight).clickable(onClick = onExit), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Thoát tìm kiếm", tint = iconColor)
-            }
-            Box(
-                Modifier.weight(1f).height(34.dp).padding(end = 8.dp).clip(RoundedCornerShape(17.dp))
-                    .background(Color(theme.functionKeyColor)).padding(horizontal = 14.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(
-                    query.ifEmpty { "Tìm emoji (gõ không dấu cũng được)" },
-                    color = if (query.isEmpty()) textColor.copy(alpha = 0.55f) else textColor,
-                    fontSize = 15.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-            when {
-                query.isBlank() -> SearchHint("Gõ từ khóa, ví dụ: cười, tim, pizza", textColor)
-                results.isEmpty() -> SearchHint("Không thấy emoji nào", textColor)
-                else -> LazyRow(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                    items(results) { e ->
-                        Box(
-                            Modifier.widthIn(min = 48.dp).fillMaxHeight()
-                                .clickable { onAction(KeyAction.CommitText(e)) },
-                            contentAlignment = Alignment.Center,
-                        ) { Text(e, fontSize = 28.sp, color = textColor, maxLines = 1) }
-                    }
-                }
-            }
-        }
-        SearchRows.forEachIndexed { i, row ->
-            val middle = i == 1
-            Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp)) {
-                if (middle) Box(Modifier.weight(HALF_KEY))
-                row.forEach { c -> SearchLabelKey(c.toString(), 1f, theme.keyColor, textColor) { query += c } }
-                if (middle) Box(Modifier.weight(HALF_KEY))
-                if (i == SearchRows.lastIndex) {
-                    SearchKey(WIDE_KEY, theme.functionKeyColor, { query = query.dropLast(1) }) {
-                        Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
-                    }
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 2.dp)) {
-            SearchLabelKey("Xong", DONE_KEY, theme.functionKeyColor, textColor, onExit)
-            SearchLabelKey("dấu cách", SPACE_KEY, theme.keyColor, textColor) {
-                if (query.isNotEmpty() && !query.endsWith(" ")) query += " "
-            }
-        }
-    }
-}
+private const val EMOJI_COLUMNS = 7
+private const val EMOTICON_COLUMNS = 3
 
 private const val STICKER_COLUMNS = 4
 
