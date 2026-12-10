@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -29,10 +30,16 @@ import com.damminhchien.keyboard.theme.KeyboardTheme
 /** Màu cầu vồng theo vị trí t trong [0,1) (vòng lặp). */
 internal fun rainbow(t: Float): Color = Color.hsv(((t % 1f) + 1f) % 1f * 360f, 0.85f, 1f)
 
+/**
+ * Tắt hiệu ứng chạy liên tục cho các bản xem trước (lưới theme trong app): hàng chục thumbnail
+ * cùng chạy vòng lặp vô hạn làm app giật khi cuộn.
+ */
+val LocalAnimateKeyEffects = staticCompositionLocalOf { true }
+
 /** Pha 0..1 chạy liên tục, chỉ tạo hoạt ảnh khi hiệu ứng thật sự cần (tiết kiệm pin). */
 @Composable
 internal fun rememberEffectPhase(effect: KeyEffect): State<Float> {
-    val animated = effect == KeyEffect.RGB_BORDER || effect == KeyEffect.SMOKE
+    val animated = (effect == KeyEffect.RGB_BORDER || effect == KeyEffect.SMOKE) && LocalAnimateKeyEffects.current
     return if (animated) {
         rememberInfiniteTransition(label = "effect").animateFloat(
             initialValue = 0f,

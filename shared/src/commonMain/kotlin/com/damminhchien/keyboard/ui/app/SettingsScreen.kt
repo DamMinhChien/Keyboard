@@ -59,6 +59,7 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
         Text("Cài đặt", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+        TypingTestField()
         KeyboardSection(settings, onChange)
         InputSection(settings, onChange)
         SmartSection(settings, onChange)
