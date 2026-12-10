@@ -1,25 +1,97 @@
 package com.damminhchien.keyboard
 
+import android.Manifest
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.ime.KeyboardService
+import com.damminhchien.keyboard.ime.computeImeStatus
+import com.damminhchien.keyboard.ui.app.AppActions
 
 class MainActivity : ComponentActivity() {
+    private var imeStatus by mutableStateOf(ImeStatus(enabled = false, selected = false))
+    private var micGranted by mutableStateOf(false)
+
+    /** Tab bàn phím yêu cầu mở; [tabRequest] tăng mỗi lần có yêu cầu mới để app chuyển tab. */
+    private var startTab by mutableStateOf(AppIntents.TAB_HOME)
+    private var tabRequest by mutableIntStateOf(0)
+
+    private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        micGranted = granted
+    }
+
+    private val myId: String
+        get() = ComponentName(this, KeyboardService::class.java).flattenToShortString()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
+        refreshMicGranted()
+        // Chỉ xử lý intent khi mở mới; xoay màn hình không xin quyền lại.
+        if (savedInstanceState == null) handleIntent(intent)
         setContent {
-            App()
+            App(
+                imeStatus = imeStatus,
+                onOpenImeSettings = { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },
+                startTab = startTab,
+                tabRequest = tabRequest,
+                appActions = AppActions(micGranted) { requestMic() },
+            )
         }
     }
-}
 
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshImeStatus()
+        refreshMicGranted()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) refreshImeStatus() // sau khi đóng hộp chọn bàn phím
+    }
+
+    /** Đọc tab cần mở và yêu cầu xin micro mà bàn phím gửi kèm. */
+    private fun handleIntent(intent: Intent?) {
+        if (intent == null) return
+        val wantsMic = intent.getBooleanExtra(AppIntents.EXTRA_REQUEST_MIC, false)
+        startTab = if (wantsMic) AppIntents.TAB_SETTINGS else intent.getStringExtra(AppIntents.EXTRA_TAB) ?: AppIntents.TAB_HOME
+        tabRequest++
+        if (wantsMic && !micGranted) requestMic()
+    }
+
+    private fun requestMic() {
+        micPermission.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
+    private fun refreshMicGranted() {
+        micGranted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun refreshImeStatus() {
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        val enabled = imm.enabledInputMethodList.map { it.id }
+        val default = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+        imeStatus = computeImeStatus(enabled, default, myId)
+    }
 }
