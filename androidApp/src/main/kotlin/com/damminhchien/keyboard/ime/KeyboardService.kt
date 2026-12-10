@@ -48,6 +48,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private var keyboardState by mutableStateOf(KeyboardState())
     private var composingAllowed by mutableStateOf(true)
     private var lastShiftTapAt = 0L
+    private var lastEditAt = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -84,18 +85,33 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
+        // Khởi động lại trong cùng ô nhập: chốt chữ đang gõ dở để editor và composer không lệch nhau.
+        if (composer.isComposing) currentInputConnection?.finishComposingText()
         composer.clear()
         val inputType = attribute?.inputType ?: 0
         composingAllowed = isTextInputWithComposition(inputType)
-        val cls = inputType and InputType.TYPE_MASK_CLASS
-        keyboardState = KeyboardState(
-            page = if (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE) {
-                KeyboardPage.SYMBOLS1
-            } else {
-                KeyboardPage.LETTERS
-            },
-        )
+        if (!restarting) {
+            val cls = inputType and InputType.TYPE_MASK_CLASS
+            keyboardState = KeyboardState(
+                page = if (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE) {
+                    KeyboardPage.SYMBOLS1
+                } else {
+                    KeyboardPage.LETTERS
+                },
+            )
+        }
         autoCapitalizeIfNeeded()
+    }
+
+    override fun onWindowShown() {
+        super.onWindowShown()
+        lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+    }
+
+    override fun onWindowHidden() {
+        super.onWindowHidden()
+        // Hạ xuống để hiệu ứng theme dừng chạy khi bàn phím ẩn (đỡ tốn pin).
+        lifecycleRegistry.currentState = Lifecycle.State.CREATED
     }
 
     override fun onFinishInput() {
@@ -110,6 +126,8 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         // Con trỏ bị dời ra khỏi từ đang gõ: bỏ composing để không chèn chữ sai chỗ.
+        // Thông báo đến muộn ngay sau thao tác của chính mình thì bỏ qua, tránh chốt nhầm chữ đang gõ.
+        if (System.currentTimeMillis() - lastEditAt < 150) return
         if (composer.isComposing && (newSelStart != candidatesEnd || newSelEnd != candidatesEnd)) {
             composer.clear()
             currentInputConnection?.finishComposingText()
@@ -124,7 +142,12 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private fun effectiveMode(wanted: InputMode) = if (composingAllowed) wanted else InputMode.ENGLISH
 
     private fun handleAction(action: KeyAction) {
+        if (action == KeyAction.OpenSettings) {
+            startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return
+        }
         val ic = currentInputConnection ?: return
+        lastEditAt = System.currentTimeMillis()
         composer.mode = effectiveMode(store.settings.value.inputMode)
         if (action != KeyAction.OpenSettings && action != KeyAction.Shift) feedback(action)
         when (action) {
@@ -151,8 +174,10 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private fun typeSpace(ic: InputConnection) {
         val before = ic.getTextBeforeCursor(2, 0)?.toString().orEmpty()
         if (store.settings.value.doubleSpacePeriod && composingAllowed && shouldReplaceDoubleSpace(before)) {
+            ic.beginBatchEdit()
             ic.deleteSurroundingText(1, 0)
             ic.commitText(". ", 1)
+            ic.endBatchEdit()
         } else {
             ic.commitText(" ", 1)
         }
@@ -162,6 +187,9 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private fun autoCapitalizeIfNeeded() {
         if (!store.settings.value.autoCapitalize || !composingAllowed) return
         if (keyboardState.shift != ShiftState.OFF || keyboardState.page != KeyboardPage.LETTERS) return
+        val inputType = currentInputEditorInfo?.inputType ?: 0
+        // Tôn trọng editor: ô không xin viết hoa (không có cờ CAP) thì không tự bật Shift.
+        if (currentInputConnection?.getCursorCapsMode(inputType) == 0) return
         val before = currentInputConnection?.getTextBeforeCursor(10, 0)?.toString() ?: return
         if (shouldAutoCapitalize(before)) keyboardState = keyboardState.copy(shift = ShiftState.ONCE)
     }

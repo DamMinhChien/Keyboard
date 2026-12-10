@@ -135,12 +135,19 @@ private fun androidx.compose.foundation.layout.RowScope.KeyCell(
                                 delay(400)
                                 while (isActive) { spec.action?.let(onAction); delay(60) }
                             }
-                            tryAwaitRelease()
-                            job.cancel()
+                            try {
+                                tryAwaitRelease()
+                            } finally {
+                                job.cancel()
+                                pressed = false
+                            }
                         } else {
-                            tryAwaitRelease()
+                            try {
+                                tryAwaitRelease()
+                            } finally {
+                                pressed = false
+                            }
                         }
-                        pressed = false
                     },
                     onTap = { if (!spec.repeat) spec.action?.let(onAction) },
                     onLongPress = { spec.longPress?.let(onAction) },
