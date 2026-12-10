@@ -44,6 +44,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.TextFormat
+import androidx.compose.material.icons.outlined.TextFormat
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
@@ -79,9 +81,21 @@ private object HomeTab : Tab {
     }
 }
 
+private object FontsTab : Tab {
+    override val options: TabOptions
+        @Composable get() = remember { TabOptions(1u, "Phông chữ") }
+
+    @Composable
+    override fun Content() {
+        val store = koinInject<SettingsStore>()
+        val settings by store.settings.collectAsState()
+        FontsScreen(settings.fontId) { id -> store.update { it.copy(fontId = id) } }
+    }
+}
+
 private object SettingsTab : Tab {
     override val options: TabOptions
-        @Composable get() = remember { TabOptions(1u, "Cài đặt") }
+        @Composable get() = remember { TabOptions(2u, "Cài đặt") }
 
     @Composable
     override fun Content() {
@@ -94,6 +108,8 @@ private object SettingsTab : Tab {
 private fun iconOf(tab: Tab, selected: Boolean) = when {
     tab === HomeTab && selected -> Icons.Filled.Palette
     tab === HomeTab -> Icons.Outlined.Palette
+    tab === FontsTab && selected -> Icons.Filled.TextFormat
+    tab === FontsTab -> Icons.Outlined.TextFormat
     selected -> Icons.Filled.Settings
     else -> Icons.Outlined.Settings
 }
@@ -129,6 +145,7 @@ fun AppScaffold(
                     ) {}
                     Row(Modifier.navigationBarsPadding().fillMaxWidth().height(NavHeight)) {
                         TabItem(HomeTab)
+                        TabItem(FontsTab)
                         TabItem(SettingsTab)
                     }
                 }

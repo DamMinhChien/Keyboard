@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.ime
 
+import com.damminhchien.keyboard.font.TextFonts
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.Context
@@ -477,22 +478,25 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private fun typeChar(ic: InputConnection, c: Char) {
         if (composingAllowed && composer.accepts(c)) {
             composer.append(c)
-            ic.setComposingText(composer.display, 1)
+            ic.setComposingText(styled(composer.display), 1)
         } else {
             commitComposing(ic)
-            ic.commitText(c.toString(), 1)
+            ic.commitText(styled(c.toString()), 1)
         }
         if (c.isLetter()) keyboardState = keyboardState.afterLetter()
     }
 
     private fun commitComposing(ic: InputConnection) {
-        if (composer.isComposing) ic.commitText(composer.take(), 1)
+        if (composer.isComposing) ic.commitText(styled(composer.take()), 1)
     }
+
+    /** Áp phông chữ Unicode người dùng chọn (mặc định không đổi) cho chữ sắp đưa vào ô nhập. */
+    private fun styled(text: String): String = TextFonts.byId(store.settings.value.fontId).apply(text)
 
     private fun backspace(ic: InputConnection) {
         if (composer.isComposing) {
             composer.backspace()
-            if (composer.isComposing) ic.setComposingText(composer.display, 1) else ic.commitText("", 1)
+            if (composer.isComposing) ic.setComposingText(styled(composer.display), 1) else ic.commitText("", 1)
         } else {
             sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
         }
