@@ -31,6 +31,10 @@ DerivedData/
 *.xcworkspace/xcuserdata/
 **/xcshareddata/WorkspaceSettings.xcsettings
 
+# Project Xcode do XcodeGen sinh từ iosApp/project.yml (chạy `xcodegen` trên Mac)
+iosApp/*.xcodeproj/
+iosApp/*.xcworkspace/
+
 # Swift Package Manager & CocoaPods
 .swiftpm/
 Pods/
