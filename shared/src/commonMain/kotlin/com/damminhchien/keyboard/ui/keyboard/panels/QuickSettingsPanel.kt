@@ -1,6 +1,7 @@
 package com.damminhchien.keyboard.ui.keyboard.panels
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -76,12 +79,16 @@ fun QuickSettingsPanel(
 @Composable
 private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modifier, onClick: () -> Unit) {
     val accent = theme.accentColor()
-    val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor)
-    val textColor = if (tile.active) accent else Color(theme.keyTextColor)
+    val shape = RoundedCornerShape(12.dp)
+    // Ô đang bật: nền ngả màu nhấn, viền màu nhấn, chữ đậm. Ô đang tắt: nền phím thường, icon và chữ mờ hơn.
+    val keyColor = Color(theme.keyColor)
+    val iconTint = if (tile.active) accent else Color(theme.toolbarIconColor).copy(alpha = 0.7f)
+    val textColor = if (tile.active) accent else Color(theme.keyTextColor).copy(alpha = 0.75f)
     Column(
         modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(theme.keyColor))
+            .clip(shape)
+            .background(if (tile.active) accent.copy(alpha = 0.28f).compositeOver(keyColor) else keyColor)
+            .then(if (tile.active) Modifier.border(1.5.dp, accent, shape) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -93,6 +100,7 @@ private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modif
             tile.label,
             color = textColor,
             fontSize = 11.sp,
+            fontWeight = if (tile.active) FontWeight.SemiBold else FontWeight.Normal,
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

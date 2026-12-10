@@ -67,7 +67,7 @@ private const val KeyboardDesignHeight = 308
 fun HomeScreen(selectedThemeId: String, onSelectTheme: (String) -> Unit) {
     var category by rememberSaveable { mutableStateOf(ThemeCategory.HOT) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 16.dp)) {
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
             Text(
                 "Giao diện",
                 style = MaterialTheme.typography.headlineLarge,
@@ -141,6 +141,8 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
             )
             }
             // Viền vẽ đè lên thumbnail để khung không lệch theo trạng thái chọn.
+            // Lớp bắt chạm phủ lên thumbnail (các phím bên trong nuốt cú chạm nếu không có lớp này).
+            Box(Modifier.matchParentSize().clickable(role = Role.Button, onClick = onClick))
             Box(Modifier.matchParentSize().border(border, shape))
             if (selected) {
                 Box(
