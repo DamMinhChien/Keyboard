@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.OpenInFull
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -260,7 +261,7 @@ private fun RowScope.KeyCell(
             .themedKey(theme, pressed, spec.function, col, phase)
             .then(if (spec.highlighted) Modifier.background(Color(theme.keyTextColor)) else Modifier)
             // Khoá theo loại phím và trang: đổi trang thì cử chỉ đang chạy (lặp Backspace...) bị huỷ.
-            .pointerInput(spec.kind, ui.keyboardState.page, spec.longPress != null) {
+            .pointerInput(spec.kind, ui.keyboardState.page, spec.longPress != null, ui.settings.longPressMillis, ui.settings.longPressOnRelease) {
                 when (spec.kind) {
                     KeyKind.BACKSPACE -> detectBackspaceHold(
                         onPressedChange = setPressed,
@@ -278,17 +279,20 @@ private fun RowScope.KeyCell(
                         onPressedChange = setPressed,
                         onTap = { latestSpec.action?.let(latestAction) },
                         onLongPress = if (spec.longPress != null) {
-                            {
-                                val current = latestSpec
-                                // Giữ đủ lâu thì bong bóng đổi sang ký tự sẽ được nhập thay vì ký tự gốc.
-                                val b = bounds
-                                if (current.preview && current.longPressLabel != null && b != null) {
-                                    latestPreview(KeyPreviewState(current.longPressLabel, b))
-                                }
-                                current.longPress?.let(latestAction)
-                            }
+                            { latestSpec.longPress?.let(latestAction) }
                         } else {
                             null
+                        },
+                        longPressMillis = ui.settings.longPressMillis.toLong(),
+                        // Chỉ ký tự phụ mới chờ thả tay; mở bảng emoji, hộp chọn bàn phím... chạy ngay khi đủ giờ.
+                        commitOnRelease = ui.settings.longPressOnRelease && spec.longPress is KeyAction.Char,
+                        // Giữ đủ lâu thì bong bóng đổi sang ký tự sẽ được nhập thay vì ký tự gốc.
+                        onLongPressArmed = {
+                            val current = latestSpec
+                            val b = bounds
+                            if (current.preview && current.longPressLabel != null && b != null) {
+                                latestPreview(KeyPreviewState(current.longPressLabel, b))
+                            }
                         },
                     )
                 }
@@ -320,6 +324,14 @@ private fun RowScope.KeyCell(
                 modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 2.dp),
             )
         }
+        if (spec.hintIcon != null) {
+            Icon(
+                spec.hintIcon,
+                contentDescription = null,
+                tint = Color(theme.keyTextColor).copy(alpha = 0.6f),
+                modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 3.dp).size(11.dp),
+            )
+        }
         if (spec.underline) {
             Box(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
@@ -337,6 +349,8 @@ private data class KeySpec(
     val weight: Float = 1f,
     val function: Boolean = false,
     val hint: Char? = null,
+    /** Biểu tượng nhỏ ở góc phím (thay cho ký tự gợi ý), ví dụ emoji trên phím dấu phẩy. */
+    val hintIcon: ImageVector? = null,
     val longPress: KeyAction? = null,
     /** Chữ hiện trên bong bóng khi giữ đủ lâu (ký tự sẽ được nhập). */
     val longPressLabel: String? = null,
@@ -381,6 +395,7 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
         // Giữ phím dấu phẩy mở bảng emoji (như Gboard).
         Key.Comma -> KeySpec(
             ",", KeyAction.Char(','), function = true, preview = preview,
+            hintIcon = Icons.Outlined.EmojiEmotions,
             longPress = KeyAction.OpenPanel(KeyboardPanel.EMOJI), longPressLabel = "\uD83D\uDE0A",
         )
         Key.Language -> KeySpec(

@@ -8,6 +8,11 @@ import com.damminhchien.keyboard.theme.Themes
 const val MIN_KEYBOARD_HEIGHT_PERCENT = 70
 const val MAX_KEYBOARD_HEIGHT_PERCENT = 130
 
+/** Thời gian giữ phím để ra ký tự phụ (ms); mặc định ngắn hơn mức 400 ms của Android. */
+const val MIN_LONG_PRESS_MILLIS = 150
+const val MAX_LONG_PRESS_MILLIS = 600
+const val DEFAULT_LONG_PRESS_MILLIS = 300
+
 data class KeyboardSettings(
     val showNumberRow: Boolean = true,
     val showSpecialKeys: Boolean = true,
@@ -38,6 +43,10 @@ data class KeyboardSettings(
     val keyPreview: Boolean = true,
     val keyboardHeightPercent: Int = 100,
     val oneHandedMode: OneHandedMode = OneHandedMode.OFF,
+    /** Giữ phím bao lâu thì ra ký tự phụ. */
+    val longPressMillis: Int = DEFAULT_LONG_PRESS_MILLIS,
+    /** true: giữ đủ lâu rồi thả tay mới gõ ký tự phụ; false: giữ đủ lâu là gõ ngay. */
+    val longPressOnRelease: Boolean = true,
 )
 
 fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
@@ -62,6 +71,8 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "keyPreview" to keyPreview,
     "keyboardHeightPercent" to keyboardHeightPercent,
     "oneHandedMode" to oneHandedMode.name,
+    "longPressMillis" to longPressMillis,
+    "longPressOnRelease" to longPressOnRelease,
 )
 
 /** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định; các trường mâu thuẫn được chỉnh cho nhất quán. */
@@ -108,5 +119,8 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         keyboardHeightPercent = ((m["keyboardHeightPercent"] as? Int) ?: d.keyboardHeightPercent)
             .coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT),
         oneHandedMode = enumOf("oneHandedMode", OneHandedMode.entries, d.oneHandedMode),
+        longPressMillis = ((m["longPressMillis"] as? Int) ?: d.longPressMillis)
+            .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
+        longPressOnRelease = bool("longPressOnRelease", d.longPressOnRelease),
     )
 }
