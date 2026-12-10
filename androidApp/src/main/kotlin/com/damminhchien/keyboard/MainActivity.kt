@@ -15,7 +15,6 @@ import androidx.compose.runtime.setValue
 import com.damminhchien.keyboard.ime.ImeStatus
 import com.damminhchien.keyboard.ime.KeyboardService
 import com.damminhchien.keyboard.ime.computeImeStatus
-import com.damminhchien.keyboard.settings.PrefsSettingsStore
 
 class MainActivity : ComponentActivity() {
     private var imeStatus by mutableStateOf(ImeStatus(enabled = false, selected = false))
@@ -26,10 +25,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val store = PrefsSettingsStore(this)
         setContent {
             App(
-                store = store,
                 imeStatus = imeStatus,
                 onOpenImeSettings = { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
                 onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },

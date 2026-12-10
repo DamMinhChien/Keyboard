@@ -31,9 +31,9 @@ import com.damminhchien.keyboard.keyboard.ShiftState
 import com.damminhchien.keyboard.keyboard.shouldAutoCapitalize
 import com.damminhchien.keyboard.keyboard.shouldReplaceDoubleSpace
 import com.damminhchien.keyboard.keyboard.KeyboardState
-import com.damminhchien.keyboard.settings.PrefsSettingsStore
 import com.damminhchien.keyboard.settings.SettingsStore
 import com.damminhchien.keyboard.theme.Themes
+import org.koin.core.context.GlobalContext
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 
@@ -54,7 +54,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         savedStateController.performAttach()
         savedStateController.performRestore(null)
         lifecycleRegistry.currentState = Lifecycle.State.CREATED
-        store = PrefsSettingsStore(this)
+        store = GlobalContext.get().get()
     }
 
     override fun onCreateInputView(): View {
