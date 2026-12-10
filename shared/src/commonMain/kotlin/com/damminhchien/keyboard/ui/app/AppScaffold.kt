@@ -89,7 +89,7 @@ private object FontsTab : Tab {
     override fun Content() {
         val store = koinInject<SettingsStore>()
         val settings by store.settings.collectAsState()
-        FontsScreen(settings.fontId) { id -> store.update { it.copy(fontId = id) } }
+        FontsScreen(settings) { transform -> store.update(transform) }
     }
 }
 

@@ -31,14 +31,26 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.damminhchien.keyboard.font.TextFont
+import com.damminhchien.keyboard.font.KeyFonts
+import com.damminhchien.keyboard.settings.KeyboardSettings
+import com.damminhchien.keyboard.ui.keyboard.systemFontFamily
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontFamily
 import com.damminhchien.keyboard.font.TextFonts
 
 private const val SAMPLE = "Gõ thử Keyboard 123"
 
-/** Tab Phông chữ: chọn kiểu chữ Unicode, bàn phím sẽ gõ ra theo kiểu này ở mọi ô nhập. */
+/**
+ * Tab Phông chữ có hai phần: font thật cho chữ trên phím (đổi giao diện bàn phím), và kiểu chữ Unicode
+ * (đổi chữ gõ ra, hiện được ở mọi app).
+ */
 @Composable
-fun FontsScreen(selectedFontId: String, onSelectFont: (String) -> Unit) {
+fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> KeyboardSettings) -> Unit) {
+    var section by rememberSaveable { mutableStateOf(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)) {
             Text(
@@ -47,22 +59,45 @@ fun FontsScreen(selectedFontId: String, onSelectFont: (String) -> Unit) {
                 fontWeight = FontWeight.SemiBold,
             )
         }
-        TypingTestField(Modifier.padding(bottom = 4.dp))
+        TypingTestField(Modifier.padding(bottom = 16.dp))
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+        ) {
+            item { CategoryTab("Chữ trên phím", section == 0) { section = 0 } }
+            item { CategoryTab("Chữ gõ ra", section == 1) { section = 1 } }
+        }
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            items(TextFonts.all, key = { it.id }) { font ->
-                FontCard(font, font.id == selectedFontId) { onSelectFont(font.id) }
+            if (section == 0) {
+                items(KeyFonts.all, key = { "k" + it.id }) { font ->
+                    FontCard(
+                        name = font.name,
+                        sample = SAMPLE,
+                        family = systemFontFamily(font.systemFamily),
+                        selected = font.id == settings.keyFontId,
+                    ) { onChange { it.copy(keyFontId = font.id) } }
+                }
+            } else {
+                items(TextFonts.all, key = { "t" + it.id }) { font ->
+                    FontCard(
+                        name = font.name,
+                        sample = font.apply(SAMPLE),
+                        family = FontFamily.Default,
+                        selected = font.id == settings.fontId,
+                    ) { onChange { it.copy(fontId = font.id) } }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun FontCard(font: TextFont, selected: Boolean, onClick: () -> Unit) {
+private fun FontCard(name: String, sample: String, family: FontFamily, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(18.dp)
     val border = if (selected) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant)
@@ -78,13 +113,14 @@ private fun FontCard(font: TextFont, selected: Boolean, onClick: () -> Unit) {
         Box(Modifier.padding(14.dp)) {
             Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    font.name,
+                    name,
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                 )
                 Text(
-                    font.apply(SAMPLE),
+                    sample,
+                    fontFamily = family,
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 8.dp),

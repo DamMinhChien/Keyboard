@@ -48,6 +48,18 @@ class TextFontTest {
 
     @Test fun unknownId_fallsBackToNormal() = assertEquals(TextFonts.normal, TextFonts.byId("khong-co"))
 
+    @Test fun keyFonts_idsUniqueDefaultFirstAndFallback() {
+        assertEquals(KeyFonts.all.size, KeyFonts.all.map { it.id }.toSet().size)
+        assertEquals(KeyFonts.default, KeyFonts.all.first())
+        assertEquals(KeyFonts.default, KeyFonts.byId("khong-co"))
+    }
+
+    @Test fun keyFontSetting_roundTripAndFallback() {
+        val s = KeyboardSettings(keyFontId = "serif")
+        assertEquals(s, settingsFromMap(s.toMap()))
+        assertEquals("default", settingsFromMap(mapOf("keyFontId" to "khong-co")).keyFontId)
+    }
+
     @Test fun settings_roundTripAndFallback() {
         val s = KeyboardSettings(fontId = "bold")
         assertEquals(s, settingsFromMap(s.toMap()))

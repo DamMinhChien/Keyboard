@@ -161,7 +161,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onClick: () -> Un
 
 /** Tab chữ tối giản: mục đang chọn đậm, đổi màu và có gạch chân ngắn trượt ra dưới chữ. */
 @Composable
-private fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) {
+internal fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val textColor by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "tabText")
     val underline by animateDpAsState(if (selected) 24.dp else 0.dp, label = "tabUnderline")

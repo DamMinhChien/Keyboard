@@ -1,6 +1,7 @@
 package com.damminhchien.keyboard.settings
 
 import com.damminhchien.keyboard.clipboard.ClipRetention
+import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.font.TextFonts
 import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
@@ -50,6 +51,8 @@ data class KeyboardSettings(
     val longPressOnRelease: Boolean = true,
     /** Kiểu phông chữ Unicode áp cho chữ gõ ra (id trong TextFonts, "normal" là không đổi). */
     val fontId: String = TextFonts.NORMAL_ID,
+    /** Font thật của chữ trên phím (id trong KeyFonts). */
+    val keyFontId: String = KeyFonts.DEFAULT_ID,
 )
 
 fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
@@ -77,6 +80,7 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "longPressMillis" to longPressMillis,
     "longPressOnRelease" to longPressOnRelease,
     "fontId" to fontId,
+    "keyFontId" to keyFontId,
 )
 
 /** Giá trị thiếu, sai kiểu hoặc lạ rơi về mặc định; các trường mâu thuẫn được chỉnh cho nhất quán. */
@@ -126,6 +130,7 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         longPressMillis = ((m["longPressMillis"] as? Int) ?: d.longPressMillis)
             .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
         longPressOnRelease = bool("longPressOnRelease", d.longPressOnRelease),
+        keyFontId = (m["keyFontId"] as? String)?.takeIf { id -> KeyFonts.all.any { it.id == id } } ?: d.keyFontId,
         fontId = (m["fontId"] as? String)?.takeIf { id -> TextFonts.all.any { it.id == id } } ?: d.fontId,
     )
 }

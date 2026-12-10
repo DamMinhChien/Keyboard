@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.ui.keyboard
 
+import com.damminhchien.keyboard.font.KeyFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -242,6 +243,7 @@ private fun RowScope.KeyCell(
     val theme = ui.theme
     val spec = keySpec(key, ui)
     // Khối pointerInput sống qua nhiều lần dựng lại nên luôn đọc bản mới nhất qua State.
+    val keyFamily = remember(ui.settings.keyFontId) { systemFontFamily(KeyFonts.byId(ui.settings.keyFontId).systemFamily) }
     val latestSpec by rememberUpdatedState(spec)
     val latestAction by rememberUpdatedState(onAction)
     val latestPreview by rememberUpdatedState(onPreview)
@@ -312,6 +314,7 @@ private fun RowScope.KeyCell(
                 color = textColor,
                 fontSize = spec.fontSize.sp,
                 fontWeight = FontWeight.Normal,
+                fontFamily = keyFamily,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )
