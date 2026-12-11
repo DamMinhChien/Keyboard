@@ -46,7 +46,7 @@ jobs:
           echo "version=$base" >> "$GITHUB_OUTPUT"
 
       - name: Kiểm tra và test
-        run: ./gradlew detekt :core:testDebugUnitTest :androidApp:testDebugUnitTest
+        run: ./gradlew detekt :core:testAndroidHostTest :androidApp:testDebugUnitTest
 
       - name: Giải mã keystore từ secret
         env:

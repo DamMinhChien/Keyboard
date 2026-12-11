@@ -2,7 +2,6 @@ import com.android.build.api.dsl.ApplicationExtension
 
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.composeCompiler)
 }
 
@@ -91,5 +90,7 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 
     testImplementation(libs.kotlin.test)
+    // Kotlin tích hợp sẵn của AGP không tự chọn biến thể JUnit cho kotlin-test như plugin kotlin-android trước đây.
+    testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.multiplatform.settings.test)
 }

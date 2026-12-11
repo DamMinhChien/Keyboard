@@ -32,7 +32,7 @@ jobs:
         run: ./gradlew detekt
 
       - name: Unit test
-        run: ./gradlew :core:testDebugUnitTest :androidApp:testDebugUnitTest
+        run: ./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest
 
       - name: Build debug
         run: ./gradlew :androidApp:assembleDebug

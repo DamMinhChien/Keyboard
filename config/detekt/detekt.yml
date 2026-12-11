@@ -36,6 +36,8 @@ style:
 
 naming:
   FunctionNaming:
+    # Thư mục test của plugin KMP cho Android (androidHostTest) không nằm trong danh sách loại trừ mặc định
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
     # @Composable đặt tên PascalCase theo quy ước Compose
     ignoreAnnotated: ['Composable']
   TopLevelPropertyNaming:
@@ -49,10 +51,12 @@ complexity:
     ignoreAnnotated: ['Composable']
   TooManyFunctions:
     ignoreAnnotated: ['Composable']
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
 
 exceptions:
   TooGenericExceptionCaught:
     active: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
   SwallowedException:
     active: true
 

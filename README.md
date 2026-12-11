@@ -101,7 +101,7 @@ adb shell ime set com.damminhchien.keyboard/.ime.KeyboardService
 
 | Việc | Lệnh |
 |---|---|
-| Unit test | `./gradlew :core:testDebugUnitTest :androidApp:testDebugUnitTest` |
+| Unit test | `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest` |
 | Phân tích tĩnh | `./gradlew detekt` |
 | Build bản ký | `./gradlew :androidApp:assembleRelease` (cần `.env`, xem dưới) |
 
