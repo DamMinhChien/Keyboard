@@ -6,13 +6,16 @@
 
 **Bàn phím Android gõ tiếng Việt, giao diện LED phát sáng, chạy ngoại tuyến.**
 
+[![Tải APK về máy](https://img.shields.io/badge/%E2%AC%87%20T%E1%BA%A2I%20APK%20V%E1%BB%80%20M%C3%81Y-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+
+Bấm nút xanh, kéo xuống mục **Assets** và chọn tệp **`.apk`**. Xem [hướng dẫn cài](#cài-đặt) bên dưới.
+
 [![CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
 [![Bản phát hành](https://img.shields.io/github/v/release/DamMinhChien/Keyboard?sort=semver&color=28a745)](https://github.com/DamMinhChien/Keyboard/releases/latest)
 [![Giấy phép: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 
-[Tải về](https://github.com/DamMinhChien/Keyboard/releases/latest) ·
 [Tính năng](#tính-năng) ·
 [Cài đặt](#cài-đặt) ·
 [Tự build](#tự-build-từ-mã-nguồn) ·

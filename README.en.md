@@ -6,13 +6,16 @@
 
 **An Android keyboard for typing Vietnamese, with glowing LED themes, working fully offline.**
 
+[![Download the APK](https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD%20THE%20APK-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+
+Click the green button, scroll to **Assets** and pick the **`.apk`** file. See the [install steps](#install) below.
+
 [![CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/DamMinhChien/Keyboard?sort=semver&color=28a745)](https://github.com/DamMinhChien/Keyboard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 
-[Download](https://github.com/DamMinhChien/Keyboard/releases/latest) ·
 [Features](#features) ·
 [Install](#install) ·
 [Build](#build-from-source) ·
