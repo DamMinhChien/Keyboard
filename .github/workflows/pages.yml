@@ -1,0 +1,70 @@
+name: Trang giới thiệu (GitHub Pages)
+
+# Kiểm tra mọi thay đổi trong site/, và chỉ đăng lên GitHub Pages khi thay đổi đã nằm trên main.
+on:
+  push:
+    branches: [main, dev]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  pull_request:
+    branches: [main, dev]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra site/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Có index.html và không sót cú pháp mẫu
+        run: |
+          test -f site/index.html
+          if grep -nE '\{\{|x-dc|sc-for|/_blob/' site/index.html; then
+            echo "::error::index.html còn sót cú pháp của bản thiết kế (canvas)."
+            exit 1
+          fi
+
+      - name: Ảnh và tệp được tham chiếu đều tồn tại
+        run: |
+          missing=0
+          for ref in $(grep -oE '(src|href)="(img/[^"]+)"' site/index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
+            if [ ! -f "site/$ref" ]; then
+              echo "::error::Thiếu tệp site/$ref"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Có viewport cho điện thoại và máy tính bảng
+        run: grep -q 'name="viewport"' site/index.html
+
+  dang-trang:
+    name: Đăng lên GitHub Pages
+    needs: kiem-tra
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

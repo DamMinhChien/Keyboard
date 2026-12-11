@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard — Bàn phím Android gõ tiếng Việt, giao diện LED</title>
+<meta name="description" content="Bàn phím mã nguồn mở cho Android: gõ Telex/VNI chuẩn dấu, giao diện LED phát sáng, emoji, nhãn dán, bảng tạm mã hóa. Không quảng cáo, không tài khoản.">
+<link rel="icon" href="img/logo.svg">
+<link rel="canonical" href="https://damminhchien.github.io/Keyboard/">
+<meta name="theme-color" content="#3F4FD8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keyboard — Bàn phím Android gõ tiếng Việt">
+<meta property="og:description" content="Telex, VNI chuẩn dấu, giao diện LED phát sáng. Chạy ngoại tuyến, không quảng cáo, không tài khoản.">
+<meta property="og:url" content="https://damminhchien.github.io/Keyboard/">
+<meta property="og:image" content="https://damminhchien.github.io/Keyboard/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#12142b;background:#fff}
+a{color:inherit;text-decoration:none}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+html{scroll-behavior:smooth}img{max-width:100%}
+html,body{overflow-x:clip}
+header,section,footer{padding-left:clamp(20px,5vw,32px)!important;padding-right:clamp(20px,5vw,32px)!important}
+.shot{width:min(230px,40vw);aspect-ratio:230/500;height:auto!important;border-width:clamp(5px,1.2vw,8px)!important;border-radius:clamp(24px,5vw,38px)!important}
+.shot.a{margin-bottom:calc(min(230px,40vw)*-0.4)!important}
+.shot.b{margin-top:calc(min(230px,40vw)*0.22)!important;margin-bottom:calc(min(230px,40vw)*-0.4)!important}
+.hero-phone{width:min(290px,72vw)!important;height:auto!important;aspect-ratio:290/620}
+.hero-halo{width:min(380px,92vw)!important;height:min(380px,92vw)!important;margin:0!important;transform:translate(-50%,-50%)}
+.panel{padding:clamp(24px,5vw,56px)!important;border-radius:clamp(28px,5vw,40px)!important;gap:clamp(28px,5vw,40px)!important}
+.sec-pad{padding-top:clamp(56px,9vw,90px)!important;padding-bottom:clamp(56px,9vw,90px)!important}
+.cta-logo{width:clamp(88px,18vw,150px)!important;height:auto!important}
+@media (max-width:760px){
+  .nav-links{display:none!important}
+  .btn-row>a{flex:1 1 100%;justify-content:center;text-align:center}
+}
+.nl{padding:12px 2px}
+details summary{min-height:44px}
+@media (hover:hover){a:hover{opacity:.88}}</style>
+</head>
+<body>
+<div style="width:100%;background:#fff">
+
+<!-- NAV -->
+<header style="max-width:1120px;margin:0 auto;padding:20px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+  <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px">
+    <svg width="34" height="34" viewBox="18 18 72 72" aria-hidden="true"><circle cx="54" cy="54" r="36" fill="#3F4FD8"/><path fill="#fff" d="M34,41h40a4,4 0 0 1 4,4v18a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-18a4,4 0 0 1 4,-4z"/><path fill="#3F4FD8" d="M37,44h4v4h-4zM43,44h4v4h-4zM49,44h4v4h-4zM55,44h4v4h-4zM61,44h4v4h-4zM67,44h4v4h-4zM37,51h4v4h-4zM43,51h4v4h-4zM49,51h4v4h-4zM55,51h4v4h-4zM61,51h4v4h-4zM67,51h4v4h-4zM43,58h22v4h-22z"/></svg>
+    Keyboard
+  </a>
+  <nav class="nav-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500;color:#4b4f6b">
+    <a href="#tinh-nang" class="nl">Tính năng</a>
+    <a href="#giao-dien" class="nl">Giao diện</a>
+    <a href="#faq" class="nl">Hỏi đáp</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px">
+    <a href="https://github.com/DamMinhChien/Keyboard" aria-label="Mã nguồn trên GitHub" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #dfe1f3;display:flex;align-items:center;justify-content:center;color:#12142b">
+      <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <a href="https://github.com/DamMinhChien/Keyboard/releases/latest" style="background:#3F4FD8;color:#fff;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px">Tải APK</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="max-width:1120px;margin:0 auto;padding:24px 32px clamp(48px,8vw,90px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,48px)">
+  <div style="flex:1 1 440px;min-width:0">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:#eef0ff;color:#3F4FD8;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px">Mã nguồn mở · Android 9+</div>
+    <h1 style="margin:22px 0 0;font-size:clamp(38px,9.4vw,62px);line-height:1.08;letter-spacing:-0.03em;font-weight:800">Gõ tiếng Việt,<br>sáng và mượt<br>như ý bạn.</h1>
+    <p style="margin:22px 0 0;font-size:clamp(17px,2.4vw,19px);line-height:1.6;color:#4b4f6b;max-width:460px">Telex, VNI chuẩn dấu, giao diện LED phát sáng. Chạy ngoại tuyến, không quảng cáo, không tài khoản.</p>
+    <div class="btn-row" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <a href="https://github.com/DamMinhChien/Keyboard/releases/latest" style="background:#3F4FD8;color:#fff;font-weight:700;font-size:17px;padding:17px 30px;border-radius:999px;display:inline-flex;align-items:center;gap:10px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        Tải APK cho Android
+      </a>
+      <a href="https://github.com/DamMinhChien/Keyboard" style="font-weight:600;font-size:16px;padding:16px 24px;border-radius:999px;border:1.5px solid #dfe1f3;display:inline-flex;align-items:center;gap:10px">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Xem trên GitHub
+      </a>
+    </div>
+  </div>
+  <div style="flex:1 1 340px;display:flex;justify-content:center">
+    <div style="position:relative;padding:36px 0">
+      <div class="hero-halo" style="position:absolute;left:50%;top:50%;width:380px;height:380px;border-radius:50%;background:#e6e9ff"></div>
+      <div class="hero-phone" style="position:relative;width:290px;height:620px;box-sizing:border-box;border:10px solid #12142b;border-radius:46px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(18,20,43,.45)">
+        <img src="img/kb.jpg" alt="Bàn phím Midnight RGB đang gõ trong ứng dụng" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="tinh-nang" class="sec-pad" style="background:#f5f6ff;padding:90px 0">
+  <div style="max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+    <div style="max-width:620px">
+      <div style="color:#3F4FD8;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Tính năng</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(30px,5.6vw,44px);line-height:1.12;letter-spacing:-0.025em;font-weight:800">Mọi thứ bạn cần để gõ nhanh hơn.</h2>
+    </div>
+    <div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:20px">
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#eef0ff;display:flex;align-items:center;justify-content:center;gap:14px">
+          <span style="background:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:22px;color:#4b4f6b">viet</span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3F4FD8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="background:#3F4FD8;border-radius:14px;padding:12px 18px;font-weight:700;font-size:22px;color:#fff">việt</span>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Gõ tiếng Việt</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Telex, VNI đặt dấu chuẩn. Gõ lặp để hủy dấu.</p>
+      </article>
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#fff4e0;display:flex;align-items:center;justify-content:center;gap:14px">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#ffc83d"/><circle cx="20" cy="23" r="3.2" fill="#12142b"/><circle cx="36" cy="23" r="3.2" fill="#12142b"/><path d="M16 33c3 8 21 8 24 0" fill="none" stroke="#12142b" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="16" fill="#3F4FD8"/><text x="28" y="35" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="19" font-weight="800" fill="#fff">GIF</text></svg>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 8h40v28L36 48H8z" fill="#ff7a59"/><path d="M36 48V38a2 2 0 0 1 2-2h10" fill="#ffb199"/><circle cx="21" cy="24" r="3" fill="#fff"/><circle cx="35" cy="24" r="3" fill="#fff"/></svg>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Emoji &amp; nhãn dán</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Có tìm kiếm, kèm nhãn dán và GIF của riêng bạn.</p>
+      </article>
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#e3f7ec;display:flex;align-items:center;justify-content:center;gap:16px">
+          <svg width="52" height="60" viewBox="0 0 52 60" aria-hidden="true"><path d="M14 26v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#0e8a52" stroke-width="5" stroke-linecap="round"/><rect x="6" y="26" width="40" height="30" rx="9" fill="#12a15f"/><circle cx="26" cy="39" r="4" fill="#fff"/><path d="M26 41v7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <span style="background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;color:#0b6b40;font-family:ui-monospace,Consolas,monospace">AES-256-GCM</span>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Bảng tạm mã hóa</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Ghim đoạn hay dùng. Dữ liệu không rời khỏi máy.</p>
+      </article>
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#f1e8ff;display:flex;align-items:center;justify-content:center;gap:18px">
+          <svg width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="#fff"><rect x="4" y="8" width="26" height="26" rx="7"/><rect x="38" y="8" width="26" height="26" rx="7"/><rect x="72" y="8" width="26" height="26" rx="7"/><rect x="106" y="8" width="26" height="26" rx="7"/><rect x="21" y="42" width="26" height="26" rx="7"/><rect x="55" y="42" width="26" height="26" rx="7"/><rect x="89" y="42" width="26" height="26" rx="7"/></g><path d="M17 21C45 70 70 70 85 55S120 30 119 21" fill="none" stroke="#7a3fe0" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="21" r="6" fill="#7a3fe0"/></svg>
+          <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><rect x="14" y="2" width="16" height="30" rx="8" fill="#7a3fe0"/><path d="M6 24a16 16 0 0 0 32 0M22 40v8" fill="none" stroke="#7a3fe0" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Gõ vuốt &amp; giọng nói</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Vuốt để gõ, gợi ý từ tiếng Anh, đọc để nhập.</p>
+      </article>
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#e4f1ff;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box">
+          <span style="background:#1f6fd6;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px">QWERTY</span>
+          <span style="background:#fff;color:#4b4f6b;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px">AZERTY</span>
+          <span style="background:#fff;color:#4b4f6b;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px">Dvorak</span>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Tùy biến sâu</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Chiều cao, chế độ một tay, ba bố cục, phông Unicode.</p>
+      </article>
+
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#ffe6ec;display:flex;align-items:center;justify-content:center">
+          <svg width="170" height="70" viewBox="0 0 170 70" aria-hidden="true"><g fill="#e0245e"><rect x="4" y="26" width="10" height="18" rx="5"/><rect x="24" y="14" width="10" height="42" rx="5"/><rect x="44" y="4" width="10" height="62" rx="5"/><rect x="64" y="18" width="10" height="34" rx="5"/><rect x="84" y="8" width="10" height="54" rx="5"/><rect x="104" y="22" width="10" height="26" rx="5"/><rect x="124" y="12" width="10" height="46" rx="5"/><rect x="144" y="28" width="10" height="14" rx="5"/></g></svg>
+        </div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Âm thanh &amp; rung</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Âm phím, rung, bong bóng phím, tự viết hoa.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GIAO DIỆN -->
+<section id="giao-dien" style="max-width:1120px;margin:0 auto;padding:clamp(56px,9vw,90px) 32px 0;box-sizing:border-box">
+  <div class="panel" style="background:#1b2160;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:40px;overflow:hidden">
+    <div style="flex:1 1 360px;min-width:0">
+      <div style="color:#aab3ff;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Giao diện</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#fff">Phím phát sáng theo phong cách của bạn.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:#c9cfff;max-width:420px">Tám giao diện dựng sẵn, hoặc tự chọn màu và ảnh nền.</p>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px">
+        <span style="background:#2b3390;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">Midnight RGB</span>
+        <span style="background:#2b3390;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">CyberGlow</span>
+        <span style="background:#2b3390;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">RGB Circle</span>
+      </div>
+    </div>
+    <div style="flex:1 1 440px;display:flex;justify-content:center;gap:clamp(12px,3vw,24px);align-items:flex-end;flex-wrap:nowrap">
+      <div class="shot a" style="box-sizing:border-box;border:8px solid #0c0f33;overflow:hidden;background:#fff"><img src="img/themes.jpg" alt="Kho giao diện" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+      <div class="shot b" style="box-sizing:border-box;border:8px solid #0c0f33;overflow:hidden;background:#fff"><img src="img/led.jpg" alt="Các giao diện LED" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHÔNG CHỮ & CÀI ĐẶT -->
+<section style="max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) 32px 0;box-sizing:border-box">
+  <div class="panel" style="background:#f5f6ff;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap-reverse;align-items:center;gap:40px;overflow:hidden">
+    <div style="flex:1 1 440px;display:flex;justify-content:center;gap:clamp(12px,3vw,24px);align-items:flex-end;flex-wrap:nowrap">
+      <div class="shot a" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#fff"><img src="img/fonts.jpg" alt="Chọn phông chữ" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+      <div class="shot b" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#fff"><img src="img/settings.jpg" alt="Màn Cài đặt" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+    </div>
+    <div style="flex:1 1 360px;min-width:0">
+      <div style="color:#3F4FD8;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Phông chữ &amp; cài đặt</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800">Gọn gàng, dễ kiểm soát.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:#4b4f6b;max-width:420px">Đổi phông cho phím và chữ gõ ra. Tự báo bản mới, chuyển Việt/Anh ngay trong app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CÀI ĐẶT 3 BƯỚC -->
+<section style="max-width:1120px;margin:0 auto;padding:clamp(110px,16vw,150px) 32px 0;box-sizing:border-box">
+  <h2 style="margin:0;font-size:clamp(30px,5.6vw,44px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;text-align:center">Dùng được trong một phút.</h2>
+  <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:20px">
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#3F4FD8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">1</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Tải APK</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Lấy tệp mới nhất ở trang Releases.</p>
+    </div>
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#3F4FD8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">2</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Bật bàn phím</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Mở app, bấm Bật bàn phím.</p>
+    </div>
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#3F4FD8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">3</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Chọn làm chính</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Chọn Keyboard làm bàn phím mặc định.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width:800px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
+  <h2 style="margin:0 0 28px;font-size:clamp(28px,5vw,40px);letter-spacing:-0.025em;font-weight:800">Câu hỏi thường gặp</h2>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600;min-height:44px">Keyboard có an toàn không?<span class="plus" style="color:#3F4FD8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Mã nguồn mở theo giấy phép MIT, không quảng cáo, không tài khoản, không thu thập nội dung bạn gõ.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Máy nào dùng được?<span class="plus" style="color:#3F4FD8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Android 9 (API 28) trở lên.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Có cần mạng không?<span class="plus" style="color:#3F4FD8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Không. Chỉ việc kiểm tra bản cập nhật mới cần mạng.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;border-bottom:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Gõ từ tiếng Anh có bị biến dạng không?<span class="plus" style="color:#3F4FD8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Không. Bàn phím tự nhận ra từ không phải âm tiết tiếng Việt và giữ nguyên. Tắt được trong Cài đặt.</p>
+  </details>
+</section>
+
+<!-- CTA -->
+<section style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
+  <div class="panel" style="background:#3F4FD8;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 style="margin:0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#fff">Thử Keyboard ngay hôm nay.</h2>
+      <p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#dfe3ff">Miễn phí và mã nguồn mở.</p>
+      <div class="btn-row" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="https://github.com/DamMinhChien/Keyboard/releases/latest" style="background:#fff;color:#3F4FD8;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px">Tải APK</a>
+        <a href="https://github.com/DamMinhChien/Keyboard" style="color:#fff;font-weight:600;font-size:16px;padding:15px 24px;border-radius:999px;border:1.5px solid #8f9bf0;display:inline-flex;align-items:center;gap:10px">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Mã nguồn
+        </a>
+      </div>
+    </div>
+    <svg class="cta-logo" width="150" height="150" viewBox="18 18 72 72" aria-label="Logo Keyboard" role="img"><circle cx="54" cy="54" r="36" fill="#fff"/><path fill="#3F4FD8" d="M34,41h40a4,4 0 0 1 4,4v18a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-18a4,4 0 0 1 4,-4z"/><path fill="#fff" d="M37,44h4v4h-4zM43,44h4v4h-4zM49,44h4v4h-4zM55,44h4v4h-4zM61,44h4v4h-4zM67,44h4v4h-4zM37,51h4v4h-4zM43,51h4v4h-4zM49,51h4v4h-4zM55,51h4v4h-4zM61,51h4v4h-4zM67,51h4v4h-4zM43,58h22v4h-22z"/></svg>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="max-width:1120px;margin:0 auto;padding:56px 32px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <svg width="30" height="30" viewBox="18 18 72 72" aria-hidden="true"><circle cx="54" cy="54" r="36" fill="#3F4FD8"/><path fill="#fff" d="M34,41h40a4,4 0 0 1 4,4v18a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-18a4,4 0 0 1 4,-4z"/><path fill="#3F4FD8" d="M37,44h4v4h-4zM43,44h4v4h-4zM49,44h4v4h-4zM55,44h4v4h-4zM61,44h4v4h-4zM67,44h4v4h-4zM37,51h4v4h-4zM43,51h4v4h-4zM49,51h4v4h-4zM55,51h4v4h-4zM61,51h4v4h-4zM67,51h4v4h-4zM43,58h22v4h-22z"/></svg>
+    <div style="font-size:14px;color:#4b4f6b;line-height:1.5"><strong style="color:#12142b">Keyboard</strong><br>Tác giả <a href="https://github.com/DamMinhChien" style="text-decoration:underline;text-underline-offset:3px">Đàm Minh Chiến</a> · Giấy phép MIT · <a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">Quyền riêng tư</a></div>
+  </div>
+  <a href="https://github.com/DamMinhChien/Keyboard" aria-label="Mã nguồn trên GitHub" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #dfe1f3;display:flex;align-items:center;justify-content:center">
+    <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</footer>
+
+</div>
+</body>
+</html>
