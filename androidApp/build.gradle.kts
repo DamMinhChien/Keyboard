@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.work.runtime)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
