@@ -5,6 +5,7 @@ import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
+import com.damminhchien.keyboard.settings.UiLanguage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -22,6 +23,17 @@ class QuickSettingTilesTest {
     }
 
     @Test
+    fun ngonNguGiaoDienXoayVongHeThongVietAnh() {
+        val vi = apply(QuickTileId.UI_LANGUAGE, KeyboardSettings())
+        val en = apply(QuickTileId.UI_LANGUAGE, vi)
+        val system = apply(QuickTileId.UI_LANGUAGE, en)
+        assertEquals(
+            listOf(UiLanguage.VIETNAMESE, UiLanguage.ENGLISH, UiLanguage.SYSTEM),
+            listOf(vi.uiLanguage, en.uiLanguage, system.uiLanguage),
+        )
+    }
+
+    @Test
     fun coBatTatVoiCaiDatMacDinh() {
         val active = quickTiles(KeyboardSettings()).associate { it.id to it.active }
         assertEquals(
@@ -35,6 +47,7 @@ class QuickSettingTilesTest {
                 QuickTileId.LANGUAGE to false,
                 QuickTileId.ONE_HANDED to false,
                 QuickTileId.HEIGHT to false,
+                QuickTileId.UI_LANGUAGE to false,
                 QuickTileId.MORE to false,
             ),
             active,

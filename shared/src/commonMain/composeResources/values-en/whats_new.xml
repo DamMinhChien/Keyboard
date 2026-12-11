@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_eyebrow">WHAT\'S NEW</string>
+    <string name="whats_new_eyebrow">WHAT'S NEW</string>
     <string name="whats_new_title">What changed</string>
     <string name="whats_new_highlights">HIGHLIGHTS</string>
     <string name="whats_new_close">Got it</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_chip_fix">%1$d fixed</string>
 
     <string name="whats_new_1_0_0_1">Update notifications: the app checks quietly every 12 hours and tells you through a notification. Turn it on in Settings.</string>
-    <string name="whats_new_1_0_0_2">This What\'s new sheet shows once after every update.</string>
+    <string name="whats_new_1_0_0_2">This What's new sheet shows once after every update.</string>
     <string name="whats_new_1_0_0_3">Repeating a tone key to cancel the tone and keep typing now gives the right word, for example push.</string>
     <string name="whats_new_1_0_0_4">Updated the Kotlin and Compose foundations to newer versions.</string>
 </resources>

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.Pin
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.Icon
@@ -54,6 +55,7 @@ import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
 import com.damminhchien.keyboard.ui.label
+import com.damminhchien.keyboard.ui.uiLanguageSupported
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.toolbar_quick_settings
 import org.jetbrains.compose.resources.stringResource
@@ -78,7 +80,7 @@ fun QuickSettingsPanel(
             Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = Spacing.md),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            quickTiles(settings).chunked(4).forEach { row ->
+            quickTiles(settings).filter { it.id != QuickTileId.UI_LANGUAGE || uiLanguageSupported }.chunked(4).forEach { row ->
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     row.forEach { tile ->
                         QuickTileCell(tile, tile.label(settings), theme, Modifier.weight(1f).fillMaxHeight()) {
@@ -142,5 +144,6 @@ private fun QuickTileId.quickTileIcon(): ImageVector = when (this) {
     QuickTileId.LANGUAGE -> Icons.Outlined.Language
     QuickTileId.ONE_HANDED -> Icons.Outlined.PanTool
     QuickTileId.HEIGHT -> Icons.Outlined.Height
+    QuickTileId.UI_LANGUAGE -> Icons.Outlined.Translate
     QuickTileId.MORE -> Icons.Outlined.Tune
 }

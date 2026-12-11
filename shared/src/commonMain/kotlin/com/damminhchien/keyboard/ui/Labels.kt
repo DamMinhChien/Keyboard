@@ -11,6 +11,7 @@ import com.damminhchien.keyboard.presentation.panels.QuickTileId
 import com.damminhchien.keyboard.presentation.voiceLanguageLabel
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
+import com.damminhchien.keyboard.settings.UiLanguage
 import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import keyboard.shared.generated.resources.Res
@@ -27,6 +28,7 @@ import keyboard.shared.generated.resources.quick_one_handed_left
 import keyboard.shared.generated.resources.quick_one_handed_right
 import keyboard.shared.generated.resources.quick_sound
 import keyboard.shared.generated.resources.quick_special_keys
+import keyboard.shared.generated.resources.quick_ui_language
 import keyboard.shared.generated.resources.quick_vibrate
 import keyboard.shared.generated.resources.retention_15m
 import keyboard.shared.generated.resources.retention_1d
@@ -52,6 +54,9 @@ import keyboard.shared.generated.resources.theme_ocean
 import keyboard.shared.generated.resources.theme_pink
 import keyboard.shared.generated.resources.theme_sunset
 import keyboard.shared.generated.resources.toolbar_themes
+import keyboard.shared.generated.resources.ui_language_english
+import keyboard.shared.generated.resources.ui_language_system
+import keyboard.shared.generated.resources.ui_language_vietnamese
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,16 +86,27 @@ internal fun QuickTile.label(settings: KeyboardSettings): String = when (id) {
     QuickTileId.SPECIAL_KEYS -> stringResource(Res.string.quick_special_keys)
     QuickTileId.LAYOUT -> stringResource(Res.string.quick_layout, settings.layout.label)
     QuickTileId.LANGUAGE -> stringResource(Res.string.quick_language, voiceLanguageLabel(settings.inputMode))
-    QuickTileId.ONE_HANDED -> stringResource(
-        when (settings.oneHandedMode) {
-            OneHandedMode.OFF -> Res.string.one_handed
-            OneHandedMode.LEFT -> Res.string.quick_one_handed_left
-            OneHandedMode.RIGHT -> Res.string.quick_one_handed_right
-        },
-    )
+    QuickTileId.ONE_HANDED -> stringResource(settings.oneHandedMode.tileLabel())
     QuickTileId.HEIGHT -> stringResource(Res.string.quick_height, "${settings.keyboardHeightPercent}%")
+    QuickTileId.UI_LANGUAGE -> stringResource(Res.string.quick_ui_language, settings.uiLanguage.label())
     QuickTileId.MORE -> stringResource(Res.string.quick_more)
 }
+
+private fun OneHandedMode.tileLabel(): StringResource = when (this) {
+    OneHandedMode.OFF -> Res.string.one_handed
+    OneHandedMode.LEFT -> Res.string.quick_one_handed_left
+    OneHandedMode.RIGHT -> Res.string.quick_one_handed_right
+}
+
+/** Tên ngôn ngữ giao diện: "Theo hệ thống" dịch được, hai ngôn ngữ giữ tên riêng của chúng. */
+@Composable
+internal fun UiLanguage.label(): String = stringResource(
+    when (this) {
+        UiLanguage.SYSTEM -> Res.string.ui_language_system
+        UiLanguage.VIETNAMESE -> Res.string.ui_language_vietnamese
+        UiLanguage.ENGLISH -> Res.string.ui_language_english
+    },
+)
 
 /** Tên font chữ trên phím: font hệ thống có tên dịch được, font nhúng giữ tên riêng của nó. */
 @Composable

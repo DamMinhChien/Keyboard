@@ -57,6 +57,8 @@ data class KeyboardSettings(
     val keyPreview: Boolean = true,
     val keyboardHeightPercent: Int = 100,
     val oneHandedMode: OneHandedMode = OneHandedMode.OFF,
+    /** Ngôn ngữ giao diện; mặc định theo hệ thống. */
+    val uiLanguage: UiLanguage = UiLanguage.SYSTEM,
     /** Giữ phím bao lâu thì ra ký tự phụ. */
     val longPressMillis: Int = DEFAULT_LONG_PRESS_MILLIS,
     /** true: giữ đủ lâu rồi thả tay mới gõ ký tự phụ; false: giữ đủ lâu là gõ ngay. */
@@ -98,6 +100,7 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "keyPreview" to keyPreview,
     "keyboardHeightPercent" to keyboardHeightPercent,
     "oneHandedMode" to oneHandedMode.name,
+    "uiLanguage" to uiLanguage.name,
     "longPressMillis" to longPressMillis,
     "longPressOnRelease" to longPressOnRelease,
     "fontId" to fontId,
@@ -154,6 +157,7 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         keyboardHeightPercent = ((m["keyboardHeightPercent"] as? Int) ?: d.keyboardHeightPercent)
             .coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT),
         oneHandedMode = enumOf("oneHandedMode", OneHandedMode.entries, d.oneHandedMode),
+        uiLanguage = enumOf("uiLanguage", UiLanguage.entries, d.uiLanguage),
         longPressMillis = ((m["longPressMillis"] as? Int) ?: d.longPressMillis)
             .coerceIn(MIN_LONG_PRESS_MILLIS, MAX_LONG_PRESS_MILLIS),
         longPressOnRelease = bool("longPressOnRelease", d.longPressOnRelease),

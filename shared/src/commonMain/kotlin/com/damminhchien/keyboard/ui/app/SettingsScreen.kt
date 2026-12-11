@@ -35,6 +35,6 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
         ClipboardSection(settings, onChange)
         VoiceSection()
         UpdateSection(settings, onChange)
-        SupportSection()
+        SupportSection(settings, onChange)
     }
 }
