@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 import com.damminhchien.keyboard.clipboard.ClipItem
 import com.damminhchien.keyboard.emoji.EmojiCategory

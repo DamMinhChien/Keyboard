@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 /** Đổi quãng kéo tích luỹ [accumulated] (px) thành số bước ký tự (cắt về 0) và phần dư. */
 fun dragSteps(accumulated: Float, stepPx: Float): Pair<Int, Float> {

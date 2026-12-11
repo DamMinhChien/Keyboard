@@ -21,6 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.damminhchien.keyboard.presentation.KeyAction
+import com.damminhchien.keyboard.presentation.ToolbarItem
+import com.damminhchien.keyboard.presentation.toolbarAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.theme.KeyboardTheme

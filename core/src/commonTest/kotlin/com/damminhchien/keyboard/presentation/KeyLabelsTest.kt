@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 import com.damminhchien.keyboard.ime.EnterKind
 import com.damminhchien.keyboard.ime.InputMode

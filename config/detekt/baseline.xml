@@ -25,7 +25,6 @@
     <ID>CyclomaticComplexMethod:KeyboardService.kt:KeyboardService$private fun handleAction</ID>
     <ID>CyclomaticComplexMethod:KeyboardSettings.kt:fun settingsFromMap: KeyboardSettings</ID>
     <ID>CyclomaticComplexMethod:QuickSettingTiles.kt:fun quickTileAction: KeyAction</ID>
-    <ID>CyclomaticComplexMethod:QuickSettingTiles.kt:fun quickTiles: List&lt;QuickTile&gt;</ID>
     <ID>CyclomaticComplexMethod:Telex.kt:Telex$public fun telexToVietnamese: String</ID>
     <ID>CyclomaticComplexMethod:VNI.kt:VNI$fun VNIToVietnamese: String</ID>
     <ID>CyclomaticComplexMethod:WordListParser.kt:fun parseWordList: List&lt;WordEntry&gt;</ID>
@@ -93,7 +92,6 @@
     <ID>MagicNumber:KeyboardService.kt:KeyboardService$12</ID>
     <ID>MagicNumber:KeyboardService.kt:KeyboardService$150</ID>
     <ID>MagicNumber:KeyboardService.kt:KeyboardService$4000L</ID>
-    <ID>MagicNumber:QuickSettingTiles.kt:100</ID>
     <ID>MagicNumber:QuickSettingsPanel.kt:4</ID>
     <ID>MagicNumber:SecretBox.kt:SecretBox$8</ID>
     <ID>MagicNumber:SetupScreen.kt:0.6f</ID>
@@ -109,68 +107,16 @@
     <ID>MagicNumber:VoiceInput.kt:12f</ID>
     <ID>MatchingDeclarationName:EnterKey.kt:EnterKind</ID>
     <ID>MatchingDeclarationName:KeyPreview.kt:KeyPreviewState</ID>
-    <ID>MaxLineLength:AppScaffold.kt:// Mỗi màn tự chừa thanh trạng thái, thanh dưới tự chừa thanh điều hướng: không để Scaffold cộng thêm lần nữa.</ID>
-    <ID>MaxLineLength:AppScaffold.kt:val fraction by animateFloatAsState((index + 0.5f) / tabs.size, tween(340, easing = FastOutSlowInEasing), label = "navHump")</ID>
-    <ID>MaxLineLength:AppScaffold.kt:val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")</ID>
-    <ID>MaxLineLength:BackgroundImageStore.kt:BackgroundImageStore$return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(degrees) }, true)</ID>
-    <ID>MaxLineLength:BackgroundImageStore.kt:BackgroundImageStore$val decoded = context.contentResolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, options) }</ID>
-    <ID>MaxLineLength:ClipImageCrypto.kt:*</ID>
     <ID>MaxLineLength:ClipImageCryptoTest.kt:ClipImageCryptoTest$val png = byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte()) + ByteArray(5000) { (it % 200).toByte() }</ID>
-    <ID>MaxLineLength:ClipImageStore.kt:/** Chép [input] sang [output], tối đa [limit] byte. Trả false nếu rỗng hoặc vượt giới hạn (đầu ra khi đó không dùng được). */</ID>
-    <ID>MaxLineLength:ClipboardCodec.kt:ClipboardCodec$ListCodec.encode(listOf(it.text, it.imageUri.orEmpty(), if (it.pinned) "1" else "0", it.createdAt.toString()))</ID>
-    <ID>MaxLineLength:ClipboardCodec.kt:ClipboardCodec$return ClipItem(text = if (imageUri == null) f[0] else "", pinned = pinned, imageUri = imageUri, createdAt = createdAt)</ID>
-    <ID>MaxLineLength:ClipboardCodecTest.kt:ClipboardCodecTest$assertEquals(emptyList&lt;ClipItem&gt;(), ClipboardCodec.decode(com.damminhchien.keyboard.util.ListCodec.encode(listOf(rec))).items)</ID>
-    <ID>MaxLineLength:ClipboardCodecTest.kt:ClipboardCodecTest$items = listOf(ClipItem("t", createdAt = 1), ClipItem("p", pinned = true, createdAt = 2), ClipItem("t", createdAt = 3))</ID>
-    <ID>MaxLineLength:Composer.kt:Composer$*</ID>
-    <ID>MaxLineLength:CustomTheme.kt:name.isNotEmpty() &amp;&amp; name.length &lt;= 64 &amp;&amp; name != "." &amp;&amp; name != ".." &amp;&amp; name.all { it.isLetterOrDigit() || it in "_-." }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:actions.pickBackgroundImage { name -&gt; if (name != null) draft = draft.copy(imageName = name) }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:private</ID>
-    <ID>MaxLineLength:CustomThemeTest.kt:CustomThemeTest$for</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.BACKSPACE, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.Backspace)</ID>
-    <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.END, onAction, icon = Icons.Outlined.LastPage)</ID>
-    <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.HOME, onAction, icon = Icons.Outlined.FirstPage)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.DOWN, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowDown)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.LEFT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.RIGHT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowRight)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.UP, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowUp)</ID>
-    <ID>MaxLineLength:EmojiPanel.kt:var selected by remember { mutableStateOf(if (recent.isNotEmpty()) EmojiCategory.RECENT else EmojiCategory.SMILEYS) }</ID>
-    <ID>MaxLineLength:EmojiSupport.kt:EmojiSupport$*</ID>
-    <ID>MaxLineLength:HomeScreen.kt:.</ID>
-    <ID>MaxLineLength:KeyGestures.kt:*</ID>
     <ID>MaxLineLength:KeyboardContent.kt:.</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:Key.Letters -&gt; KeySpec("ABC", KeyAction.GoPage(KeyboardPage.LETTERS), weight = 1.5f, function = true, fontSize = 16)</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:Key.Symbols -&gt; KeySpec("?123", KeyAction.GoPage(KeyboardPage.SYMBOLS1), weight = 1.5f, function = true, fontSize = 16)</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:KeySpec(d.glyph, KeyAction.Shift, weight = 1.5f, function = true, highlighted = d.highlighted, underline = d.underline)</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:if (down &amp;&amp; latestSpec.preview &amp;&amp; b != null) latestPreview(KeyPreviewState(latestSpec.label, b)) else latestPreview(null)</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:label = ui.inputMode.spaceLabel()</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:val textColor = if (spec.highlighted) Color(theme.functionKeyColor) else keyTextColorFor(theme, col, spec.function)</ID>
-    <ID>MaxLineLength:KeyboardEffects.kt:badge -&gt; m.background(Brush.linearGradient(listOf(accents.first(), accents.getOrElse(1) { accents.first() }).map { Color(it) }))</ID>
-    <ID>MaxLineLength:KeyboardService.kt:KeyboardService$am.playSoundEffect(if (action == KeyAction.Space) AudioManager.FX_KEYPRESS_SPACEBAR else AudioManager.FX_KEYPRESS_STANDARD)</ID>
-    <ID>MaxLineLength:KeyboardService.kt:KeyboardService$koin.get&lt;Settings&gt;(org.koin.core.qualifier.named(com.damminhchien.keyboard.KeyboardApplication.PANEL_STORE))</ID>
-    <ID>MaxLineLength:KeyboardService.kt:KeyboardService$val cursor = ic.getExtractedText(ExtractedTextRequest(), 0)?.let { it.startOffset + it.selectionStart } ?: return false</ID>
     <ID>MaxLineLength:KeyboardSettings.kt:.</ID>
-    <ID>MaxLineLength:KeyboardSettings.kt:appDarkMode = (m["appDarkMode"] as? String)?.takeIf { it in listOf("system", "light", "dark") } ?: d.appDarkMode</ID>
-    <ID>MaxLineLength:KeyboardSettingsTest.kt:KeyboardSettingsClipboardTest$assertEquals(ClipRetention.MONTH_1, settingsFromMap(mapOf("clipboardRetention" to "FOREVER")).clipboardRetention)</ID>
-    <ID>MaxLineLength:KeyboardSettingsTest.kt:KeyboardSettingsV2Test$settingsFromMap(mapOf("inputMode" to "ENGLISH", "englishEnabled" to false, "vietnameseMethod" to "VNI")).inputMode</ID>
-    <ID>MaxLineLength:KeystoreKey.kt:KeystoreKey$*</ID>
-    <ID>MaxLineLength:LanguageSwitchTest.kt:LanguageSwitchTest$KeyboardSettings(inputMode = InputMode.TELEX).withLanguagesEnabled(vietnamese = false, english = true).inputMode</ID>
-    <ID>MaxLineLength:MainActivity.kt:MainActivity$onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() }</ID>
-    <ID>MaxLineLength:MainActivity.kt:MainActivity$startTab = if (wantsMic) AppIntents.TAB_SETTINGS else intent.getStringExtra(AppIntents.EXTRA_TAB) ?: AppIntents.TAB_HOME</ID>
-    <ID>MaxLineLength:PanelDataStore.kt:PanelDataStore$val raw = runCatching { storage.getStringOrNull(KEY_CLIPBOARD) }.getOrNull() ?: return ClipboardCodec.decode(null)</ID>
-    <ID>MaxLineLength:QuickSettingTiles.kt:QuickTileId.HEIGHT -&gt; KeyAction.ChangeSettings { it.copy(keyboardHeightPercent = nextHeightPercent(it.keyboardHeightPercent)) }</ID>
-    <ID>MaxLineLength:QuickSettingsPanel.kt:QuickTileCell(tile, theme, Modifier.weight(1f).fillMaxHeight()) { onAction(quickTileAction(tile.id)) }</ID>
-    <ID>MaxLineLength:SecretBox.kt:SecretBox$/** Luồng đọc: đọc IV rồi giải mã phần còn lại; null nếu thiếu IV hoặc lấy khóa lỗi. Đọc tới hết luồng mới kiểm được tag. */</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:((value / HEIGHT_STEP).roundToInt() * HEIGHT_STEP).coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT)</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { HeightSlider(settings.keyboardHeightPercent) { percent -&gt; onChange { it.copy(keyboardHeightPercent = percent) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:private</ID>
     <ID>MaxLineLength:SettingsStoreImplTest.kt:SettingsStoreImplTest$it.copy(clipboardRetention = com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, clipboardImages = false, keyPreview = false)</ID>
     <ID>MaxLineLength:SetupScreen.kt:(scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn())</ID>
-    <ID>MaxLineLength:Telex.kt:Telex$// if a syllable has a weird initial (like 'cl' in 'clown') that we are sure does not belong to Vietnamese,</ID>
-    <ID>MaxLineLength:Telex.kt:Telex$if</ID>
-    <ID>MaxLineLength:TypingHelpersTest.kt:TypingHelpersTest$@Test fun moveLeftLimitedByTextBefore</ID>
-    <ID>MaxLineLength:TypingHelpersTest.kt:TypingHelpersTest$@Test fun moveRightLimitedByTextAfter</ID>
-    <ID>MaxLineLength:VNI.kt:VNI$*</ID>
-    <ID>MaxLineLength:VietImeTest.kt:VietImeTest$message = "Failed test case: &lt;${item.first}&gt;" + if (exceptionMessage != "") ": Exception: $exceptionMessage" else ""</ID>
     <ID>MixedConditionOperators:VNI.kt:VNI$lowercaseInitial</ID>
     <ID>ModifierMissing:App.kt:@Composable fun App</ID>
     <ID>ModifierMissing:AppScaffold.kt:@Composable fun AppScaffold</ID>

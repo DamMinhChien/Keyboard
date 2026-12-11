@@ -1,10 +1,10 @@
-package com.damminhchien.keyboard.ui.keyboard.panels
+package com.damminhchien.keyboard.presentation.panels
 
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
+import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.toggledLanguage
-import com.damminhchien.keyboard.ui.keyboard.KeyAction
 
 /** Các ô của bảng cài đặt nhanh, theo thứ tự hiển thị. */
 enum class QuickTileId { THEME, SOUND, VIBRATE, NUMBER_ROW, SPECIAL_KEYS, LAYOUT, LANGUAGE, ONE_HANDED, HEIGHT, MORE }

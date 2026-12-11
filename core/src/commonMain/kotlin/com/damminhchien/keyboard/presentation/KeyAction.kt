@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 import com.damminhchien.keyboard.gesture.GesturePoint
 import com.damminhchien.keyboard.keyboard.KeyboardPage

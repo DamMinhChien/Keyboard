@@ -10,7 +10,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.annotation.StringRes
 import com.damminhchien.keyboard.R
-import com.damminhchien.keyboard.ui.keyboard.VoiceUiState
+import com.damminhchien.keyboard.presentation.VoiceUiState
 import kotlin.math.abs
 
 /**

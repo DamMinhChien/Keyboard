@@ -6,13 +6,13 @@ import com.damminhchien.keyboard.font.KeyFont
 import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.font.TextFont
 import com.damminhchien.keyboard.font.TextFonts
+import com.damminhchien.keyboard.presentation.panels.QuickTile
+import com.damminhchien.keyboard.presentation.panels.QuickTileId
+import com.damminhchien.keyboard.presentation.voiceLanguageLabel
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
 import com.damminhchien.keyboard.theme.KeyboardTheme
-import com.damminhchien.keyboard.ui.keyboard.panels.QuickTile
-import com.damminhchien.keyboard.ui.keyboard.panels.QuickTileId
-import com.damminhchien.keyboard.ui.keyboard.voiceLanguageLabel
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.font_default
 import keyboard.shared.generated.resources.font_mono

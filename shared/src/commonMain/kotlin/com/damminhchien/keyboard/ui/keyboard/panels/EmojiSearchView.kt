@@ -35,13 +35,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.emoji.searchEmoji
+import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.Spacing
-import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.common_backspace

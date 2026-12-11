@@ -1,10 +1,10 @@
-package com.damminhchien.keyboard.ui.keyboard.panels
+package com.damminhchien.keyboard.presentation.panels
 
 import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
+import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
-import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

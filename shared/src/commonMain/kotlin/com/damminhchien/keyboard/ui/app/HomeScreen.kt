@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.presentation.KeyboardUiState
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
 import com.damminhchien.keyboard.theme.CustomTheme
@@ -68,7 +69,6 @@ import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.displayName
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
-import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.filter_all

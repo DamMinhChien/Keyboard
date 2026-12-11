@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.emoji.EmojiCategory
 import com.damminhchien.keyboard.emoji.EmojiData
+import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.ControlSize
@@ -52,7 +53,6 @@ import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
-import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
 import com.damminhchien.keyboard.ui.keyboard.accentColor
 import keyboard.shared.generated.resources.Res

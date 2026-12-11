@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 /** Trạng thái nhập giọng nói để bảng giọng nói hiển thị. */
 sealed interface VoiceUiState {

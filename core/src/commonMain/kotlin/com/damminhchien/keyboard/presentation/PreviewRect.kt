@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 /** Hình chữ nhật bong bóng (px) trong hệ toạ độ của khung bàn phím. */
 data class PreviewRect(val left: Float, val top: Float, val width: Float, val height: Float)
