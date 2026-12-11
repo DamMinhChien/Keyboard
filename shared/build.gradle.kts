@@ -18,6 +18,10 @@ kotlin {
             }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Bắt buộc với plugin KMP library: không bật thì composeResources không được đóng vào APK (crash MissingResourceException).
+        androidResources {
+            enable = true
+        }
         compilerOptions {
             jvmTarget.set(JvmTarget.valueOf("JVM_${libs.versions.jvmTarget.get()}"))
         }
