@@ -94,7 +94,18 @@ jobs:
         run: |
           flags=""
           case "${GITHUB_REF_NAME}" in *-*) flags="--prerelease" ;; esac
+          # Nội dung Release lấy từ ghi chú "Có gì mới" của đúng phiên bản (tiếng Việt, rồi tiếng Anh) để hộp thoại
+          # cập nhật trong app hiện chữ dễ đọc; dự án commit thẳng nên --generate-notes một mình gần như rỗng.
+          key="whats_new_$(echo "${GITHUB_REF_NAME#v}" | tr . _)_"
+          res=shared/src/commonMain/composeResources
+          : > release-notes.md
+          for dir in values values-en; do
+            sed -n "s|.*name=\"${key}[0-9]*\">\(.*\)</string>.*|- \1|p" "$res/$dir/whats_new.xml" >> release-notes.md
+            echo >> release-notes.md
+          done
+          notesFlag=""
+          if grep -q '^- ' release-notes.md; then notesFlag="--notes-file release-notes.md"; fi
           gh release create "${GITHUB_REF_NAME}" \
             "${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256" \
             --title "Keyboard ${GITHUB_REF_NAME}" \
-            --generate-notes $flags
+            $notesFlag --generate-notes $flags
