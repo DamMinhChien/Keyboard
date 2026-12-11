@@ -171,6 +171,7 @@ internal fun VoiceSection() {
 
 /** Thanh trượt thời gian giữ phím, bước 50 ms. */
 @Composable
+@Suppress("DEPRECATION") // Slider(value, onValueChange) bị đánh dấu cũ ở Material3 1.13; chuyển sang SliderState sau.
 private fun LongPressSlider(millis: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(millis) { mutableFloatStateOf(millis.toFloat()) }
     BlockRow(
