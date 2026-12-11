@@ -1,16 +1,16 @@
-## Thay đổi gì và vì sao
+## What changed and why
 
-<!-- Mô tả ngắn. Có issue liên quan thì ghi "Closes #123". -->
+<!-- Short description. If it fixes an issue, write "Closes #123". -->
 
-## Cách kiểm tra
+## How it was tested
 
 - [ ] `./gradlew :androidApp:assembleDebug`
 - [ ] `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest`
 - [ ] `./gradlew detekt`
-- [ ] Đã thử trên máy ảo hoặc máy thật (ghi rõ nếu chưa)
+- [ ] Tried on an emulator or a real device (say so if not)
 
-## Lưu ý
+## Checklist
 
-- [ ] PR nhắm vào nhánh `dev` (chỉ `dev` mới được merge vào `main`)
-- [ ] Commit theo Conventional Commits, mô tả tiếng Việt (`feat:`, `fix:`...)
-- [ ] Không có secret, keystore, `.env`
+- [ ] The PR targets `dev` (only `dev` is merged into `main`)
+- [ ] Commits use a Conventional Commits prefix (`feat:`, `fix:`, ...)
+- [ ] No secrets, keystores or `.env` files

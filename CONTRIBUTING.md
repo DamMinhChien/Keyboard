@@ -1,46 +1,47 @@
-# Đóng góp cho Keyboard
+# Contributing to Keyboard
 
-Cảm ơn bạn đã quan tâm. Dự án là bàn phím Android viết bằng Kotlin và Jetpack Compose.
+Thanks for your interest. Keyboard is an Android keyboard written in Kotlin and Jetpack Compose.
 
-Khi tham gia, bạn đồng ý tuân theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
+By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Trước khi bắt đầu
+## Before you start
 
-- Lỗi nhỏ, sai chính tả: mở thẳng PR.
-- Tính năng mới hoặc thay đổi lớn: mở [issue](https://github.com/DamMinhChien/Keyboard/issues/new/choose) bàn trước để khỏi mất công.
+- Small bugs and typos: open a pull request directly.
+- New features or larger changes: open an [issue](https://github.com/DamMinhChien/Keyboard/issues/new/choose) to discuss it first, so no work is wasted.
 
-## Quy trình
+## Workflow
 
-1. Fork repo, tạo nhánh từ `dev`.
-2. Sửa, chạy các lệnh kiểm tra bên dưới.
-3. Mở PR vào **`dev`**. `main` chỉ nhận merge từ `dev`, tag phát hành chỉ đánh từ `main`.
+1. Fork the repository and create a branch from `dev`.
+2. Make your change and run the checks below.
+3. Open a pull request against **`dev`**. `main` only receives merges from `dev`, and release tags are only created from `main`.
 
-## Môi trường
+## Setup
 
-Cần JDK 21 và Android SDK (compileSdk theo `gradle/libs.versions.toml`).
-Phiên bản thư viện khai ở `gradle/libs.versions.toml`, không ghi cứng trong `build.gradle.kts`.
+You need JDK 21 and the Android SDK (compileSdk is defined in `gradle/libs.versions.toml`).
+Library versions live in `gradle/libs.versions.toml`; do not hard-code them in `build.gradle.kts`.
 
 ```powershell
-git config core.hooksPath .githooks   # bật kiểm tra commit và phân tích tĩnh
+git config core.hooksPath .githooks   # enables the commit-message and static-analysis hooks
 ./gradlew :androidApp:assembleDebug
 ./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest
 ./gradlew detekt
 ```
 
-## Quy ước commit
+## Commit messages
 
-Tiếng Việt, tiền tố Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `build:`, `ci:`, `chore:`.
-Hook `.githooks/commit-msg` sẽ từ chối commit sai chuẩn.
+Use a [Conventional Commits](https://www.conventionalcommits.org) prefix: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `build:`, `ci:`, `chore:`.
+The description may be in English or Vietnamese (the project history is mostly Vietnamese).
+The `.githooks/commit-msg` hook rejects messages without a valid prefix.
 
-## Cấu trúc
+## Project structure
 
-| Module | Vai trò |
+| Module | Role |
 |---|---|
-| `core/` | Logic thuần Kotlin (Telex/VNI, bố cục, cài đặt, clipboard). Có unit test. |
-| `shared/` | Giao diện Compose dùng chung. |
-| `androidApp/` | Ứng dụng Android, `InputMethodService`. |
-| `site/` | Trang giới thiệu (HTML thuần), tự đăng lên GitHub Pages từ `main`. |
+| `core/` | Pure Kotlin logic (Telex/VNI, layouts, settings, clipboard). Unit tested. |
+| `shared/` | Shared Compose UI. |
+| `androidApp/` | The Android app and its `InputMethodService`. |
+| `site/` | Landing page (plain HTML), deployed to GitHub Pages from `main`. |
 
-## Đừng commit
+## Never commit
 
-Secret, keystore, `.env`, `local.properties`.
+Secrets, keystores, `.env`, `local.properties`.

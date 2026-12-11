@@ -1,20 +1,20 @@
-name: Đề xuất tính năng
-description: Muốn bàn phím có thêm gì đó
+name: Feature request
+description: Suggest something the keyboard should do
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Bạn đang gặp bất tiện gì?
+      label: What problem are you running into?
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: Bạn muốn nó hoạt động thế nào?
+      label: How would you like it to work?
     validations:
       required: true
   - type: textarea
     id: alt
     attributes:
-      label: Cách khác bạn đã thử (nếu có)
+      label: Alternatives you have tried (if any)

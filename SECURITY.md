@@ -1,19 +1,19 @@
-# Chính sách bảo mật
+# Security Policy
 
-Keyboard xử lý chữ bạn gõ và bảng tạm (mã hóa AES-256-GCM trên máy), nên báo lỗ hổng bảo mật được ưu tiên.
+Keyboard handles what you type and a clipboard history (encrypted on-device with AES-256-GCM), so security reports are taken seriously.
 
-## Cách báo lỗ hổng
+## Reporting a vulnerability
 
-**Đừng mở issue công khai.** Dùng báo cáo riêng tư của GitHub: vào tab
-[Security](https://github.com/DamMinhChien/Keyboard/security) của repo, chọn **Report a vulnerability**.
+**Please do not open a public issue.** Use GitHub's private vulnerability reporting: open the
+[Security](https://github.com/DamMinhChien/Keyboard/security) tab of the repository and choose **Report a vulnerability**.
 
-Ghi giúp: phiên bản app, máy và bản Android, các bước tái hiện, mức ảnh hưởng bạn thấy.
+Please include the app version, device and Android version, steps to reproduce, and the impact you observed.
 
-## Phiên bản được hỗ trợ
+## Supported versions
 
-Chỉ bản phát hành mới nhất ([Releases](https://github.com/DamMinhChien/Keyboard/releases/latest)) được vá lỗi.
+Only the latest release ([Releases](https://github.com/DamMinhChien/Keyboard/releases/latest)) receives security fixes.
 
-## Kiểm tra tệp tải về
+## Verifying downloads
 
-Mỗi bản phát hành kèm tệp `.sha256` và chữ ký APK. Cách kiểm tra nằm ở mục
-[Kiểm tra tệp tải về](README.md#kiểm-tra-tệp-tải-về) trong README.
+Every release ships with a `.sha256` file and a signed APK. See
+[Verify the download](README.en.md#verify-the-download) in the README for the steps.

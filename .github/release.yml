@@ -3,11 +3,11 @@ changelog:
     labels: [skip-changelog]
     authors: [dependabot]
   categories:
-    - title: Tính năng mới
+    - title: New features
       labels: [enhancement, feature]
-    - title: Sửa lỗi
+    - title: Bug fixes
       labels: [bug]
-    - title: Giao diện và trang web
+    - title: UI and website
       labels: [ui, site]
-    - title: Khác
+    - title: Other changes
       labels: ["*"]

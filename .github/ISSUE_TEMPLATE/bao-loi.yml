@@ -1,55 +1,55 @@
-name: Báo lỗi
-description: Bàn phím gõ sai, bị treo, giao diện lỗi...
+name: Bug report
+description: Wrong characters, freezes, broken UI...
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Cảm ơn bạn đã báo lỗi. Lỗi bàn phím thường chỉ xảy ra trên một số máy hoặc ứng dụng, nên càng cụ thể càng dễ tái hiện.
-        **Đừng dán nội dung nhạy cảm** (mật khẩu, tin nhắn riêng) vào đây.
+        Thanks for reporting a bug. Keyboard bugs often depend on the device or app, so the more specific you are, the easier it is to reproduce.
+        **Do not paste sensitive content** (passwords, private messages) here.
   - type: input
     id: app-version
     attributes:
-      label: Phiên bản Keyboard
-      description: Cài đặt, Kiểm tra cập nhật, xem dòng "Phiên bản".
-      placeholder: "1.0.0"
+      label: Keyboard version
+      description: In the app, go to Settings, Check for updates, and look at the "Version" line.
+      placeholder: "1.0.2"
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Máy và phiên bản Android
+      label: Device and Android version
       placeholder: "Xiaomi Redmi Note 12, Android 14 (MIUI 15)"
     validations:
       required: true
   - type: input
     id: target-app
     attributes:
-      label: Gõ trong ứng dụng nào?
-      placeholder: "Zalo, Chrome, Ghi chú..."
+      label: App you were typing in
+      placeholder: "Zalo, Chrome, Notes..."
   - type: dropdown
     id: mode
     attributes:
-      label: Kiểu gõ lúc xảy ra lỗi
-      options: [Telex, VNI, Tiếng Anh, Không rõ]
+      label: Typing mode when the bug happened
+      options: [Telex, VNI, English, Not sure]
   - type: textarea
     id: steps
     attributes:
-      label: Các bước tái hiện
-      description: Bạn gõ phím nào, theo thứ tự nào.
+      label: Steps to reproduce
+      description: Which keys you pressed, in what order.
       placeholder: |
-        1. Mở ...
-        2. Gõ "..."
-        3. Thấy ...
+        1. Open ...
+        2. Type "..."
+        3. See ...
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Kết quả mong đợi và kết quả thực tế
+      label: Expected and actual result
     validations:
       required: true
   - type: textarea
     id: extra
     attributes:
-      label: Ảnh chụp màn hình, ghi chú thêm
+      label: Screenshots and other notes
