@@ -1,0 +1,13 @@
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot]
+  categories:
+    - title: Tính năng mới
+      labels: [enhancement, feature]
+    - title: Sửa lỗi
+      labels: [bug]
+    - title: Giao diện và trang web
+      labels: [ui, site]
+    - title: Khác
+      labels: ["*"]

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hướng dẫn cài đặt và câu hỏi thường gặp
+    url: https://github.com/DamMinhChien/Keyboard#cài-đặt
+    about: Xem trước khi mở issue, có thể câu trả lời đã ở đó.
