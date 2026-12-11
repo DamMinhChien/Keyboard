@@ -80,6 +80,7 @@
     <string name="settings_check_failed">Failed, try again</string>
     <string name="settings_check_update">Check for updates</string>
     <string name="settings_auto_check">Check automatically when the app opens</string>
+    <string name="settings_notify_update">Notify me when a new version is out</string>
     <string name="settings_section_support">Support</string>
     <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_about">About</string>
@@ -90,7 +91,7 @@
     <string name="settings_long_press_hint_release">Hold a key until the bubble changes the character, then release to type it (including opening the emoji panel on the comma key).</string>
     <string name="settings_long_press_hint_hold">Hold a key long enough and the alternate character or emoji panel appears right away, no need to release.</string>
     <string name="privacy_1">1. We do not collect, store or send anything you type.</string>
-    <string name="privacy_2">2. The keyboard does not use the network. The app screen only asks GitHub whether a new version exists (no personal data is sent); you can turn this off under Updates.</string>
+    <string name="privacy_2">2. The keyboard does not use the network. The app screen only asks GitHub whether a new version exists (no personal data is sent); you can turn this off under Updates. If you turn on "Notify me when a new version is out", the app also asks in the background about every 12 hours.</string>
     <string name="privacy_3">3. The clipboard is stored only on this device and is encrypted; unpinned items are deleted after the time you choose.</string>
     <string name="privacy_4">4. Voice input is handled by the system service; audio may be sent to that service provider.</string>
     <string name="about_1">An Android keyboard for Vietnamese (Telex/VNI) and English with LED themes, fonts, emoji, stickers, an encrypted clipboard and swipe typing. It works offline and does not collect what you type.</string>

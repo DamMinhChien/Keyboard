@@ -94,6 +94,7 @@
     <string name="settings_check_failed">Lỗi, thử lại</string>
     <string name="settings_check_update">Kiểm tra cập nhật</string>
     <string name="settings_auto_check">Tự kiểm tra khi mở ứng dụng</string>
+    <string name="settings_notify_update">Thông báo khi có bản mới</string>
     <string name="settings_section_support">Hỗ trợ</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_about">Giới thiệu</string>
@@ -104,7 +105,7 @@
     <string name="settings_long_press_hint_release">Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ (kể cả mở bảng emoji ở dấu phẩy).</string>
     <string name="settings_long_press_hint_hold">Giữ phím đủ lâu là ký tự phụ hoặc bảng emoji hiện ngay, không cần thả tay.</string>
     <string name="privacy_1">1. Không thu thập, không lưu, không gửi nội dung bạn gõ.</string>
-    <string name="privacy_2">2. Bàn phím không dùng mạng. Màn hình ứng dụng chỉ hỏi GitHub xem có bản mới không (không gửi dữ liệu cá nhân), bạn có thể tắt ở mục Cập nhật.</string>
+    <string name="privacy_2">2. Bàn phím không dùng mạng. Màn hình ứng dụng chỉ hỏi GitHub xem có bản mới không (không gửi dữ liệu cá nhân), bạn có thể tắt ở mục Cập nhật. Nếu bạn bật "Thông báo khi có bản mới", ứng dụng còn hỏi ngầm khoảng 12 giờ một lần.</string>
     <string name="privacy_3">3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.</string>
     <string name="privacy_4">4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó.</string>
     <string name="about_1">Bàn phím Android gõ tiếng Việt Telex/VNI và tiếng Anh, có giao diện LED, phông chữ, emoji, sticker, bảng tạm mã hóa và gõ vuốt. Chạy ngoại tuyến, không thu thập nội dung bạn gõ.</string>

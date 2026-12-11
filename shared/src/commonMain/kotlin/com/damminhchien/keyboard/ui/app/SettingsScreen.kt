@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Schedule
@@ -119,6 +120,7 @@ import keyboard.shared.generated.resources.settings_long_press_hint_release
 import keyboard.shared.generated.resources.settings_long_press_release
 import keyboard.shared.generated.resources.settings_mic_permission
 import keyboard.shared.generated.resources.settings_ms
+import keyboard.shared.generated.resources.settings_notify_update
 import keyboard.shared.generated.resources.settings_number_row
 import keyboard.shared.generated.resources.settings_off
 import keyboard.shared.generated.resources.settings_pinned_hint
@@ -435,6 +437,15 @@ private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) 
                 settings.autoCheckUpdate,
             ) { v ->
                 onChange { it.copy(autoCheckUpdate = v) }
+            }
+        }
+        item {
+            SwitchRow(
+                Icons.Outlined.NotificationsActive,
+                stringResource(Res.string.settings_notify_update),
+                settings.notifyUpdate,
+            ) { v ->
+                onChange { it.copy(notifyUpdate = v) }
             }
         }
     }

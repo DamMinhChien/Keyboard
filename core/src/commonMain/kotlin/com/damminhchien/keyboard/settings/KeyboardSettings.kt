@@ -34,6 +34,8 @@ data class KeyboardSettings(
     val vietnameseSpellCheck: Boolean = true,
     /** Tự hỏi GitHub xem có bản mới không (tối đa mỗi ngày một lần, chỉ khi mở app). */
     val autoCheckUpdate: Boolean = true,
+    /** Báo bằng thông báo khi có bản mới, kể cả lúc không mở app (kiểm tra ngầm khoảng 12 giờ một lần). */
+    val notifyUpdate: Boolean = false,
     val autoCapitalize: Boolean = true,
     val themeId: String = Themes.default.id,
     val layout: KeyboardLayoutType = KeyboardLayoutType.QWERTY,
@@ -81,6 +83,7 @@ fun KeyboardSettings.toMap(): Map<String, Any> = mapOf(
     "doubleSpacePeriod" to doubleSpacePeriod,
     "vietnameseSpellCheck" to vietnameseSpellCheck,
     "autoCheckUpdate" to autoCheckUpdate,
+    "notifyUpdate" to notifyUpdate,
     "autoCapitalize" to autoCapitalize,
     "themeId" to themeId,
     "layout" to layout.name,
@@ -135,6 +138,7 @@ fun settingsFromMap(m: Map<String, Any?>): KeyboardSettings {
         doubleSpacePeriod = bool("doubleSpacePeriod", d.doubleSpacePeriod),
         vietnameseSpellCheck = bool("vietnameseSpellCheck", d.vietnameseSpellCheck),
         autoCheckUpdate = bool("autoCheckUpdate", d.autoCheckUpdate),
+        notifyUpdate = bool("notifyUpdate", d.notifyUpdate),
         autoCapitalize = bool("autoCapitalize", d.autoCapitalize),
         themeId = m["themeId"] as? String ?: d.themeId,
         layout = enumOf("layout", KeyboardLayoutType.entries, d.layout),

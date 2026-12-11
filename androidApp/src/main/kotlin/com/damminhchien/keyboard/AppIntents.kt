@@ -10,6 +10,9 @@ object AppIntents {
     /** Bàn phím cần quyền micro: app mở hộp xin quyền ngay. */
     const val EXTRA_REQUEST_MIC = "com.damminhchien.keyboard.extra.REQUEST_MIC"
 
+    /** Thông báo "có bản mới" được chạm: app kiểm tra ngay và mở hộp thoại cập nhật. */
+    const val EXTRA_CHECK_UPDATE = "com.damminhchien.keyboard.extra.CHECK_UPDATE"
+
     /** Từ điển tiếng Anh trong assets: mỗi dòng "từ<TAB>tần suất". */
     const val ASSET_DICTIONARY = "dict/en_words.txt"
 }
