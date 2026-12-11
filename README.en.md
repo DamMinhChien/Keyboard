@@ -16,9 +16,10 @@ Click the green button, scroll to **Assets** and pick the **`.apk`** file. See t
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 
-[Website](https://damminhchien.github.io/Keyboard/) ·
+[Website](https://keyboard.devtoools.tech/) ·
 [Features](#features) ·
 [Install](#install) ·
+[Contact](https://keyboard.devtoools.tech/#lien-he) ·
 [Build](#build-from-source) ·
 [Contribute](#contributing)
 
@@ -83,7 +84,7 @@ the app additionally checks in the background about every 12 hours and shows a n
 
 ## Privacy
 
-Full text: [privacy policy page](https://damminhchien.github.io/Keyboard/privacy.html).
+Full text: [privacy policy page](https://keyboard.devtoools.tech/privacy.html).
 
 - What you type is never collected, stored or sent.
 - The network permission is used only to check for new releases (see above); there are no analytics or ads. The notification permission is used only to announce a new version, and only if you turn it on.

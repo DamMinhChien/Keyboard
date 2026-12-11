@@ -17,7 +17,11 @@ fun signingValue(key: String): String? = signingEnv[key] ?: System.getenv(key)
 
 configure<ApplicationExtension> {
     namespace = "com.damminhchien.keyboard"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.damminhchien.keyboard"

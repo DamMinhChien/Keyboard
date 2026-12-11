@@ -16,9 +16,10 @@ Bấm nút xanh, kéo xuống mục **Assets** và chọn tệp **`.apk`**. Xem 
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 
-[Trang web](https://damminhchien.github.io/Keyboard/) ·
+[Trang web](https://keyboard.devtoools.tech/) ·
 [Tính năng](#tính-năng) ·
 [Cài đặt](#cài-đặt) ·
+[Liên hệ](https://keyboard.devtoools.tech/#lien-he) ·
 [Tự build](#tự-build-từ-mã-nguồn) ·
 [Đóng góp](#đóng-góp)
 
@@ -83,7 +84,7 @@ kiểm tra ngầm khoảng 12 giờ một lần và báo bằng thông báo. Bà
 
 ## Quyền riêng tư
 
-Bản đầy đủ: [trang chính sách quyền riêng tư](https://damminhchien.github.io/Keyboard/privacy.html).
+Bản đầy đủ: [trang chính sách quyền riêng tư](https://keyboard.devtoools.tech/privacy.html).
 
 - Không thu thập, không lưu, không gửi nội dung bạn gõ.
 - Quyền mạng chỉ dùng để kiểm tra bản phát hành mới (xem trên), không có thống kê hay quảng cáo. Quyền thông báo chỉ dùng để báo có bản mới, và chỉ khi bạn bật.

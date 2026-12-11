@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.ui.app
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.PrivacyTip
@@ -31,6 +32,7 @@ import keyboard.shared.generated.resources.privacy_3
 import keyboard.shared.generated.resources.privacy_4
 import keyboard.shared.generated.resources.settings_about
 import keyboard.shared.generated.resources.settings_app_language
+import keyboard.shared.generated.resources.settings_contact
 import keyboard.shared.generated.resources.settings_privacy_policy
 import keyboard.shared.generated.resources.settings_privacy_title
 import keyboard.shared.generated.resources.settings_section_support
@@ -79,6 +81,9 @@ internal fun SupportSection(settings: KeyboardSettings, onChange: SettingsChange
         item { LinkRow(Icons.Outlined.Info, stringResource(Res.string.settings_about)) { showAbout = true } }
         item {
             LinkRow(Icons.Outlined.Code, stringResource(Res.string.settings_source_code)) { openUrl(AppInfo.GITHUB_URL) }
+        }
+        item {
+            LinkRow(Icons.Outlined.Email, stringResource(Res.string.settings_contact)) { openUrl(AppInfo.CONTACT_URL) }
         }
     }
     if (showPrivacy) InfoDialog(
