@@ -21,4 +21,5 @@
     <string name="whats_new_1_0_0_4">Cập nhật nền tảng Kotlin và Compose lên bản mới.</string>
     <string name="whats_new_1_0_1_1">Chọn ngôn ngữ giao diện: theo hệ thống, tiếng Việt hoặc tiếng Anh, ở Cài đặt hoặc ô Ngôn ngữ app trong cài đặt nhanh của bàn phím (Android 13 trở lên).</string>
     <string name="whats_new_1_0_2_1">Thêm mục Liên hệ tác giả trong Cài đặt: gửi Gmail hoặc nhắn Zalo cho tác giả.</string>
+    <string name="whats_new_1_0_3_1">Cập nhật Compose, Kotlin và các thư viện nền tảng lên bản mới.</string>
 </resources>
