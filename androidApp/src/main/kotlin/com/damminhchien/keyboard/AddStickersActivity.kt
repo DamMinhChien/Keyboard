@@ -5,8 +5,12 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
 import com.damminhchien.keyboard.R
 import com.damminhchien.keyboard.ime.StickerStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val MAX_PICK = 20
 
@@ -16,14 +20,14 @@ class AddStickersActivity : ComponentActivity() {
         if (uris.isEmpty()) {
             finish()
         } else {
-            Thread {
-                val store = StickerStore(this)
-                val added = uris.count { store.importFrom(it) != null }
-                runOnUiThread {
-                    Toast.makeText(this, message(added, uris.size), Toast.LENGTH_LONG).show()
-                    finish()
+            lifecycleScope.launch {
+                val added = withContext(Dispatchers.IO) {
+                    val store = StickerStore(this@AddStickersActivity)
+                    uris.count { store.importFrom(it) != null }
                 }
-            }.start()
+                Toast.makeText(this@AddStickersActivity, message(added, uris.size), Toast.LENGTH_LONG).show()
+                finish()
+            }
         }
     }
 

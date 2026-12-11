@@ -3,8 +3,6 @@ package com.damminhchien.keyboard.ime
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,7 +10,14 @@ import com.damminhchien.keyboard.clipboard.ClipItem
 import com.damminhchien.keyboard.clipboard.ClipboardHistory
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.SettingsStore
-import java.util.concurrent.Executors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Theo dõi clipboard hệ thống và giữ lịch sử bảng tạm (chữ và ảnh).
@@ -24,11 +29,15 @@ class ClipboardWatcher(
     private val store: SettingsStore,
     private val panelData: PanelDataStore,
     private val images: ClipImageStore,
+    private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    private val handler = Handler(Looper.getMainLooper())
-    private val worker = Executors.newSingleThreadExecutor()
+
+    /** Mọi I/O ảnh chạy tuần tự trên một luồng nền, giữ thứ tự như hàng đợi một luồng trước đây. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val io = Dispatchers.IO.limitedParallelism(1)
+    private var sweepJob: Job? = null
     private val ownAuthority = "${context.packageName}.clips"
 
     /** Nguồn ảnh vừa chép gần nhất, để một lần sao chép mà listener báo hai lần không thành hai mục. */
@@ -41,20 +50,14 @@ class ClipboardWatcher(
 
     private val listener = ClipboardManager.OnPrimaryClipChangedListener { onClipChanged() }
 
-    private val sweepTask = object : Runnable {
-        override fun run() {
-            sweep()
-            handler.postDelayed(this, SWEEP_INTERVAL_MS)
-        }
-    }
-
     init {
         // Dọn tệp ảnh mồ côi và mục ảnh mất tệp (bộ nhớ app bị xoá một phần).
         val alive = history.items.filter { !it.isImage || images.exists(it.imageUri!!) }
         if (alive.size != history.items.size) history = history.copy(items = alive)
-        worker.execute {
+        val aliveUris = alive.mapNotNull { it.imageUri }
+        scope.launch(io) {
             images.encryptLegacy()
-            images.retainOnly(alive.mapNotNull { it.imageUri })
+            images.retainOnly(aliveUris)
         }
     }
 
@@ -64,18 +67,22 @@ class ClipboardWatcher(
 
     fun stop() {
         clipboard.removePrimaryClipChangedListener(listener)
-        handler.removeCallbacksAndMessages(null)
-        worker.shutdown()
+        sweepJob?.cancel()
     }
 
     /** Bàn phím hiện: dọn ngay rồi mỗi phút dọn một lần. */
     fun startSweeping() {
-        handler.removeCallbacks(sweepTask)
-        sweepTask.run()
+        sweepJob?.cancel()
+        sweepJob = scope.launch {
+            while (isActive) {
+                sweep()
+                delay(SWEEP_INTERVAL_MS)
+            }
+        }
     }
 
     fun stopSweeping() {
-        handler.removeCallbacks(sweepTask)
+        sweepJob?.cancel()
     }
 
     /** Xoá mục hết hạn và những mục không còn được phép lưu theo cài đặt hiện tại. */
@@ -107,7 +114,7 @@ class ClipboardWatcher(
         val lost = history.imageUrisNotIn(next)
         history = next
         panelData.saveClipboard(next)
-        if (lost.isNotEmpty()) worker.execute { lost.forEach(images::delete) }
+        if (lost.isNotEmpty()) scope.launch(io) { lost.forEach(images::delete) }
     }
 
     /**
@@ -149,15 +156,15 @@ class ClipboardWatcher(
         lastImageSource = key
         // Mở luồng đọc NGAY (luồng chính): app nguồn hay đặt clip khác liền sau, lúc đó quyền đọc URI bị thu hồi.
         val input = images.open(source) ?: return
-        worker.execute {
-            val saved = images.saveFrom(input, mime) ?: return@execute
-            handler.post { onImageSaved(saved, store.settings.value) }
+        scope.launch {
+            val saved = withContext(io) { images.saveFrom(input, mime) } ?: return@launch
+            onImageSaved(saved, store.settings.value)
         }
     }
 
     private fun onImageSaved(fileUri: String, s: KeyboardSettings) {
         if (!s.clipboardHistory || !s.clipboardImages) {
-            worker.execute { images.delete(fileUri) }
+            scope.launch(io) { images.delete(fileUri) }
             return
         }
         commit(history.addedImage(fileUri, clock()))

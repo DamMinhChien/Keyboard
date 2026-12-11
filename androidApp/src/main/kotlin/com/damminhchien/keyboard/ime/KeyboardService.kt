@@ -45,7 +45,11 @@ import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.russhwolf.settings.Settings
 import org.koin.core.context.GlobalContext
-import java.util.concurrent.Executors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistryOwner {
     private val lifecycleRegistry = LifecycleRegistry(this)
@@ -65,7 +69,8 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private lateinit var imageSender: ImageSender
     private lateinit var editor: TextEditor
     private lateinit var feedback: KeyFeedback
-    private val notice = NoticeBoard()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val notice = NoticeBoard(scope)
 
     private val composer = Composer(InputMode.TELEX)
     private var keyboardState by mutableStateOf(KeyboardState())
@@ -75,7 +80,6 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
     private var voiceState by mutableStateOf<VoiceUiState>(VoiceUiState.Idle)
     private var currentEnterKind by mutableStateOf(EnterKind.NEWLINE)
     private var landscape by mutableStateOf(false)
-    private val ioExecutor = Executors.newSingleThreadExecutor()
     private var lastEditAt = 0L
 
     override fun onCreate() {
@@ -91,16 +95,16 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             box,
         )
         images = ClipImageStore(this, box)
-        ioExecutor.execute { images.purgePasteCache(olderThanMs = 0L) }
+        scope.launch(Dispatchers.IO) { images.purgePasteCache(olderThanMs = 0L) }
         thumbnails = ThumbnailCache(images::readBytes)
         stickers = StickerStore(this)
         stickerThumbs = ThumbnailCache({ name -> stickers.fileFor(name)?.readBytes() })
-        stickerLibrary = StickerLibrary(stickers, ioExecutor).also { it.refresh() }
+        stickerLibrary = StickerLibrary(stickers, scope).also { it.refresh() }
         imageSender = ImageSender(this, images, stickerLibrary, notice, ::commitComposingNow)
         editor = TextEditor(composer, { store.settings.value }, ::sendDownUpKeyEvents)
         feedback = KeyFeedback(this) { store.settings.value }
-        watcher = ClipboardWatcher(this, store, panelData, images).also { it.start() }
-        emoji = EmojiSupport(panelData).also { it.loadAsync() }
+        watcher = ClipboardWatcher(this, store, panelData, images, scope).also { it.start() }
+        emoji = EmojiSupport(panelData, scope).also { it.loadAsync() }
         voiceInput = VoiceInput(this, onState = { voiceState = it }, onResult = ::onVoiceResult)
         landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     }
@@ -230,9 +234,9 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
 
     override fun onDestroy() {
         watcher.stop()
-        ioExecutor.shutdown()
         voiceInput.destroy()
         notice.clear()
+        scope.cancel()
         lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
         super.onDestroy()
     }

@@ -28,7 +28,9 @@ import com.damminhchien.keyboard.update.ReleaseInfo
 import com.damminhchien.keyboard.update.UpdateNotificationSync
 import com.damminhchien.keyboard.update.UpdateChecker
 import com.damminhchien.keyboard.update.UpdateResult
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private var imeStatus by mutableStateOf(ImeStatus(enabled = false, selected = false))
@@ -60,10 +62,10 @@ class MainActivity : ComponentActivity() {
             done?.invoke(null)
         } else {
             // Giải mã và thu nhỏ ảnh ngoài luồng chính.
-            Thread {
-                val name = BackgroundImageStore(this).importFrom(uri)
-                runOnUiThread { done?.invoke(name) }
-            }.start()
+            lifecycleScope.launch {
+                val name = withContext(Dispatchers.IO) { BackgroundImageStore(this@MainActivity).importFrom(uri) }
+                done?.invoke(name)
+            }
         }
     }
 
@@ -78,7 +80,7 @@ class MainActivity : ComponentActivity() {
         // Dọn ảnh nền của các lần chọn đã bỏ (không còn được theme tự tạo dùng).
         val inUse = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
             .settings.value.customTheme?.imageName
-        Thread { BackgroundImageStore(this).deleteUnused(inUse) }.start()
+        lifecycleScope.launch(Dispatchers.IO) { BackgroundImageStore(this@MainActivity).deleteUnused(inUse) }
         // Chỉ xử lý intent khi mở mới; xoay màn hình không xin quyền lại.
         if (savedInstanceState == null) {
             handleIntent(intent)
