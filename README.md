@@ -19,6 +19,7 @@ Bấm nút xanh, kéo xuống mục **Assets** và chọn tệp **`.apk`**. Xem 
 [Trang web](https://keyboard.devtoools.tech/) ·
 [Tính năng](#tính-năng) ·
 [Cài đặt](#cài-đặt) ·
+[Liên hệ](https://keyboard.devtoools.tech/#lien-he) ·
 [Tự build](#tự-build-từ-mã-nguồn) ·
 [Đóng góp](#đóng-góp)
 

@@ -19,6 +19,7 @@ Click the green button, scroll to **Assets** and pick the **`.apk`** file. See t
 [Website](https://keyboard.devtoools.tech/) ·
 [Features](#features) ·
 [Install](#install) ·
+[Contact](https://keyboard.devtoools.tech/#lien-he) ·
 [Build](#build-from-source) ·
 [Contribute](#contributing)
 
