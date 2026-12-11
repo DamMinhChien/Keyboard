@@ -36,6 +36,12 @@ header,section,footer{padding-left:clamp(20px,5vw,32px)!important;padding-right:
 @media (max-width:760px){
   .nav-links{display:none!important}
   .btn-row>a{flex:1 1 100%;justify-content:center;text-align:center}
+  .cta-panel{flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important}
+  .cta-panel>div{flex:0 0 auto!important;width:100%}
+  .cta-logo{order:-1;width:72px!important}
+  footer{flex-wrap:nowrap!important;align-items:flex-start!important;gap:16px!important}
+  footer>div{flex:1 1 auto;min-width:0}
+  footer>a,footer>div>svg{flex:none}
 }
 .nl{padding:12px 2px}
 details summary{min-height:44px}
@@ -259,7 +265,7 @@ details summary{min-height:44px}
 
 <!-- CTA -->
 <section style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
-  <div class="panel" style="background:#3F4FD8;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+  <div class="panel cta-panel" style="background:#3F4FD8;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
     <div style="flex:1 1 380px;min-width:0">
       <h2 style="margin:0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#fff">Thử Keyboard ngay hôm nay.</h2>
       <p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#dfe3ff">Miễn phí và mã nguồn mở.</p>
