@@ -1,0 +1,8 @@
+refactor: tách SettingsScreen và KeyboardContent theo chức năng
+
+- SettingsScreen chỉ còn khung màn; mỗi nhóm cài đặt một file: AppearanceSettings, TypingSettings, ClipboardSettings, UpdateSettings, AboutSettings
+- Thành phần dùng chung (thẻ, hàng công tắc, hàng chọn, tiêu đề mục...) chuyển sang SettingsComponents
+- KeyboardContent tách OneHandedFrame (chế độ một tay) và KeyRows (hàng phím, ô phím)
+- Chỉ di chuyển code, giữ nguyên hành vi; cập nhật baseline detekt theo tên file mới
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

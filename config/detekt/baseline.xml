@@ -17,11 +17,11 @@
     <ID>CompositionLocalAllowlist:AppActions.kt:val LocalAppActions = compositionLocalOf { AppActions() }</ID>
     <ID>CompositionLocalAllowlist:DarkModeToggle.kt:/** Giao diện app đang tối hay sáng (đã tính cả chế độ theo hệ thống). */ val LocalAppDark = compositionLocalOf { false }</ID>
     <ID>CompositionLocalAllowlist:KeyboardEffects.kt:/** * Tắt hiệu ứng chạy liên tục cho các bản xem trước (lưới theme trong app): hàng chục thumbnail * cùng chạy vòng lặp vô hạn làm app giật khi cuộn. */ val LocalAnimateKeyEffects = staticCompositionLocalOf { true }</ID>
-    <ID>ContentSlotReused:KeyboardContent.kt:content: @Composable () -&gt; Unit</ID>
+    <ID>ContentSlotReused:OneHandedFrame.kt:content: @Composable () -&gt; Unit</ID>
     <ID>CyclomaticComplexMethod:GestureDecoder.kt:GestureDecoder$fun decode: List&lt;String&gt;</ID>
     <ID>CyclomaticComplexMethod:KeyGestures.kt:internal suspend fun PointerInputScope.detectSpaceGestures</ID>
-    <ID>CyclomaticComplexMethod:KeyboardContent.kt:@Composable private fun RowScope.KeyCell</ID>
-    <ID>CyclomaticComplexMethod:KeyboardContent.kt:@Composable private fun keySpec: KeySpec</ID>
+    <ID>CyclomaticComplexMethod:KeyRows.kt:@Composable private fun RowScope.KeyCell</ID>
+    <ID>CyclomaticComplexMethod:KeyRows.kt:@Composable private fun keySpec: KeySpec</ID>
     <ID>CyclomaticComplexMethod:KeyboardService.kt:KeyboardService$private fun handleAction</ID>
     <ID>CyclomaticComplexMethod:KeyboardSettings.kt:fun settingsFromMap: KeyboardSettings</ID>
     <ID>CyclomaticComplexMethod:QuickSettingTiles.kt:fun quickTileAction: KeyAction</ID>
@@ -34,7 +34,6 @@
     <ID>FunctionNaming:VNI.kt:VNI$fun VNIToVietnamese: String</ID>
     <ID>ImportOrdering:App.kt:import</ID>
     <ID>ImportOrdering:BackgroundImage.android.kt:import</ID>
-    <ID>ImportOrdering:KeyGestures.kt:import</ID>
     <ID>ImportOrdering:KeyboardApplication.kt:import</ID>
     <ID>ImportOrdering:KeyboardEffects.kt:import</ID>
     <ID>ImportOrdering:KeyboardService.kt:import</ID>
@@ -43,7 +42,7 @@
     <ID>Indentation:Common.kt:Common$ </ID>
     <ID>Indentation:Telex.kt:Telex$ </ID>
     <ID>Indentation:VNI.kt:VNI$ </ID>
-    <ID>LambdaParameterEventTrailing:KeyboardContent.kt:onAction: (KeyAction) -&gt; Unit</ID>
+    <ID>LambdaParameterEventTrailing:OneHandedFrame.kt:onAction: (KeyAction) -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:QuickSettingsPanel.kt:onClick: () -&gt; Unit</ID>
     <ID>LongMethod:Telex.kt:Telex$public fun telexToVietnamese: String</ID>
     <ID>LongMethod:VNI.kt:VNI$fun VNIToVietnamese: String</ID>
@@ -81,17 +80,15 @@
     <ID>MagicNumber:CustomThemeEditor.kt:18</ID>
     <ID>MagicNumber:CustomThemeEditor.kt:34</ID>
     <ID>MagicNumber:EditPanel.kt:3f</ID>
-    <ID>MagicNumber:KeyboardContent.kt:0.5f</ID>
-    <ID>MagicNumber:KeyboardContent.kt:10</ID>
+    <ID>MagicNumber:KeyRows.kt:0.5f</ID>
+    <ID>MagicNumber:KeyRows.kt:10</ID>
     <ID>MagicNumber:KeyboardEffects.kt:0.85f</ID>
     <ID>MagicNumber:KeyboardEffects.kt:360f</ID>
     <ID>MagicNumber:KeyboardEffects.kt:8000</ID>
     <ID>MagicNumber:KeyboardMetrics.kt:KeyboardMetrics$100f</ID>
     <ID>MagicNumber:KeyboardMetrics.kt:KeyboardMetrics$4</ID>
     <ID>MagicNumber:KeyboardMetrics.kt:KeyboardMetrics$5</ID>
-    <ID>MagicNumber:KeyboardService.kt:KeyboardService$12</ID>
     <ID>MagicNumber:KeyboardService.kt:KeyboardService$150</ID>
-    <ID>MagicNumber:KeyboardService.kt:KeyboardService$4000L</ID>
     <ID>MagicNumber:QuickSettingsPanel.kt:4</ID>
     <ID>MagicNumber:SecretBox.kt:SecretBox$8</ID>
     <ID>MagicNumber:SetupScreen.kt:0.6f</ID>
@@ -113,7 +110,7 @@
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.LEFT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.RIGHT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowRight)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.UP, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowUp)</ID>
-    <ID>MaxLineLength:KeyboardContent.kt:.</ID>
+    <ID>MaxLineLength:KeyRows.kt:.</ID>
     <ID>MaxLineLength:KeyboardSettings.kt:.</ID>
     <ID>MaxLineLength:SettingsStoreImplTest.kt:SettingsStoreImplTest$it.copy(clipboardRetention = com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, clipboardImages = false, keyPreview = false)</ID>
     <ID>MaxLineLength:SetupScreen.kt:(scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn())</ID>
@@ -125,11 +122,10 @@
     <ID>ModifierMissing:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
     <ID>ModifierMissing:SetupScreen.kt:@Composable fun SetupScreen</ID>
     <ID>ModifierWithoutDefault:EditPanel.kt:modifier: Modifier</ID>
-    <ID>ModifierWithoutDefault:KeyboardContent.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:OneHandedFrame.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:QuickSettingsPanel.kt:modifier: Modifier</ID>
     <ID>MultilineLoop:ComposerTest.kt:ComposerTest$for</ID>
     <ID>MultilineLoop:SettingsStoreImpl.kt:SettingsStoreImpl$when</ID>
-    <ID>MultipleEmitters:SettingsScreen.kt:@Composable private fun InputSection</ID>
     <ID>NestedBlockDepth:ComposerTest.kt:ComposerTest$@Test fun neverEmptyForNonEmptyRaw</ID>
     <ID>NoConsecutiveBlankLines:Telex.kt:Telex$ </ID>
     <ID>NoEmptyFirstLineInMethodBlock:Telex.kt:Telex$ </ID>
@@ -140,8 +136,9 @@
     <ID>NoTrailingSpaces:VietImeTest.kt:VietImeTest$// Pair("duowf", "dườ"), </ID>
     <ID>NoTrailingSpaces:VietImeTest.kt:VietImeTest$// Pair("khuow","khươ"), </ID>
     <ID>NoTrailingSpaces:VietImeTest.kt:VietImeTest$// Pair("truow","trươ"), </ID>
-    <ID>ParameterNaming:SettingsScreen.kt:onChecked: (Boolean) -&gt; Unit</ID>
-    <ID>ParameterNaming:SettingsScreen.kt:onFinished: (Int) -&gt; Unit</ID>
+    <ID>ParameterNaming:AppearanceSettings.kt:onFinished: (Int) -&gt; Unit</ID>
+    <ID>ParameterNaming:SettingsComponents.kt:onChecked: (Boolean) -&gt; Unit</ID>
+    <ID>ParameterNaming:TypingSettings.kt:onFinished: (Int) -&gt; Unit</ID>
     <ID>PropertyName:Common.kt:Common$SPECIAL_VOWEL_PAIRS</ID>
     <ID>PropertyName:HomeScreen.kt:KeyboardDesignHeight</ID>
     <ID>PropertyName:HomeScreen.kt:KeyboardDesignWidth</ID>
@@ -155,7 +152,7 @@
     <ID>SpacingAroundOperators:Telex.kt:Telex$+</ID>
     <ID>SpacingAroundParens:Common.kt:Common$ </ID>
     <ID>SpacingAroundRangeOperator:Common.kt:Common$..&lt;</ID>
-    <ID>StateParam:KeyboardContent.kt:phase: State&lt;Float&gt;</ID>
+    <ID>StateParam:KeyRows.kt:phase: State&lt;Float&gt;</ID>
     <ID>StateParam:KeyboardEffects.kt:phase: State&lt;Float&gt;</ID>
     <ID>StringShouldBeRawString:ClipboardCodecTest.kt:ClipboardCodecTest$"dòng 1\ndòng 2\tTab: 12:34 \"q\" \\ 😀 5:x"</ID>
     <ID>StringShouldBeRawString:WordListParserTest.kt:WordListParserTest$"# danh sách từ\n\n \nword 5\n # chú thích thụt lề\n"</ID>
@@ -170,13 +167,11 @@
     <ID>SwallowedException:ClipImageStore.kt:ClipImageStore$e: IOException</ID>
     <ID>SwallowedException:ClipImageStore.kt:ClipImageStore$e: SecurityException</ID>
     <ID>SwallowedException:ClipThumbnail.kt:ThumbnailCache$e: OutOfMemoryError</ID>
-    <ID>SwallowedException:KeyboardService.kt:KeyboardService$e: IllegalArgumentException</ID>
     <ID>SwallowedException:SecretBox.kt:SecretBox$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ClipImageStore.kt:ClipImageStore$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:SecretBox.kt:SecretBox$e: Exception</ID>
     <ID>TooManyFunctions:ClipboardWatcher.kt:ClipboardWatcher</ID>
     <ID>TooManyFunctions:KeyboardService.kt:KeyboardService : InputMethodServiceLifecycleOwnerSavedStateRegistryOwner</ID>
-    <ID>TooManyFunctions:SettingsScreen.kt:com.damminhchien.keyboard.ui.app.SettingsScreen.kt</ID>
     <ID>TrailingCommaOnCallSite:Common.kt:Common$)</ID>
     <ID>TrailingCommaOnCallSite:Telex.kt:Telex$ </ID>
     <ID>TrailingCommaOnCallSite:VNI.kt:VNI$ </ID>
