@@ -311,6 +311,7 @@ private fun ColorDot(argb: Long, sizeDp: Int, selected: Boolean = false, onClick
 }
 
 @Composable
+@Suppress("DEPRECATION") // Slider(value, onValueChange) bị đánh dấu cũ ở Material3 1.13; chuyển sang SliderState sau.
 private fun LabeledSlider(label: String, value: String, current: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
     Column(Modifier.padding(horizontal = Spacing.xxl)) {
         Row {

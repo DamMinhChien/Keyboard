@@ -91,6 +91,7 @@ internal fun AppearanceSection(settings: KeyboardSettings, onChange: SettingsCha
 
 /** Thanh trượt chiều cao: giữ giá trị tạm khi kéo, chỉ lưu khi thả tay. */
 @Composable
+@Suppress("DEPRECATION") // Slider(value, onValueChange) bị đánh dấu cũ ở Material3 1.13; chuyển sang SliderState sau.
 private fun HeightSlider(percent: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
     BlockRow(Icons.Outlined.Height, stringResource(Res.string.settings_height), value = "${dragging.roundToInt()}%") {

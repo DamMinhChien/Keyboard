@@ -54,6 +54,7 @@ internal fun WhatsNew(version: String, onDismiss: () -> Unit) {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Suppress("DEPRECATION") // rememberModalBottomSheetState cũ ở Material3 1.13; chuyển sang rememberBottomSheetState sau.
 @Composable
 private fun WhatsNewSheet(version: String, changes: List<Change>, onDismiss: () -> Unit) {
     ModalBottomSheet(
