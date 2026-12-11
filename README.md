@@ -1,5 +1,7 @@
 <div align="center">
 
+**Tiếng Việt** | [English](README.en.md)
+
 # Keyboard
 
 **Bàn phím Android gõ tiếng Việt, giao diện LED phát sáng, chạy ngoại tuyến.**
