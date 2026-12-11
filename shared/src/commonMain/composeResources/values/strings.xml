@@ -1,0 +1,178 @@
+<resources>
+
+    <!-- Dùng chung -->
+    <string name="common_close">Đóng</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_done">Xong</string>
+    <string name="common_delete">Xóa</string>
+    <string name="common_back">Quay lại</string>
+    <string name="common_grant_permission">Cấp quyền</string>
+    <string name="common_backspace">Xóa lùi</string>
+    <string name="common_retry">Thử lại</string>
+
+    <!-- Thanh điều hướng, tiêu đề màn -->
+    <string name="nav_themes">Giao diện</string>
+    <string name="nav_fonts">Phông chữ</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Màn Giao diện -->
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_recent">Gần đây</string>
+    <string name="filter_hot">Nổi bật</string>
+    <string name="filter_led">LED</string>
+    <string name="filter_mechanical">Cơ học</string>
+    <string name="theme_gradient">Chuyển màu</string>
+    <string name="home_recent_empty">Chưa có theme nào. Chọn một theme, nó sẽ hiện ở đây.</string>
+    <string name="home_edit_my_theme">Sửa theme của tôi</string>
+    <string name="home_create_theme">Tạo theme riêng</string>
+    <string name="home_theme_selected">%1$s, đang dùng</string>
+
+    <!-- Trình sửa theme -->
+    <string name="editor_title">Theme của tôi</string>
+    <string name="editor_background">Nền</string>
+    <string name="editor_background_2">Nền 2</string>
+    <string name="editor_keys">Phím</string>
+    <string name="editor_key_text">Chữ phím</string>
+    <string name="editor_solid">Màu đơn</string>
+    <string name="editor_image">Ảnh</string>
+    <string name="editor_pick_image">Chọn ảnh</string>
+    <string name="editor_change_image">Đổi ảnh</string>
+    <string name="editor_image_required">Hãy chọn một ảnh</string>
+    <string name="editor_image_dim">Làm tối ảnh</string>
+    <string name="editor_color">Màu</string>
+    <string name="editor_hue">Sắc màu</string>
+    <string name="editor_saturation">Độ đậm</string>
+    <string name="editor_brightness">Độ sáng</string>
+    <string name="editor_key_opacity">Độ đặc của phím</string>
+    <string name="editor_delete_theme">Xóa theme</string>
+    <string name="editor_save">Lưu và dùng</string>
+
+    <!-- Chế độ sáng / tối -->
+    <string name="toggle_to_light">Chuyển sang giao diện sáng</string>
+    <string name="toggle_to_dark">Chuyển sang giao diện tối</string>
+
+    <!-- Màn Phông chữ -->
+    <string name="fonts_on_keys">Chữ trên phím</string>
+    <string name="fonts_typed">Chữ gõ ra</string>
+    <string name="fonts_in_use">Đang dùng</string>
+    <string name="fonts_sample">Gõ thử %1$s 123</string>
+
+    <!-- Màn Cài đặt -->
+    <string name="settings_section_keyboard">Bàn phím</string>
+    <string name="settings_layout">Bố cục bàn phím</string>
+    <string name="settings_number_row">Hiển thị hàng phím số</string>
+    <string name="settings_special_keys">Hiển thị phím ký tự đặc biệt</string>
+    <string name="settings_show_toolbar">Hiển thị thanh công cụ</string>
+    <string name="settings_off">Tắt</string>
+    <string name="settings_left">Trái</string>
+    <string name="settings_right">Phải</string>
+    <string name="one_handed">Chế độ một tay</string>
+    <string name="settings_section_input">Phương pháp nhập</string>
+    <string name="settings_languages">Ngôn ngữ bàn phím</string>
+    <string name="settings_vietnamese">Tiếng Việt</string>
+    <string name="settings_vietnamese_method">Kiểu gõ Tiếng Việt</string>
+    <string name="settings_keep_foreign">Giữ nguyên từ không phải tiếng Việt</string>
+    <string name="settings_sound">Âm thanh khi nhấn phím</string>
+    <string name="settings_vibrate">Rung khi gõ phím</string>
+    <string name="settings_double_space">Đúp phím cách chèn dấu chấm</string>
+    <string name="settings_long_press_release">Thả tay mới gõ ký tự giữ</string>
+    <string name="settings_section_smart">Bàn phím thông minh</string>
+    <string name="settings_auto_capitalize">Tự động viết hoa</string>
+    <string name="clipboard_title">Bảng tạm</string>
+    <string name="settings_clip_history">Lưu lịch sử bảng tạm</string>
+    <string name="settings_retention">Thời gian lưu</string>
+    <string name="settings_clip_images">Lưu ảnh đã sao chép</string>
+    <string name="settings_key_preview">Phóng to phím khi chạm</string>
+    <string name="settings_pinned_hint">Mục đã ghim không bao giờ tự xoá.</string>
+    <string name="voice">Giọng nói</string>
+    <string name="settings_mic_permission">Quyền micro</string>
+    <string name="settings_granted">Đã cấp</string>
+    <string name="settings_section_update">Cập nhật</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+    <string name="settings_checking">Đang kiểm tra…</string>
+    <string name="settings_up_to_date">Đã mới nhất</string>
+    <string name="settings_check_failed">Lỗi, thử lại</string>
+    <string name="settings_check_update">Kiểm tra cập nhật</string>
+    <string name="settings_auto_check">Tự kiểm tra khi mở ứng dụng</string>
+    <string name="settings_section_support">Hỗ trợ</string>
+    <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_privacy_title">Quyền riêng tư</string>
+    <string name="settings_height">Chiều cao bàn phím</string>
+    <string name="settings_hold_time">Thời gian giữ phím</string>
+    <string name="settings_ms">%1$d ms</string>
+    <string name="settings_long_press_hint_release">Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ (kể cả mở bảng emoji ở dấu phẩy).</string>
+    <string name="settings_long_press_hint_hold">Giữ phím đủ lâu là ký tự phụ hoặc bảng emoji hiện ngay, không cần thả tay.</string>
+    <string name="privacy_1">1. Không thu thập, không lưu, không gửi nội dung bạn gõ.</string>
+    <string name="privacy_2">2. Bàn phím không dùng mạng. Màn hình ứng dụng chỉ hỏi GitHub xem có bản mới không (không gửi dữ liệu cá nhân), bạn có thể tắt ở mục Cập nhật.</string>
+    <string name="privacy_3">3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.</string>
+    <string name="privacy_4">4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó.</string>
+    <string name="about_1">Bàn phím Android gõ tiếng Việt Telex/VNI và tiếng Anh, có giao diện LED, phông chữ, emoji, sticker, bảng tạm mã hóa và gõ vuốt. Chạy ngoại tuyến, không thu thập nội dung bạn gõ.</string>
+    <string name="about_2">Tác giả: Đàm Minh Chiến</string>
+    <string name="about_3">Giấy phép: MIT, tự do sử dụng, sửa và phát hành lại.</string>
+    <string name="about_4">Bộ gõ tiếng Việt dựa trên VietIME (tenextractor, MIT).</string>
+
+    <!-- Màn Thiết lập -->
+    <string name="setup_title">Gõ phím, phát sáng</string>
+    <string name="setup_subtitle">Hai bước nhanh để bắt đầu dùng.</string>
+    <string name="setup_enable">Bật bàn phím</string>
+    <string name="setup_enable_desc">Cho phép ứng dụng làm bàn phím trong cài đặt hệ thống.</string>
+    <string name="setup_enabled">Đã bật</string>
+    <string name="setup_select_title">Chọn làm bàn phím chính</string>
+    <string name="setup_select_desc">Chọn bàn phím này trong danh sách để bắt đầu gõ.</string>
+    <string name="setup_select_button">Chọn bàn phím</string>
+    <string name="setup_selected">Đã chọn</string>
+    <string name="setup_step_done">Đã xong</string>
+
+    <!-- Ô gõ thử -->
+    <string name="typing_label">Gõ thử bàn phím</string>
+    <string name="typing_placeholder">Chạm vào đây để thử gõ</string>
+
+    <!-- Hộp thoại cập nhật -->
+    <string name="update_title">Có phiên bản mới %1$s</string>
+    <string name="update_download">Tải về</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_default_notes">Bản cập nhật mới đã sẵn sàng trên GitHub.</string>
+
+    <!-- Bàn phím -->
+    <string name="kb_swap_side">Đổi bên</string>
+    <string name="kb_exit_one_handed">Thoát chế độ một tay</string>
+    <string name="kb_enter_search">Tìm kiếm</string>
+    <string name="kb_enter_send">Gửi</string>
+    <string name="toolbar_quick_settings">Cài đặt nhanh</string>
+    <string name="edit_title">Sửa văn bản</string>
+    <string name="toolbar_emoji">Emoji</string>
+    <string name="toolbar_themes">Chủ đề</string>
+    <string name="edit_select">Chọn</string>
+    <string name="edit_select_all">Chọn tất cả</string>
+    <string name="edit_copy">Sao chép</string>
+    <string name="edit_paste">Dán</string>
+    <string name="edit_cut">Cắt</string>
+
+    <!-- Bảng tạm (trên bàn phím) -->
+    <string name="clip_clear_unpinned">Xóa các mục chưa ghim</string>
+    <string name="clip_show_all">Hiện tất cả</string>
+    <string name="clip_show_pinned">Chỉ hiện mục đã ghim</string>
+    <string name="clip_disabled">Lịch sử bảng tạm đang tắt trong Cài đặt</string>
+    <string name="clip_empty">Chưa có gì được sao chép</string>
+    <string name="clip_no_pinned">Chưa có mục nào được ghim</string>
+    <string name="clip_unpin">Bỏ ghim</string>
+
+    <!-- Emoji, sticker -->
+    <string name="emoji_recent_empty">Emoji bạn dùng gần đây sẽ hiện ở đây</string>
+    <string name="emoji_search">Tìm emoji</string>
+    <string name="emoji_stickers">Sticker và GIF của tôi</string>
+    <string name="emoji_tap_delete">Chạm ảnh để xóa</string>
+    <string name="emoji_tap_send">Chạm ảnh để gửi</string>
+    <string name="emoji_search_exit">Thoát tìm kiếm</string>
+    <string name="emoji_search_hint">Tìm emoji (gõ không dấu cũng được)</string>
+    <string name="emoji_search_prompt">Gõ từ khóa, ví dụ: cười, tim, pizza</string>
+    <string name="emoji_search_none">Không thấy emoji nào</string>
+    <string name="emoji_space_key">dấu cách</string>
+
+    <!-- Nhập giọng nói -->
+    <string name="voice_title">Giọng nói · %1$s</string>
+    <string name="voice_listening">Đang nghe…</string>
+    <string name="voice_tap_mic">Chạm micro để nói</string>
+    <string name="voice_need_permission">Cần quyền micro để nhập bằng giọng nói.</string>
+</resources>

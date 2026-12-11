@@ -43,6 +43,15 @@ import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_backspace
+import keyboard.shared.generated.resources.common_done
+import keyboard.shared.generated.resources.emoji_search_exit
+import keyboard.shared.generated.resources.emoji_search_hint
+import keyboard.shared.generated.resources.emoji_search_none
+import keyboard.shared.generated.resources.emoji_search_prompt
+import keyboard.shared.generated.resources.emoji_space_key
+import org.jetbrains.compose.resources.stringResource
 
 private val SearchRows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
 private const val HALF_KEY = 0.5f
@@ -93,7 +102,11 @@ internal fun EmojiSearchView(
     Column(modifier.fillMaxWidth().height(height)) {
         Row(Modifier.fillMaxWidth().height(TopRowHeight), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(TopRowHeight).clickable(onClick = onExit), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Thoát tìm kiếm", tint = iconColor)
+                Icon(
+                    Icons.AutoMirrored.Outlined.ArrowBack,
+                    contentDescription = stringResource(Res.string.emoji_search_exit),
+                    tint = iconColor,
+                )
             }
             Box(
                 Modifier.weight(1f).height(ControlSize.chipHeight).padding(end = Spacing.md)
@@ -102,7 +115,7 @@ internal fun EmojiSearchView(
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
-                    query.ifEmpty { "Tìm emoji (gõ không dấu cũng được)" },
+                    query.ifEmpty { stringResource(Res.string.emoji_search_hint) },
                     color = if (query.isEmpty()) textColor.copy(alpha = Alpha.PLACEHOLDER) else textColor,
                     fontSize = FontSize.xl,
                     maxLines = 1,
@@ -112,8 +125,8 @@ internal fun EmojiSearchView(
         }
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
             when {
-                query.isBlank() -> SearchHint("Gõ từ khóa, ví dụ: cười, tim, pizza", textColor)
-                results.isEmpty() -> SearchHint("Không thấy emoji nào", textColor)
+                query.isBlank() -> SearchHint(stringResource(Res.string.emoji_search_prompt), textColor)
+                results.isEmpty() -> SearchHint(stringResource(Res.string.emoji_search_none), textColor)
                 else -> LazyRow(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                     items(results) { e ->
                         Box(
@@ -133,14 +146,18 @@ internal fun EmojiSearchView(
                 if (middle) Box(Modifier.weight(HALF_KEY))
                 if (i == SearchRows.lastIndex) {
                     SearchKey(WIDE_KEY, theme.functionKeyColor, { query = query.dropLast(1) }) {
-                        Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
+                        Icon(
+                            Icons.AutoMirrored.Outlined.Backspace,
+                            contentDescription = stringResource(Res.string.common_backspace),
+                            tint = iconColor,
+                        )
                     }
                 }
             }
         }
         Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs)) {
-            SearchLabelKey("Xong", DONE_KEY, theme.functionKeyColor, textColor, onExit)
-            SearchLabelKey("dấu cách", SPACE_KEY, theme.keyColor, textColor) {
+            SearchLabelKey(stringResource(Res.string.common_done), DONE_KEY, theme.functionKeyColor, textColor, onExit)
+            SearchLabelKey(stringResource(Res.string.emoji_space_key), SPACE_KEY, theme.keyColor, textColor) {
                 if (query.isNotEmpty() && !query.endsWith(" ")) query += " "
             }
         }

@@ -67,6 +67,18 @@ import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.rainbow
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.setup_enable
+import keyboard.shared.generated.resources.setup_enable_desc
+import keyboard.shared.generated.resources.setup_enabled
+import keyboard.shared.generated.resources.setup_select_button
+import keyboard.shared.generated.resources.setup_select_desc
+import keyboard.shared.generated.resources.setup_select_title
+import keyboard.shared.generated.resources.setup_selected
+import keyboard.shared.generated.resources.setup_step_done
+import keyboard.shared.generated.resources.setup_subtitle
+import keyboard.shared.generated.resources.setup_title
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -92,10 +104,14 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
         Spacer(Modifier.height(Spacing.huge))
         Reveal(shown, 1) {
             Column {
-                Text("Gõ phím, phát sáng", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(Res.string.setup_title),
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.height(Spacing.sm))
                 Text(
-                    "Hai bước nhanh để bắt đầu dùng.",
+                    stringResource(Res.string.setup_subtitle),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -105,11 +121,11 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
         Reveal(shown, 2) {
             StepCard(
                 number = 1,
-                title = "Bật bàn phím",
-                description = "Cho phép ứng dụng làm bàn phím trong cài đặt hệ thống.",
+                title = stringResource(Res.string.setup_enable),
+                description = stringResource(Res.string.setup_enable_desc),
                 state = step1,
-                buttonLabel = "Bật bàn phím",
-                doneLabel = "Đã bật",
+                buttonLabel = stringResource(Res.string.setup_enable),
+                doneLabel = stringResource(Res.string.setup_enabled),
                 onClick = onOpenImeSettings,
             )
         }
@@ -117,11 +133,11 @@ fun SetupScreen(status: ImeStatus, onOpenImeSettings: () -> Unit, onPickIme: () 
         Reveal(shown, 3) {
             StepCard(
                 number = 2,
-                title = "Chọn làm bàn phím chính",
-                description = "Chọn bàn phím này trong danh sách để bắt đầu gõ.",
+                title = stringResource(Res.string.setup_select_title),
+                description = stringResource(Res.string.setup_select_desc),
                 state = step2,
-                buttonLabel = "Chọn bàn phím",
-                doneLabel = "Đã chọn",
+                buttonLabel = stringResource(Res.string.setup_select_button),
+                doneLabel = stringResource(Res.string.setup_selected),
                 onClick = onPickIme,
             )
         }
@@ -299,7 +315,11 @@ private fun StepBadge(number: Int, state: StepState) {
             label = "badge",
         ) { done ->
             if (done) {
-                Icon(Icons.Filled.Check, contentDescription = "Đã xong", tint = colors.onPrimary)
+                Icon(
+                    Icons.Filled.Check,
+                    contentDescription = stringResource(Res.string.setup_step_done),
+                    tint = colors.onPrimary,
+                )
             } else {
                 Text(
                     number.toString(),

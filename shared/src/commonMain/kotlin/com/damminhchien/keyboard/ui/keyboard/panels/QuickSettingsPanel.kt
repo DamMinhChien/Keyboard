@@ -32,8 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -49,6 +49,9 @@ import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.toolbar_quick_settings
+import org.jetbrains.compose.resources.stringResource
 
 /** Bảng cài đặt nhanh: lưới 4 cột, chạm ô để đổi cài đặt ngay trên bàn phím. */
 @Composable
@@ -60,7 +63,11 @@ fun QuickSettingsPanel(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().height(height)) {
-        PanelHeader(title = "Cài đặt nhanh", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
+        PanelHeader(
+            title = stringResource(Res.string.toolbar_quick_settings),
+            theme = theme,
+            onBack = { onAction(KeyAction.ClosePanel) },
+        )
         // Lưới 4 cột chia đều phần cao còn lại: mọi ô cùng kích thước, hàng nào cũng có khoảng thở.
         Column(
             Modifier.fillMaxWidth().weight(1f).padding(horizontal = 10.dp, vertical = Spacing.md),

@@ -38,6 +38,17 @@ import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.VoiceUiState
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_cancel
+import keyboard.shared.generated.resources.common_close
+import keyboard.shared.generated.resources.common_done
+import keyboard.shared.generated.resources.common_grant_permission
+import keyboard.shared.generated.resources.common_retry
+import keyboard.shared.generated.resources.voice_listening
+import keyboard.shared.generated.resources.voice_need_permission
+import keyboard.shared.generated.resources.voice_tap_mic
+import keyboard.shared.generated.resources.voice_title
+import org.jetbrains.compose.resources.stringResource
 
 /** Bảng nhập giọng nói; [languageLabel] là ngôn ngữ đang nghe, hiện trên tiêu đề. */
 @Composable
@@ -50,7 +61,11 @@ fun VoicePanel(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().height(height)) {
-        PanelHeader(title = "Giọng nói · $languageLabel", theme = theme, onBack = { onAction(KeyAction.CancelVoice) })
+        PanelHeader(
+            title = stringResource(Res.string.voice_title, languageLabel),
+            theme = theme,
+            onBack = { onAction(KeyAction.CancelVoice) },
+        )
         Column(
             Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -60,26 +75,36 @@ fun VoicePanel(
                 is VoiceUiState.Listening -> {
                     MicBubble(theme, level = state.level)
                     Spacer(Modifier.height(Spacing.lg))
-                    VoiceMessage(theme, state.partial.ifEmpty { "Đang nghe…" })
-                    VoiceButtons(theme, "Hủy" to KeyAction.CancelVoice, "Xong" to KeyAction.StopVoice, onAction = onAction)
+                    VoiceMessage(theme, state.partial.ifEmpty { stringResource(Res.string.voice_listening) })
+                    VoiceButtons(
+                        theme,
+                        stringResource(Res.string.common_cancel) to KeyAction.CancelVoice,
+                        stringResource(Res.string.common_done) to KeyAction.StopVoice,
+                        onAction = onAction,
+                    )
                 }
                 VoiceUiState.Idle -> {
                     MicBubble(theme, level = 0f, onClick = { onAction(KeyAction.StartVoice) })
                     Spacer(Modifier.height(Spacing.lg))
-                    VoiceMessage(theme, "Chạm micro để nói")
+                    VoiceMessage(theme, stringResource(Res.string.voice_tap_mic))
                 }
                 VoiceUiState.NeedsPermission -> {
-                    VoiceMessage(theme, "Cần quyền micro để nhập bằng giọng nói.")
+                    VoiceMessage(theme, stringResource(Res.string.voice_need_permission))
                     VoiceButtons(
                         theme,
-                        "Cấp quyền" to KeyAction.RequestMicPermission,
-                        "Đóng" to KeyAction.CancelVoice,
+                        stringResource(Res.string.common_grant_permission) to KeyAction.RequestMicPermission,
+                        stringResource(Res.string.common_close) to KeyAction.CancelVoice,
                         onAction = onAction,
                     )
                 }
                 is VoiceUiState.Error -> {
                     VoiceMessage(theme, state.message)
-                    VoiceButtons(theme, "Thử lại" to KeyAction.StartVoice, "Đóng" to KeyAction.CancelVoice, onAction = onAction)
+                    VoiceButtons(
+                        theme,
+                        stringResource(Res.string.common_retry) to KeyAction.StartVoice,
+                        stringResource(Res.string.common_close) to KeyAction.CancelVoice,
+                        onAction = onAction,
+                    )
                 }
             }
         }

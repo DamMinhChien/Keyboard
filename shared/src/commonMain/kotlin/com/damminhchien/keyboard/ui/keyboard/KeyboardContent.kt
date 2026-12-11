@@ -1,6 +1,5 @@
 package com.damminhchien.keyboard.ui.keyboard
 
-import com.damminhchien.keyboard.font.KeyFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -47,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.keyboard.Key
 import com.damminhchien.keyboard.keyboard.KeyboardPage
 import com.damminhchien.keyboard.keyboard.Layouts
@@ -64,6 +64,12 @@ import com.damminhchien.keyboard.ui.keyboard.panels.EmojiPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.QuickSettingsPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.kb_enter_search
+import keyboard.shared.generated.resources.kb_enter_send
+import keyboard.shared.generated.resources.kb_exit_one_handed
+import keyboard.shared.generated.resources.kb_swap_side
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Toàn bộ giao diện bàn phím: thanh công cụ, thân phím hoặc một bảng (emoji, bảng tạm...).
@@ -189,10 +195,10 @@ private fun OneHandedFrame(
 @Composable
 private fun OneHandedSide(modifier: Modifier, theme: KeyboardTheme, onAction: (KeyAction) -> Unit) {
     Column(modifier.fillMaxHeight()) {
-        SideIconButton(theme, Icons.Outlined.SwapHoriz, "Đổi bên") {
+        SideIconButton(theme, Icons.Outlined.SwapHoriz, stringResource(Res.string.kb_swap_side)) {
             onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = swappedOneHanded(it.oneHandedMode)) })
         }
-        SideIconButton(theme, Icons.Outlined.OpenInFull, "Thoát chế độ một tay") {
+        SideIconButton(theme, Icons.Outlined.OpenInFull, stringResource(Res.string.kb_exit_one_handed)) {
             onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = OneHandedMode.OFF) })
         }
     }
@@ -392,6 +398,7 @@ private data class KeySpec(
     val underline: Boolean = false,
 )
 
+@Composable
 private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
     val state = ui.keyboardState
     val settings = ui.settings
@@ -436,7 +443,9 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
         Key.Enter -> {
             val d = enterDisplay(ui.enterKind)
             KeySpec(
-                label = d.text ?: if (d.icon == EnterIcon.SEARCH) "Tìm kiếm" else "Gửi",
+                label = d.text ?: stringResource(
+                    if (d.icon == EnterIcon.SEARCH) Res.string.kb_enter_search else Res.string.kb_enter_send,
+                ),
                 action = KeyAction.Enter, weight = 1.5f, function = true,
                 fontSize = if ((d.text?.length ?: 0) > 1) 16 else 22,
                 icon = d.icon,

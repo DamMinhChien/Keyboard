@@ -53,11 +53,38 @@ import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.Palette
 import com.damminhchien.keyboard.ui.Spacing
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_cancel
+import keyboard.shared.generated.resources.common_close
+import keyboard.shared.generated.resources.editor_background
+import keyboard.shared.generated.resources.editor_background_2
+import keyboard.shared.generated.resources.editor_brightness
+import keyboard.shared.generated.resources.editor_change_image
+import keyboard.shared.generated.resources.editor_color
+import keyboard.shared.generated.resources.editor_delete_theme
+import keyboard.shared.generated.resources.editor_hue
+import keyboard.shared.generated.resources.editor_image
+import keyboard.shared.generated.resources.editor_image_dim
+import keyboard.shared.generated.resources.editor_image_required
+import keyboard.shared.generated.resources.editor_key_opacity
+import keyboard.shared.generated.resources.editor_key_text
+import keyboard.shared.generated.resources.editor_keys
+import keyboard.shared.generated.resources.editor_pick_image
+import keyboard.shared.generated.resources.editor_saturation
+import keyboard.shared.generated.resources.editor_save
+import keyboard.shared.generated.resources.editor_solid
+import keyboard.shared.generated.resources.editor_title
+import keyboard.shared.generated.resources.theme_gradient
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /** Phần của theme đang được chỉnh màu. */
-private enum class ColorTarget(val label: String) {
-    BACKGROUND("Nền"), BACKGROUND_2("Nền 2"), KEY("Phím"), TEXT("Chữ phím"),
+private enum class ColorTarget(val label: StringResource) {
+    BACKGROUND(Res.string.editor_background),
+    BACKGROUND_2(Res.string.editor_background_2),
+    KEY(Res.string.editor_keys),
+    TEXT(Res.string.editor_key_text),
 }
 
 /** Màn tạo hoặc sửa theme tự tạo: xem trước ngay, chọn nền (màu, chuyển màu, ảnh), màu phím và chữ. */
@@ -91,10 +118,12 @@ internal fun CustomThemeEditor(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Theme của tôi", style = MaterialTheme.typography.headlineSmall,
+                        stringResource(Res.string.editor_title), style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
                     )
-                    IconButton(onClick = onDismiss) { Icon(Icons.Filled.Close, contentDescription = "Đóng") }
+                    IconButton(
+                        onClick = onDismiss,
+                    ) { Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.common_close)) }
                 }
                 Box(
                     Modifier.padding(horizontal = Spacing.xxl, vertical = Spacing.lg)
@@ -103,12 +132,12 @@ internal fun CustomThemeEditor(
                     ThemePreview(draft.toTheme())
                 }
 
-                Section("Nền")
+                Section(stringResource(Res.string.editor_background))
                 ChipsRow {
                     listOf(
-                        CustomBackground.SOLID to "Màu đơn",
-                        CustomBackground.GRADIENT to "Chuyển màu",
-                        CustomBackground.IMAGE to "Ảnh",
+                        CustomBackground.SOLID to stringResource(Res.string.editor_solid),
+                        CustomBackground.GRADIENT to stringResource(Res.string.theme_gradient),
+                        CustomBackground.IMAGE to stringResource(Res.string.editor_image),
                     ).forEach { (mode, label) ->
                         FilterChip(
                             selected = draft.background == mode,
@@ -128,23 +157,42 @@ internal fun CustomThemeEditor(
                     ) {
                         OutlinedButton(onClick = {
                             actions.pickBackgroundImage { name -> if (name != null) draft = draft.copy(imageName = name) }
-                        }) { Text(if (draft.imageName == null) "Chọn ảnh" else "Đổi ảnh") }
+                        }) {
+                            Text(
+                                stringResource(
+                                    if (draft.imageName == null) {
+                                        Res.string.editor_pick_image
+                                    } else {
+                                        Res.string.editor_change_image
+                                    },
+                                ),
+                            )
+                        }
                         if (needsImage) {
-                            Text("Hãy chọn một ảnh", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                stringResource(Res.string.editor_image_required),
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
                         }
                     }
-                    LabeledSlider("Làm tối ảnh", "${draft.imageDim}%", draft.imageDim.toFloat(), 0f..MAX_IMAGE_DIM.toFloat()) {
+                    LabeledSlider(
+                        stringResource(Res.string.editor_image_dim),
+                        "${draft.imageDim}%",
+                        draft.imageDim.toFloat(),
+                        0f..MAX_IMAGE_DIM.toFloat(),
+                    ) {
                         draft = draft.copy(imageDim = it.roundToInt())
                     }
                 }
 
-                Section("Màu")
+                Section(stringResource(Res.string.editor_color))
                 ChipsRow {
                     ColorTarget.entries.filter { !it.hiddenIn(draft.background) }.forEach { t ->
                         FilterChip(
                             selected = target == t,
                             onClick = { select(t) },
-                            label = { Text(t.label) },
+                            label = { Text(stringResource(t.label)) },
                             leadingIcon = { ColorDot(draft.colorOf(t), 18) },
                         )
                     }
@@ -161,13 +209,29 @@ internal fun CustomThemeEditor(
                         }
                     }
                 }
-                LabeledSlider("Sắc màu", "", hsv.first, 0f..359f) { hsv = Triple(it, hsv.second, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
-                LabeledSlider("Độ đậm", "", hsv.second, 0f..1f) { hsv = Triple(hsv.first, it, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
-                LabeledSlider("Độ sáng", "", hsv.third, 0f..1f) { hsv = Triple(hsv.first, hsv.second, it); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
-
-                Section("Phím")
                 LabeledSlider(
-                    "Độ đặc của phím", "${draft.keyOpacity}%", draft.keyOpacity.toFloat(), MIN_KEY_OPACITY.toFloat()..100f,
+                    stringResource(Res.string.editor_hue),
+                    "",
+                    hsv.first,
+                    0f..359f,
+                ) { hsv = Triple(it, hsv.second, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
+                LabeledSlider(
+                    stringResource(Res.string.editor_saturation),
+                    "",
+                    hsv.second,
+                    0f..1f,
+                ) { hsv = Triple(hsv.first, it, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
+                LabeledSlider(
+                    stringResource(Res.string.editor_brightness),
+                    "",
+                    hsv.third,
+                    0f..1f,
+                ) { hsv = Triple(hsv.first, hsv.second, it); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }
+
+                Section(stringResource(Res.string.editor_keys))
+                LabeledSlider(
+                    stringResource(Res.string.editor_key_opacity),
+                    "${draft.keyOpacity}%", draft.keyOpacity.toFloat(), MIN_KEY_OPACITY.toFloat()..100f,
                 ) { draft = draft.copy(keyOpacity = it.roundToInt()) }
 
                 Row(
@@ -176,11 +240,19 @@ internal fun CustomThemeEditor(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (onDelete != null) {
-                        TextButton(onClick = onDelete) { Text("Xóa theme", color = MaterialTheme.colorScheme.error) }
+                        TextButton(onClick = onDelete) {
+                            Text(
+                                stringResource(Res.string.editor_delete_theme),
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
                     }
                     Box(Modifier.weight(1f))
-                    TextButton(onClick = onDismiss) { Text("Hủy") }
-                    Button(onClick = { onSave(draft) }, enabled = !needsImage) { Text("Lưu và dùng") }
+                    TextButton(onClick = onDismiss) { Text(stringResource(Res.string.common_cancel)) }
+                    Button(
+                        onClick = { onSave(draft) },
+                        enabled = !needsImage,
+                    ) { Text(stringResource(Res.string.editor_save)) }
                 }
             }
         }

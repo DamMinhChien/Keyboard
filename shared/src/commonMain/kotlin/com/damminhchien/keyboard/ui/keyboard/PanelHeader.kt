@@ -23,6 +23,9 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.ui.FontSize
 import com.damminhchien.keyboard.ui.Spacing
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_back
+import org.jetbrains.compose.resources.stringResource
 
 /** Chiều cao hàng trên cùng (thanh công cụ, gợi ý, tiêu đề bảng). */
 val TopRowHeight: Dp = 40.dp
@@ -45,7 +48,11 @@ fun PanelHeader(
             Modifier.align(Alignment.CenterStart).size(TopRowHeight).clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = Color(theme.toolbarIconColor))
+            Icon(
+                Icons.AutoMirrored.Outlined.ArrowBack,
+                contentDescription = stringResource(Res.string.common_back),
+                tint = Color(theme.toolbarIconColor),
+            )
         }
         Text(
             title,

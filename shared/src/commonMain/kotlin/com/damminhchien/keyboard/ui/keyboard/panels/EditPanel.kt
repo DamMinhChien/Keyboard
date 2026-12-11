@@ -45,9 +45,17 @@ import com.damminhchien.keyboard.ui.keyboard.EditCommand
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.edit_copy
+import keyboard.shared.generated.resources.edit_cut
+import keyboard.shared.generated.resources.edit_paste
+import keyboard.shared.generated.resources.edit_select
+import keyboard.shared.generated.resources.edit_select_all
+import keyboard.shared.generated.resources.edit_title
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Bảng sửa văn bản: mũi tên, chọn, chọn tất cả, sao chép, cắt, dán, đầu/cuối dòng, xóa.
@@ -63,30 +71,65 @@ fun EditPanel(
 ) {
     val selectBackground = if (selecting) theme.accentColor().copy(alpha = Alpha.GLOW) else Color(theme.keyColor)
     Column(modifier.fillMaxWidth().height(height)) {
-        PanelHeader(title = "Sửa văn bản", theme = theme, onBack = { onAction(KeyAction.ClosePanel) })
+        PanelHeader(
+            title = stringResource(Res.string.edit_title),
+            theme = theme,
+            onBack = { onAction(KeyAction.ClosePanel) },
+        )
         Row(Modifier.fillMaxWidth().weight(3f).padding(horizontal = Spacing.xxs)) {
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.LEFT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft)
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.UP, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowUp)
-                EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.SELECT, onAction, label = "CHỌN", background = selectBackground)
+                EditPanelCell(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    theme,
+                    EditCommand.SELECT,
+                    onAction,
+                    label = stringResource(Res.string.edit_select).uppercase(),
+                    background = selectBackground,
+                )
                 EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.DOWN, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowDown)
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.RIGHT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowRight)
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
-                EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.SELECT_ALL, onAction, label = "CHỌN TẤT CẢ")
-                EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.COPY, onAction, label = "SAO CHÉP")
-                EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.PASTE, onAction, label = "DÁN")
+                EditPanelCell(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    theme,
+                    EditCommand.SELECT_ALL,
+                    onAction,
+                    label = stringResource(Res.string.edit_select_all).uppercase(),
+                )
+                EditPanelCell(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    theme,
+                    EditCommand.COPY,
+                    onAction,
+                    label = stringResource(Res.string.edit_copy).uppercase(),
+                )
+                EditPanelCell(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    theme,
+                    EditCommand.PASTE,
+                    onAction,
+                    label = stringResource(Res.string.edit_paste).uppercase(),
+                )
             }
         }
         // Hàng dưới cao khoảng một phím.
         Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs, vertical = 0.dp)) {
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.HOME, onAction, icon = Icons.Outlined.FirstPage)
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.END, onAction, icon = Icons.Outlined.LastPage)
-            EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.CUT, onAction, label = "CẮT")
+            EditPanelCell(
+                Modifier.weight(1f).fillMaxHeight(),
+                theme,
+                EditCommand.CUT,
+                onAction,
+                label = stringResource(Res.string.edit_cut).uppercase(),
+            )
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.BACKSPACE, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.Backspace)
         }
     }

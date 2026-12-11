@@ -2,10 +2,6 @@ package com.damminhchien.keyboard.ui.app
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,35 +10,36 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.foundation.layout.aspectRatio
-import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
-import com.damminhchien.keyboard.theme.CustomTheme
-import com.damminhchien.keyboard.theme.toTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,9 +54,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.settings.KeyboardSettings
+import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
+import com.damminhchien.keyboard.theme.CustomTheme
 import com.damminhchien.keyboard.theme.KeyboardTheme
 import com.damminhchien.keyboard.theme.ThemeCategory
 import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.theme.toTheme
 import com.damminhchien.keyboard.ui.Alpha
 import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.ControlSize
@@ -67,17 +67,31 @@ import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
-import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
+import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.filter_all
+import keyboard.shared.generated.resources.filter_hot
+import keyboard.shared.generated.resources.filter_led
+import keyboard.shared.generated.resources.filter_mechanical
+import keyboard.shared.generated.resources.filter_recent
+import keyboard.shared.generated.resources.home_create_theme
+import keyboard.shared.generated.resources.home_edit_my_theme
+import keyboard.shared.generated.resources.home_recent_empty
+import keyboard.shared.generated.resources.home_theme_selected
+import keyboard.shared.generated.resources.nav_themes
+import keyboard.shared.generated.resources.theme_gradient
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /** Mục lọc theme: "Tất cả", "Gần đây" và từng nhóm; [category] null là mục đặc biệt. */
-private enum class ThemeFilter(val label: String, val category: ThemeCategory?) {
-    ALL("Tất cả", null),
-    RECENT("Gần đây", null),
-    HOT("Nổi bật", ThemeCategory.HOT),
-    LED("LED", ThemeCategory.LED),
-    MECHANICAL("Cơ học", ThemeCategory.MECHANICAL),
-    GRADIENT("Chuyển màu", ThemeCategory.GRADIENT),
+private enum class ThemeFilter(val label: StringResource, val category: ThemeCategory?) {
+    ALL(Res.string.filter_all, null),
+    RECENT(Res.string.filter_recent, null),
+    HOT(Res.string.filter_hot, ThemeCategory.HOT),
+    LED(Res.string.filter_led, ThemeCategory.LED),
+    MECHANICAL(Res.string.filter_mechanical, ThemeCategory.MECHANICAL),
+    GRADIENT(Res.string.theme_gradient, ThemeCategory.GRADIENT),
 }
 
 // Kích thước tự nhiên của bàn phím để vẽ thumbnail rồi thu nhỏ.
@@ -106,7 +120,7 @@ fun HomeScreen(
     val custom = remember(customTheme) { customTheme?.toTheme() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.padding(start = Spacing.xxl, end = Spacing.xxl, top = Spacing.md, bottom = Spacing.xl)) {
-            ScreenTitle("Giao diện")
+            ScreenTitle(stringResource(Res.string.nav_themes))
         }
         TypingTestField(Modifier.padding(bottom = Spacing.xl))
         LazyRow(
@@ -114,7 +128,7 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(Spacing.xxxl),
         ) {
             items(ThemeFilter.entries) { f ->
-                CategoryTab(f.label, f == filter) { filter = f }
+                CategoryTab(stringResource(f.label), f == filter) { filter = f }
             }
         }
         LazyVerticalGrid(
@@ -141,7 +155,7 @@ fun HomeScreen(
             if (shown.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Text(
-                        "Chưa có theme nào. Chọn một theme, nó sẽ hiện ở đây.",
+                        stringResource(Res.string.home_recent_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = Spacing.xxxl),
@@ -167,7 +181,8 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
     } else {
         BorderStroke(BorderWidth.thin, colors.outlineVariant)
     }
-    val description = if (selected) "${theme.name}, đang dùng" else theme.name
+    val editDescription = stringResource(Res.string.home_edit_my_theme)
+    val description = if (selected) stringResource(Res.string.home_theme_selected, theme.name) else theme.name
     Column(
         Modifier
             .clip(shape)
@@ -185,7 +200,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
                     Modifier.align(Alignment.TopStart).padding(Spacing.lg).size(ControlSize.badgeLarge)
                         .clip(CircleShape).background(colors.surface.copy(alpha = Alpha.EMPHASIS))
                         .clickable(role = Role.Button, onClick = onEdit)
-                        .semantics { contentDescription = "Sửa theme của tôi" },
+                        .semantics { contentDescription = editDescription },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -293,7 +308,7 @@ private fun CreateThemeCard(onClick: () -> Unit) {
             )
         }
         Text(
-            "Tạo theme riêng",
+            stringResource(Res.string.home_create_theme),
             style = MaterialTheme.typography.titleMedium,
             color = colors.primary,
             modifier = Modifier.padding(start = Spacing.xs, top = Spacing.md),

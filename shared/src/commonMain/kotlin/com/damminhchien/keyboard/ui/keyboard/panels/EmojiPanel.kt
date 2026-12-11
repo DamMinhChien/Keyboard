@@ -55,6 +55,17 @@ import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.TopRowHeight
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_back
+import keyboard.shared.generated.resources.common_backspace
+import keyboard.shared.generated.resources.common_delete
+import keyboard.shared.generated.resources.common_done
+import keyboard.shared.generated.resources.emoji_recent_empty
+import keyboard.shared.generated.resources.emoji_search
+import keyboard.shared.generated.resources.emoji_stickers
+import keyboard.shared.generated.resources.emoji_tap_delete
+import keyboard.shared.generated.resources.emoji_tap_send
+import org.jetbrains.compose.resources.stringResource
 
 /** Ký tự đại diện cho tab (RECENT dùng biểu tượng đồng hồ nên không có ở đây). */
 private fun EmojiCategory.tabGlyph(): String = when (this) {
@@ -122,7 +133,7 @@ fun EmojiPanel(
                 StickerGrid(theme, stickers, stickerTab, notice)
             } else if (items.isEmpty()) {
                 Text(
-                    "Emoji bạn dùng gần đây sẽ hiện ở đây",
+                    stringResource(Res.string.emoji_recent_empty),
                     color = textColor.copy(alpha = Alpha.DIM_TEXT),
                     fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
@@ -154,10 +165,14 @@ private fun EmojiTopRow(
             Modifier.size(TopRowHeight).clickable { onAction(KeyAction.ClosePanel) },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = iconColor)
+            Icon(
+                Icons.AutoMirrored.Outlined.ArrowBack,
+                contentDescription = stringResource(Res.string.common_back),
+                tint = iconColor,
+            )
         }
         Box(Modifier.size(TopRowHeight).clickable(onClick = onSearch), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Search, contentDescription = "Tìm emoji", tint = iconColor)
+            Icon(Icons.Outlined.Search, contentDescription = stringResource(Res.string.emoji_search), tint = iconColor)
         }
         if (showStickerTab) StickerTabButton(stickerMode, theme, onStickers)
         Row(
@@ -214,7 +229,11 @@ private fun EmojiBottomRow(theme: KeyboardTheme, textColor: Color, iconColor: Co
         }
         Box(Modifier.weight(1f))
         BottomKey(theme, { onAction(KeyAction.Backspace) }, Modifier.padding(end = Spacing.sm)) {
-            Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Xóa lùi", tint = iconColor)
+            Icon(
+                Icons.AutoMirrored.Outlined.Backspace,
+                contentDescription = stringResource(Res.string.common_backspace),
+                tint = iconColor,
+            )
         }
     }
 }
@@ -281,7 +300,7 @@ private fun StickerTabButton(active: Boolean, theme: KeyboardTheme, onClick: () 
     ) {
         Icon(
             Icons.Outlined.Image,
-            contentDescription = "Sticker và GIF của tôi",
+            contentDescription = stringResource(Res.string.emoji_stickers),
             tint = if (active) accent else Color(theme.toolbarIconColor),
             modifier = Modifier.size(IconSize.lg),
         )
@@ -302,7 +321,7 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                notice ?: if (deleting) "Chạm ảnh để xóa" else "Chạm ảnh để gửi",
+                notice ?: stringResource(if (deleting) Res.string.emoji_tap_delete else Res.string.emoji_tap_send),
                 color = textColor.copy(alpha = Alpha.DIM_TEXT),
                 fontSize = FontSize.md,
                 maxLines = 1,
@@ -311,7 +330,7 @@ private fun StickerGrid(theme: KeyboardTheme, names: List<String>, tab: StickerT
             )
             if (names.isNotEmpty()) {
                 Text(
-                    if (deleting) "Xong" else "Xóa",
+                    if (deleting) stringResource(Res.string.common_done) else stringResource(Res.string.common_delete),
                     color = if (deleting) theme.accentColor() else textColor,
                     fontSize = FontSize.lg,
                     modifier = Modifier.clickable { deleting = !deleting }

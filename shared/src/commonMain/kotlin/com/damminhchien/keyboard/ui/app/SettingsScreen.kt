@@ -1,11 +1,19 @@
 package com.damminhchien.keyboard.ui.app
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AlternateEmail
@@ -15,6 +23,7 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.Gesture
 import androidx.compose.material.icons.outlined.Height
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Mic
@@ -23,34 +32,23 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Tag
-import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.material.icons.outlined.Tag
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material.icons.outlined.UnfoldMore
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.UnfoldMore
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.ZoomIn
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -63,6 +61,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.ime.InputMode
@@ -82,26 +82,84 @@ import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.update.ReleaseInfo
 import com.damminhchien.keyboard.update.UpdateResult
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.about_1
+import keyboard.shared.generated.resources.about_2
+import keyboard.shared.generated.resources.about_3
+import keyboard.shared.generated.resources.about_4
+import keyboard.shared.generated.resources.clipboard_title
+import keyboard.shared.generated.resources.common_close
+import keyboard.shared.generated.resources.common_grant_permission
+import keyboard.shared.generated.resources.nav_settings
+import keyboard.shared.generated.resources.one_handed
+import keyboard.shared.generated.resources.privacy_1
+import keyboard.shared.generated.resources.privacy_2
+import keyboard.shared.generated.resources.privacy_3
+import keyboard.shared.generated.resources.privacy_4
+import keyboard.shared.generated.resources.settings_about
+import keyboard.shared.generated.resources.settings_auto_capitalize
+import keyboard.shared.generated.resources.settings_auto_check
+import keyboard.shared.generated.resources.settings_check_failed
+import keyboard.shared.generated.resources.settings_check_update
+import keyboard.shared.generated.resources.settings_checking
+import keyboard.shared.generated.resources.settings_clip_history
+import keyboard.shared.generated.resources.settings_clip_images
+import keyboard.shared.generated.resources.settings_double_space
+import keyboard.shared.generated.resources.settings_granted
+import keyboard.shared.generated.resources.settings_height
+import keyboard.shared.generated.resources.settings_hold_time
+import keyboard.shared.generated.resources.settings_keep_foreign
+import keyboard.shared.generated.resources.settings_key_preview
+import keyboard.shared.generated.resources.settings_languages
+import keyboard.shared.generated.resources.settings_layout
+import keyboard.shared.generated.resources.settings_left
+import keyboard.shared.generated.resources.settings_long_press_hint_hold
+import keyboard.shared.generated.resources.settings_long_press_hint_release
+import keyboard.shared.generated.resources.settings_long_press_release
+import keyboard.shared.generated.resources.settings_mic_permission
+import keyboard.shared.generated.resources.settings_ms
+import keyboard.shared.generated.resources.settings_number_row
+import keyboard.shared.generated.resources.settings_off
+import keyboard.shared.generated.resources.settings_pinned_hint
+import keyboard.shared.generated.resources.settings_privacy_policy
+import keyboard.shared.generated.resources.settings_privacy_title
+import keyboard.shared.generated.resources.settings_retention
+import keyboard.shared.generated.resources.settings_right
+import keyboard.shared.generated.resources.settings_section_input
+import keyboard.shared.generated.resources.settings_section_keyboard
+import keyboard.shared.generated.resources.settings_section_smart
+import keyboard.shared.generated.resources.settings_section_support
+import keyboard.shared.generated.resources.settings_section_update
+import keyboard.shared.generated.resources.settings_show_toolbar
+import keyboard.shared.generated.resources.settings_sound
+import keyboard.shared.generated.resources.settings_special_keys
+import keyboard.shared.generated.resources.settings_up_to_date
+import keyboard.shared.generated.resources.settings_version
+import keyboard.shared.generated.resources.settings_vibrate
+import keyboard.shared.generated.resources.settings_vietnamese
+import keyboard.shared.generated.resources.settings_vietnamese_method
+import keyboard.shared.generated.resources.voice
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /** Hàm sửa cài đặt: nhận bản biến đổi, lưu kết quả. */
 private typealias SettingsChange = ((KeyboardSettings) -> KeyboardSettings) -> Unit
 
-private val PRIVACY_TEXT = listOf(
-    "1. Không thu thập, không lưu, không gửi nội dung bạn gõ.",
-    "2. Bàn phím không dùng mạng. Màn hình ứng dụng chỉ hỏi GitHub xem có bản mới không " +
-        "(không gửi dữ liệu cá nhân), bạn có thể tắt ở mục Cập nhật.",
-    "3. Bảng tạm chỉ lưu trên máy và được mã hóa; mục chưa ghim tự xóa theo thời gian bạn chọn.",
-    "4. Nhập giọng nói do dịch vụ của hệ thống xử lý, âm thanh có thể được gửi tới nhà cung cấp dịch vụ đó.",
+@Composable
+private fun privacyText(): String = listOf(
+    stringResource(Res.string.privacy_1),
+    stringResource(Res.string.privacy_2),
+    stringResource(Res.string.privacy_3),
+    stringResource(Res.string.privacy_4),
 ).joinToString("\n")
 
-private val ABOUT_TEXT = listOf(
-    "Bàn phím Android gõ tiếng Việt Telex/VNI và tiếng Anh, có giao diện LED, phông chữ, emoji, " +
-        "sticker, bảng tạm mã hóa và gõ vuốt. Chạy ngoại tuyến, không thu thập nội dung bạn gõ.",
-    "Tác giả: Đàm Minh Chiến",
-    "Giấy phép: MIT, tự do sử dụng, sửa và phát hành lại.",
-    "Bộ gõ tiếng Việt dựa trên VietIME (tenextractor, MIT).",
+@Composable
+private fun aboutText(): String = listOf(
+    stringResource(Res.string.about_1),
+    stringResource(Res.string.about_2),
+    stringResource(Res.string.about_3),
+    stringResource(Res.string.about_4),
 ).joinToString("\n\n")
 
 /** Bước 5% của thanh trượt chiều cao: 70..130 có 11 điểm dừng ở giữa. */
@@ -118,7 +176,10 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
         Modifier.fillMaxSize().background(pageColor).statusBarsPadding()
             .verticalScroll(rememberScrollState()).padding(top = Spacing.md, bottom = Spacing.xxxl),
     ) {
-        ScreenTitle("Cài đặt", Modifier.padding(horizontal = Spacing.xxl, vertical = Spacing.xs))
+        ScreenTitle(
+            stringResource(Res.string.nav_settings),
+            Modifier.padding(horizontal = Spacing.xxl, vertical = Spacing.xs),
+        )
         TypingTestField()
         KeyboardSection(settings, onChange)
         InputSection(settings, onChange)
@@ -132,22 +193,49 @@ fun SettingsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> 
 
 @Composable
 private fun KeyboardSection(settings: KeyboardSettings, onChange: SettingsChange) {
-    SettingsCard("BÀN PHÍM") {
+    SettingsCard(stringResource(Res.string.settings_section_keyboard).uppercase()) {
         item {
             ChoiceRow(
                 Icons.Outlined.Dashboard,
-                "Bố cục bàn phím",
+                stringResource(Res.string.settings_layout),
                 KeyboardLayoutType.entries.map { it to it.label },
                 settings.layout,
             ) { layout -> onChange { it.copy(layout = layout) } }
         }
-        item { SwitchRow(Icons.Outlined.Tag, "Hiển thị hàng phím số", settings.showNumberRow) { v -> onChange { it.copy(showNumberRow = v) } } }
-        item { SwitchRow(Icons.Outlined.AlternateEmail, "Hiển thị phím ký tự đặc biệt", settings.showSpecialKeys) { v -> onChange { it.copy(showSpecialKeys = v) } } }
-        item { SwitchRow(Icons.Outlined.Tune, "Hiển thị thanh công cụ", settings.showToolbar) { v -> onChange { it.copy(showToolbar = v) } } }
+        item {
+            SwitchRow(
+                Icons.Outlined.Tag,
+                stringResource(Res.string.settings_number_row),
+                settings.showNumberRow,
+            ) { v -> onChange { it.copy(showNumberRow = v) } }
+        }
+        item {
+            SwitchRow(
+                Icons.Outlined.AlternateEmail,
+                stringResource(Res.string.settings_special_keys),
+                settings.showSpecialKeys,
+            ) { v -> onChange { it.copy(showSpecialKeys = v) } }
+        }
+        item {
+            SwitchRow(
+                Icons.Outlined.Tune,
+                stringResource(Res.string.settings_show_toolbar),
+                settings.showToolbar,
+            ) { v -> onChange { it.copy(showToolbar = v) } }
+        }
         item { HeightSlider(settings.keyboardHeightPercent) { percent -> onChange { it.copy(keyboardHeightPercent = percent) } } }
         item {
-            val modes = listOf(OneHandedMode.OFF to "Tắt", OneHandedMode.LEFT to "Trái", OneHandedMode.RIGHT to "Phải")
-            ChoiceRow(Icons.Outlined.PanTool, "Chế độ một tay", modes, settings.oneHandedMode) { mode ->
+            val modes = listOf(
+                OneHandedMode.OFF to stringResource(Res.string.settings_off),
+                OneHandedMode.LEFT to stringResource(Res.string.settings_left),
+                OneHandedMode.RIGHT to stringResource(Res.string.settings_right),
+            )
+            ChoiceRow(
+                Icons.Outlined.PanTool,
+                stringResource(Res.string.one_handed),
+                modes,
+                settings.oneHandedMode,
+            ) { mode ->
                 onChange { it.copy(oneHandedMode = mode) }
             }
         }
@@ -156,13 +244,17 @@ private fun KeyboardSection(settings: KeyboardSettings, onChange: SettingsChange
 
 @Composable
 private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
-    SettingsCard("PHƯƠNG PHÁP NHẬP") {
+    SettingsCard(stringResource(Res.string.settings_section_input).uppercase()) {
         item {
             val onlyVietnamese = settings.vietnameseEnabled && !settings.englishEnabled
             val onlyEnglish = settings.englishEnabled && !settings.vietnameseEnabled
-            BlockRow(Icons.Outlined.Language, "Ngôn ngữ bàn phím") {
+            BlockRow(Icons.Outlined.Language, stringResource(Res.string.settings_languages)) {
                 // Ô của ngôn ngữ duy nhất còn bật bị khóa để luôn có ít nhất một ngôn ngữ.
-                CheckboxRow("Tiếng Việt", settings.vietnameseEnabled, enabled = !onlyVietnamese) { v ->
+                CheckboxRow(
+                    stringResource(Res.string.settings_vietnamese),
+                    settings.vietnameseEnabled,
+                    enabled = !onlyVietnamese,
+                ) { v ->
                     onChange { it.withLanguagesEnabled(vietnamese = v, english = it.englishEnabled) }
                 }
                 CheckboxRow("English (US)", settings.englishEnabled, enabled = !onlyEnglish) { v ->
@@ -173,7 +265,7 @@ private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
         item {
             ChoiceRow(
                 Icons.Outlined.Keyboard,
-                "Kiểu gõ Tiếng Việt",
+                stringResource(Res.string.settings_vietnamese_method),
                 listOf(InputMode.TELEX to "Telex", InputMode.VNI to "VNI"),
                 settings.vietnameseMethod,
             ) { method -> onChange { it.withVietnameseMethod(method) } }
@@ -181,65 +273,119 @@ private fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) {
         item {
             SwitchRow(
                 Icons.Outlined.Keyboard,
-                "Giữ nguyên từ không phải tiếng Việt",
+                stringResource(Res.string.settings_keep_foreign),
                 settings.vietnameseSpellCheck,
             ) { v -> onChange { it.copy(vietnameseSpellCheck = v) } }
         }
-        item { SwitchRow(Icons.Outlined.Notifications, "Âm thanh khi nhấn phím", settings.soundOn) { v -> onChange { it.copy(soundOn = v) } } }
-        item { SwitchRow(Icons.Outlined.Vibration, "Rung khi gõ phím", settings.vibrateOn) { v -> onChange { it.copy(vibrateOn = v) } } }
-        item { SwitchRow(Icons.Outlined.MoreHoriz, "Đúp phím cách chèn dấu chấm", settings.doubleSpacePeriod) { v -> onChange { it.copy(doubleSpacePeriod = v) } } }
+        item {
+            SwitchRow(
+                Icons.Outlined.Notifications,
+                stringResource(Res.string.settings_sound),
+                settings.soundOn,
+            ) { v -> onChange { it.copy(soundOn = v) } }
+        }
+        item {
+            SwitchRow(
+                Icons.Outlined.Vibration,
+                stringResource(Res.string.settings_vibrate),
+                settings.vibrateOn,
+            ) { v -> onChange { it.copy(vibrateOn = v) } }
+        }
+        item {
+            SwitchRow(
+                Icons.Outlined.MoreHoriz,
+                stringResource(Res.string.settings_double_space),
+                settings.doubleSpacePeriod,
+            ) { v -> onChange { it.copy(doubleSpacePeriod = v) } }
+        }
         item { LongPressSlider(settings.longPressMillis) { ms -> onChange { it.copy(longPressMillis = ms) } } }
-        item { SwitchRow(Icons.Outlined.TouchApp, "Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -> onChange { it.copy(longPressOnRelease = v) } } }
+        item {
+            SwitchRow(
+                Icons.Outlined.TouchApp,
+                stringResource(Res.string.settings_long_press_release),
+                settings.longPressOnRelease,
+            ) { v -> onChange { it.copy(longPressOnRelease = v) } }
+        }
     }
     CardHint(
-        if (settings.longPressOnRelease) "Giữ phím tới khi bong bóng đổi ký tự rồi thả tay thì ký tự đó mới được gõ (kể cả mở bảng emoji ở dấu phẩy)."
-        else "Giữ phím đủ lâu là ký tự phụ hoặc bảng emoji hiện ngay, không cần thả tay.",
+        if (settings.longPressOnRelease) {
+            stringResource(Res.string.settings_long_press_hint_release)
+        } else {
+            stringResource(Res.string.settings_long_press_hint_hold)
+        },
     )
 }
 
 @Composable
 private fun SmartSection(settings: KeyboardSettings, onChange: SettingsChange) {
-    SettingsCard("BÀN PHÍM THÔNG MINH") {
-        item { SwitchRow(Icons.Outlined.TextFields, "Tự động viết hoa", settings.autoCapitalize) { v -> onChange { it.copy(autoCapitalize = v) } } }
+    SettingsCard(stringResource(Res.string.settings_section_smart).uppercase()) {
+        item {
+            SwitchRow(
+                Icons.Outlined.TextFields,
+                stringResource(Res.string.settings_auto_capitalize),
+                settings.autoCapitalize,
+            ) { v -> onChange { it.copy(autoCapitalize = v) } }
+        }
         // Gợi ý từ và gõ vuốt đang hoãn nên ẩn công tắc (giá trị vẫn nằm trong cài đặt).
     }
 }
 
 @Composable
 private fun ClipboardSection(settings: KeyboardSettings, onChange: SettingsChange) {
-    SettingsCard("BẢNG TẠM") {
-        item { SwitchRow(Icons.Outlined.ContentPaste, "Lưu lịch sử bảng tạm", settings.clipboardHistory) { v -> onChange { it.copy(clipboardHistory = v) } } }
+    SettingsCard(stringResource(Res.string.clipboard_title).uppercase()) {
+        item {
+            SwitchRow(
+                Icons.Outlined.ContentPaste,
+                stringResource(Res.string.settings_clip_history),
+                settings.clipboardHistory,
+            ) { v -> onChange { it.copy(clipboardHistory = v) } }
+        }
         if (settings.clipboardHistory) {
             item {
                 ChoiceRow(
                     Icons.Outlined.Schedule,
-                    "Thời gian lưu",
+                    stringResource(Res.string.settings_retention),
                     ClipRetention.entries.map { it to it.label },
                     settings.clipboardRetention,
                 ) { r -> onChange { it.copy(clipboardRetention = r) } }
             }
-            item { SwitchRow(Icons.Outlined.Image, "Lưu ảnh đã sao chép", settings.clipboardImages) { v -> onChange { it.copy(clipboardImages = v) } } }
+            item {
+                SwitchRow(
+                    Icons.Outlined.Image,
+                    stringResource(Res.string.settings_clip_images),
+                    settings.clipboardImages,
+                ) { v -> onChange { it.copy(clipboardImages = v) } }
+            }
         }
-        item { SwitchRow(Icons.Outlined.ZoomIn, "Phóng to phím khi chạm", settings.keyPreview) { v -> onChange { it.copy(keyPreview = v) } } }
+        item {
+            SwitchRow(
+                Icons.Outlined.ZoomIn,
+                stringResource(Res.string.settings_key_preview),
+                settings.keyPreview,
+            ) { v -> onChange { it.copy(keyPreview = v) } }
+        }
     }
-    if (settings.clipboardHistory) CardHint("Mục đã ghim không bao giờ tự xoá.")
+    if (settings.clipboardHistory) CardHint(stringResource(Res.string.settings_pinned_hint))
 }
 
 @Composable
 private fun VoiceSection() {
     val actions = LocalAppActions.current
-    SettingsCard("GIỌNG NÓI") {
+    SettingsCard(stringResource(Res.string.voice).uppercase()) {
         item {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = Spacing.xl, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RowIcon(Icons.Outlined.Mic)
-                Text("Quyền micro", modifier = Modifier.weight(1f).padding(start = Spacing.xl))
+                Text(
+                    stringResource(Res.string.settings_mic_permission),
+                    modifier = Modifier.weight(1f).padding(start = Spacing.xl),
+                )
                 if (actions.micGranted) {
-                    Text("Đã cấp", color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(Res.string.settings_granted), color = MaterialTheme.colorScheme.primary)
                 } else {
-                    Button(onClick = actions.onRequestMic) { Text("Cấp quyền") }
+                    Button(onClick = actions.onRequestMic) { Text(stringResource(Res.string.common_grant_permission)) }
                 }
             }
         }
@@ -260,15 +406,15 @@ private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) 
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<CheckState>(CheckState.Idle) }
     var found by remember { mutableStateOf<ReleaseInfo?>(null) }
-    SettingsCard("CẬP NHẬT") {
+    SettingsCard(stringResource(Res.string.settings_section_update).uppercase()) {
         item {
             val status = when (state) {
-                CheckState.Idle -> "Phiên bản ${actions.appVersion}"
-                CheckState.Checking -> "Đang kiểm tra…"
-                CheckState.UpToDate -> "Đã mới nhất"
-                CheckState.Failed -> "Lỗi, thử lại"
+                CheckState.Idle -> stringResource(Res.string.settings_version, actions.appVersion)
+                CheckState.Checking -> stringResource(Res.string.settings_checking)
+                CheckState.UpToDate -> stringResource(Res.string.settings_up_to_date)
+                CheckState.Failed -> stringResource(Res.string.settings_check_failed)
             }
-            LinkRow(Icons.Outlined.SystemUpdate, "Kiểm tra cập nhật", status) {
+            LinkRow(Icons.Outlined.SystemUpdate, stringResource(Res.string.settings_check_update), status) {
                 if (state != CheckState.Checking) {
                     state = CheckState.Checking
                     scope.launch {
@@ -282,7 +428,11 @@ private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) 
             }
         }
         item {
-            SwitchRow(Icons.Outlined.Sync, "Tự kiểm tra khi mở ứng dụng", settings.autoCheckUpdate) { v ->
+            SwitchRow(
+                Icons.Outlined.Sync,
+                stringResource(Res.string.settings_auto_check),
+                settings.autoCheckUpdate,
+            ) { v ->
                 onChange { it.copy(autoCheckUpdate = v) }
             }
         }
@@ -294,12 +444,20 @@ private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) 
 private fun SupportSection() {
     var showPrivacy by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
-    SettingsCard("HỖ TRỢ") {
-        item { LinkRow(Icons.Outlined.PrivacyTip, "Chính sách quyền riêng tư") { showPrivacy = true } }
-        item { LinkRow(Icons.Outlined.Info, "Giới thiệu") { showAbout = true } }
+    SettingsCard(stringResource(Res.string.settings_section_support).uppercase()) {
+        item {
+            LinkRow(
+                Icons.Outlined.PrivacyTip,
+                stringResource(Res.string.settings_privacy_policy),
+            ) { showPrivacy = true }
+        }
+        item { LinkRow(Icons.Outlined.Info, stringResource(Res.string.settings_about)) { showAbout = true } }
     }
-    if (showPrivacy) InfoDialog("Quyền riêng tư", PRIVACY_TEXT) { showPrivacy = false }
-    if (showAbout) InfoDialog("Giới thiệu", ABOUT_TEXT) { showAbout = false }
+    if (showPrivacy) InfoDialog(
+        stringResource(Res.string.settings_privacy_title),
+        privacyText(),
+    ) { showPrivacy = false }
+    if (showAbout) InfoDialog(stringResource(Res.string.settings_about), aboutText()) { showAbout = false }
 }
 
 @Composable
@@ -330,7 +488,7 @@ private fun LinkRow(icon: ImageVector, label: String, value: String? = null, onC
 private fun InfoDialog(title: String, text: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.common_close)) } },
         title = { Text(title) },
         text = { Text(text) },
     )
@@ -340,7 +498,7 @@ private fun InfoDialog(title: String, text: String, onDismiss: () -> Unit) {
 @Composable
 private fun HeightSlider(percent: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
-    BlockRow(Icons.Outlined.Height, "Chiều cao bàn phím", value = "${dragging.roundToInt()}%") {
+    BlockRow(Icons.Outlined.Height, stringResource(Res.string.settings_height), value = "${dragging.roundToInt()}%") {
         Slider(
             value = dragging,
             onValueChange = { dragging = it },
@@ -356,7 +514,11 @@ private fun HeightSlider(percent: Int, onFinished: (Int) -> Unit) {
 @Composable
 private fun LongPressSlider(millis: Int, onFinished: (Int) -> Unit) {
     var dragging by remember(millis) { mutableFloatStateOf(millis.toFloat()) }
-    BlockRow(Icons.Outlined.Gesture, "Thời gian giữ phím", value = "${(dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP} ms") {
+    BlockRow(
+        Icons.Outlined.Gesture,
+        stringResource(Res.string.settings_hold_time),
+        value = stringResource(Res.string.settings_ms, (dragging / LONG_PRESS_STEP).roundToInt() * LONG_PRESS_STEP),
+    ) {
         Slider(
             value = dragging,
             onValueChange = { dragging = it },

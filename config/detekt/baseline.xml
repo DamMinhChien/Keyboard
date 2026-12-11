@@ -21,7 +21,7 @@
     <ID>CyclomaticComplexMethod:GestureDecoder.kt:GestureDecoder$fun decode: List&lt;String&gt;</ID>
     <ID>CyclomaticComplexMethod:KeyGestures.kt:internal suspend fun PointerInputScope.detectSpaceGestures</ID>
     <ID>CyclomaticComplexMethod:KeyboardContent.kt:@Composable private fun RowScope.KeyCell</ID>
-    <ID>CyclomaticComplexMethod:KeyboardContent.kt:private fun keySpec: KeySpec</ID>
+    <ID>CyclomaticComplexMethod:KeyboardContent.kt:@Composable private fun keySpec: KeySpec</ID>
     <ID>CyclomaticComplexMethod:KeyboardService.kt:KeyboardService$private fun handleAction</ID>
     <ID>CyclomaticComplexMethod:KeyboardSettings.kt:fun settingsFromMap: KeyboardSettings</ID>
     <ID>CyclomaticComplexMethod:QuickSettingTiles.kt:fun quickTileAction: KeyAction</ID>
@@ -30,28 +30,17 @@
     <ID>CyclomaticComplexMethod:VNI.kt:VNI$fun VNIToVietnamese: String</ID>
     <ID>CyclomaticComplexMethod:WordListParser.kt:fun parseWordList: List&lt;WordEntry&gt;</ID>
     <ID>EmptyFunctionBlock:VoiceInput.kt:VoiceInput.&lt;no name provided&gt;${}</ID>
-    <ID>EnumWrapping:CustomThemeEditor.kt:ColorTarget.BACKGROUND_2$BACKGROUND_2</ID>
-    <ID>EnumWrapping:CustomThemeEditor.kt:ColorTarget.KEY$KEY</ID>
-    <ID>EnumWrapping:CustomThemeEditor.kt:ColorTarget.TEXT$TEXT</ID>
     <ID>Filename:EnterKey.kt:package</ID>
     <ID>ForbiddenComment:Telex.kt:Telex$// TODO: this code needs to be refined further</ID>
     <ID>FunctionNaming:VNI.kt:VNI$fun VNIToVietnamese: String</ID>
     <ID>ImportOrdering:App.kt:import</ID>
-    <ID>ImportOrdering:AppScaffold.kt:import</ID>
     <ID>ImportOrdering:BackgroundImage.android.kt:import</ID>
-    <ID>ImportOrdering:ClipboardPanel.kt:import</ID>
-    <ID>ImportOrdering:DarkModeToggle.kt:import</ID>
-    <ID>ImportOrdering:FontsScreen.kt:import</ID>
-    <ID>ImportOrdering:HomeScreen.kt:import</ID>
     <ID>ImportOrdering:KeyGestures.kt:import</ID>
     <ID>ImportOrdering:KeyboardApplication.kt:import</ID>
-    <ID>ImportOrdering:KeyboardContent.kt:import</ID>
     <ID>ImportOrdering:KeyboardEffects.kt:import</ID>
     <ID>ImportOrdering:KeyboardService.kt:import</ID>
     <ID>ImportOrdering:KeyboardSettingsTest.kt:import</ID>
     <ID>ImportOrdering:MainActivity.kt:import</ID>
-    <ID>ImportOrdering:QuickSettingsPanel.kt:import</ID>
-    <ID>ImportOrdering:SettingsScreen.kt:import</ID>
     <ID>Indentation:Common.kt:Common$ </ID>
     <ID>Indentation:Telex.kt:Telex$ </ID>
     <ID>Indentation:VNI.kt:VNI$ </ID>
@@ -134,12 +123,6 @@
     <ID>MaxLineLength:ClipboardCodecTest.kt:ClipboardCodecTest$items = listOf(ClipItem("t", createdAt = 1), ClipItem("p", pinned = true, createdAt = 2), ClipItem("t", createdAt = 3))</ID>
     <ID>MaxLineLength:Composer.kt:Composer$*</ID>
     <ID>MaxLineLength:CustomTheme.kt:name.isNotEmpty() &amp;&amp; name.length &lt;= 64 &amp;&amp; name != "." &amp;&amp; name != ".." &amp;&amp; name.all { it.isLetterOrDigit() || it in "_-." }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:"Độ đặc của phím"</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:LabeledSlider</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:LabeledSlider("Sắc màu", "", hsv.first, 0f..359f) { hsv = Triple(it, hsv.second, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:LabeledSlider("Độ sáng", "", hsv.third, 0f..1f) { hsv = Triple(hsv.first, hsv.second, it); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:LabeledSlider("Độ đậm", "", hsv.second, 0f..1f) { hsv = Triple(hsv.first, it, hsv.third); setColor(hsvToArgb(hsv.first, hsv.second, hsv.third)) }</ID>
-    <ID>MaxLineLength:CustomThemeEditor.kt:Text("Hãy chọn một ảnh", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)</ID>
     <ID>MaxLineLength:CustomThemeEditor.kt:actions.pickBackgroundImage { name -&gt; if (name != null) draft = draft.copy(imageName = name) }</ID>
     <ID>MaxLineLength:CustomThemeEditor.kt:private</ID>
     <ID>MaxLineLength:CustomThemeTest.kt:CustomThemeTest$for</ID>
@@ -149,8 +132,6 @@
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.DOWN, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowDown)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.LEFT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft)</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.RIGHT, onAction, repeat = true, icon = Icons.AutoMirrored.Outlined.KeyboardArrowRight)</ID>
-    <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.SELECT, onAction, label = "CHỌN", background = selectBackground)</ID>
-    <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.SELECT_ALL, onAction, label = "CHỌN TẤT CẢ")</ID>
     <ID>MaxLineLength:EditPanel.kt:EditPanelCell(Modifier.weight(1f).fillMaxWidth(), theme, EditCommand.UP, onAction, repeat = true, icon = Icons.Outlined.KeyboardArrowUp)</ID>
     <ID>MaxLineLength:EmojiPanel.kt:var selected by remember { mutableStateOf(if (recent.isNotEmpty()) EmojiCategory.RECENT else EmojiCategory.SMILEYS) }</ID>
     <ID>MaxLineLength:EmojiSupport.kt:EmojiSupport$*</ID>
@@ -176,25 +157,11 @@
     <ID>MaxLineLength:MainActivity.kt:MainActivity$onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() }</ID>
     <ID>MaxLineLength:MainActivity.kt:MainActivity$startTab = if (wantsMic) AppIntents.TAB_SETTINGS else intent.getStringExtra(AppIntents.EXTRA_TAB) ?: AppIntents.TAB_HOME</ID>
     <ID>MaxLineLength:PanelDataStore.kt:PanelDataStore$val raw = runCatching { storage.getStringOrNull(KEY_CLIPBOARD) }.getOrNull() ?: return ClipboardCodec.decode(null)</ID>
-    <ID>MaxLineLength:PanelHeader.kt:Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = Color(theme.toolbarIconColor))</ID>
     <ID>MaxLineLength:QuickSettingTiles.kt:QuickTileId.HEIGHT -&gt; KeyAction.ChangeSettings { it.copy(keyboardHeightPercent = nextHeightPercent(it.keyboardHeightPercent)) }</ID>
     <ID>MaxLineLength:QuickSettingsPanel.kt:QuickTileCell(tile, theme, Modifier.weight(1f).fillMaxHeight()) { onAction(quickTileAction(tile.id)) }</ID>
     <ID>MaxLineLength:SecretBox.kt:SecretBox$/** Luồng đọc: đọc IV rồi giải mã phần còn lại; null nếu thiếu IV hoặc lấy khóa lỗi. Đọc tới hết luồng mới kiểm được tag. */</ID>
     <ID>MaxLineLength:SettingsScreen.kt:((value / HEIGHT_STEP).roundToInt() * HEIGHT_STEP).coerceIn(MIN_KEYBOARD_HEIGHT_PERCENT, MAX_KEYBOARD_HEIGHT_PERCENT)</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:BlockRow</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:if</ID>
     <ID>MaxLineLength:SettingsScreen.kt:item { HeightSlider(settings.keyboardHeightPercent) { percent -&gt; onChange { it.copy(keyboardHeightPercent = percent) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.AlternateEmail, "Hiển thị phím ký tự đặc biệt", settings.showSpecialKeys) { v -&gt; onChange { it.copy(showSpecialKeys = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.ContentPaste, "Lưu lịch sử bảng tạm", settings.clipboardHistory) { v -&gt; onChange { it.copy(clipboardHistory = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.Image, "Lưu ảnh đã sao chép", settings.clipboardImages) { v -&gt; onChange { it.copy(clipboardImages = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.MoreHoriz, "Đúp phím cách chèn dấu chấm", settings.doubleSpacePeriod) { v -&gt; onChange { it.copy(doubleSpacePeriod = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.Notifications, "Âm thanh khi nhấn phím", settings.soundOn) { v -&gt; onChange { it.copy(soundOn = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.Tag, "Hiển thị hàng phím số", settings.showNumberRow) { v -&gt; onChange { it.copy(showNumberRow = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.TextFields, "Tự động viết hoa", settings.autoCapitalize) { v -&gt; onChange { it.copy(autoCapitalize = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.TouchApp, "Thả tay mới gõ ký tự giữ", settings.longPressOnRelease) { v -&gt; onChange { it.copy(longPressOnRelease = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.Tune, "Hiển thị thanh công cụ", settings.showToolbar) { v -&gt; onChange { it.copy(showToolbar = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.Vibration, "Rung khi gõ phím", settings.vibrateOn) { v -&gt; onChange { it.copy(vibrateOn = v) } } }</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:item { SwitchRow(Icons.Outlined.ZoomIn, "Phóng to phím khi chạm", settings.keyPreview) { v -&gt; onChange { it.copy(keyPreview = v) } } }</ID>
     <ID>MaxLineLength:SettingsScreen.kt:private</ID>
     <ID>MaxLineLength:SettingsStoreImplTest.kt:SettingsStoreImplTest$it.copy(clipboardRetention = com.damminhchien.keyboard.clipboard.ClipRetention.DAY_1, clipboardImages = false, keyPreview = false)</ID>
     <ID>MaxLineLength:SetupScreen.kt:(scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn())</ID>
@@ -204,8 +171,6 @@
     <ID>MaxLineLength:TypingHelpersTest.kt:TypingHelpersTest$@Test fun moveRightLimitedByTextAfter</ID>
     <ID>MaxLineLength:VNI.kt:VNI$*</ID>
     <ID>MaxLineLength:VietImeTest.kt:VietImeTest$message = "Failed test case: &lt;${item.first}&gt;" + if (exceptionMessage != "") ": Exception: $exceptionMessage" else ""</ID>
-    <ID>MaxLineLength:VoicePanel.kt:VoiceButtons(theme, "Hủy" to KeyAction.CancelVoice, "Xong" to KeyAction.StopVoice, onAction = onAction)</ID>
-    <ID>MaxLineLength:VoicePanel.kt:VoiceButtons(theme, "Thử lại" to KeyAction.StartVoice, "Đóng" to KeyAction.CancelVoice, onAction = onAction)</ID>
     <ID>MixedConditionOperators:VNI.kt:VNI$lowercaseInitial</ID>
     <ID>ModifierMissing:App.kt:@Composable fun App</ID>
     <ID>ModifierMissing:AppScaffold.kt:@Composable fun AppScaffold</ID>

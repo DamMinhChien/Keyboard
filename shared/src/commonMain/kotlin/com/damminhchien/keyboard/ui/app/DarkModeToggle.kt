@@ -1,8 +1,8 @@
 package com.damminhchien.keyboard.ui.app
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
@@ -16,6 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import com.damminhchien.keyboard.settings.SettingsStore
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.toggle_to_dark
+import keyboard.shared.generated.resources.toggle_to_light
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
 /** Giao diện app đang tối hay sáng (đã tính cả chế độ theo hệ thống). */
@@ -41,7 +45,9 @@ internal fun DarkModeToggle() {
     IconButton(onClick = { store.update { it.copy(appDarkMode = if (dark) "light" else "dark") } }) {
         Icon(
             if (dark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
-            contentDescription = if (dark) "Chuyển sang giao diện sáng" else "Chuyển sang giao diện tối",
+            contentDescription = stringResource(
+                if (dark) Res.string.toggle_to_light else Res.string.toggle_to_dark,
+            ),
         )
     }
 }

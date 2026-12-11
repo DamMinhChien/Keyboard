@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Delete
@@ -46,6 +46,17 @@ import com.damminhchien.keyboard.ui.keyboard.ClipOp
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.clip_clear_unpinned
+import keyboard.shared.generated.resources.clip_disabled
+import keyboard.shared.generated.resources.clip_empty
+import keyboard.shared.generated.resources.clip_no_pinned
+import keyboard.shared.generated.resources.clip_show_all
+import keyboard.shared.generated.resources.clip_show_pinned
+import keyboard.shared.generated.resources.clip_unpin
+import keyboard.shared.generated.resources.clipboard_title
+import keyboard.shared.generated.resources.common_delete
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Bảng tạm thay cho vùng phím: tiêu đề giữa, nút quay lại trái, nút ghim ở phải tiêu đề để lọc mục đã ghim.
@@ -73,20 +84,32 @@ fun ClipboardPanel(
     val shown = if (onlyPinned) items.filter { it.pinned } else items
     Column(modifier.fillMaxWidth().height(height)) {
         PanelHeader(
-            title = "Bảng tạm",
+            title = stringResource(Res.string.clipboard_title),
             theme = theme,
             onBack = { onAction(KeyAction.ClosePanel) },
             trailing = {
                 if (items.any { !it.pinned }) {
                     IconButton(onClick = { onAction(KeyAction.Clip(ClipOp.CLEAR)) }) {
-                        Icon(Icons.Outlined.DeleteSweep, contentDescription = "Xóa các mục chưa ghim", tint = iconColor)
+                        Icon(
+                            Icons.Outlined.DeleteSweep,
+                            contentDescription = stringResource(Res.string.clip_clear_unpinned),
+                            tint = iconColor,
+                        )
                     }
                 }
                 IconButton(onClick = { onlyPinned = !onlyPinned }) {
                     if (onlyPinned) {
-                        Icon(Icons.Filled.PushPin, contentDescription = "Hiện tất cả", tint = theme.accentColor())
+                        Icon(
+                            Icons.Filled.PushPin,
+                            contentDescription = stringResource(Res.string.clip_show_all),
+                            tint = theme.accentColor(),
+                        )
                     } else {
-                        Icon(Icons.Outlined.PushPin, contentDescription = "Chỉ hiện mục đã ghim", tint = iconColor)
+                        Icon(
+                            Icons.Outlined.PushPin,
+                            contentDescription = stringResource(Res.string.clip_show_pinned),
+                            tint = iconColor,
+                        )
                     }
                 }
             },
@@ -101,7 +124,7 @@ fun ClipboardPanel(
             )
         } else if (!historyEnabled) {
             Text(
-                "Lịch sử bảng tạm đang tắt trong Cài đặt",
+                stringResource(Res.string.clip_disabled),
                 color = textColor.copy(alpha = Alpha.DIM_TEXT),
                 fontSize = FontSize.sm,
                 textAlign = TextAlign.Center,
@@ -111,7 +134,7 @@ fun ClipboardPanel(
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (shown.isEmpty()) {
                 Text(
-                    if (items.isEmpty()) "Chưa có gì được sao chép" else "Chưa có mục nào được ghim",
+                    stringResource(if (items.isEmpty()) Res.string.clip_empty else Res.string.clip_no_pinned),
                     color = textColor.copy(alpha = Alpha.DIM_TEXT),
                     fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
@@ -170,13 +193,17 @@ private fun ClipRow(
         }
         IconButton(onClick = { onAction(KeyAction.Clip(if (item.pinned) ClipOp.UNPIN else ClipOp.PIN, item.key)) }) {
             if (item.pinned) {
-                Icon(Icons.Filled.PushPin, contentDescription = "Bỏ ghim", tint = theme.accentColor())
+                Icon(
+                    Icons.Filled.PushPin,
+                    contentDescription = stringResource(Res.string.clip_unpin),
+                    tint = theme.accentColor(),
+                )
             } else {
                 Icon(Icons.Outlined.PushPin, contentDescription = "Ghim", tint = iconColor)
             }
         }
         IconButton(onClick = { onAction(KeyAction.Clip(ClipOp.DELETE, item.key)) }) {
-            Icon(Icons.Outlined.Delete, contentDescription = "Xóa", tint = iconColor)
+            Icon(Icons.Outlined.Delete, contentDescription = stringResource(Res.string.common_delete), tint = iconColor)
         }
     }
 }
