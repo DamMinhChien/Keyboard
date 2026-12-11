@@ -18,4 +18,5 @@
     <string name="whats_new_1_0_0_3">Repeating a tone key to cancel the tone and keep typing now gives the right word, for example push.</string>
     <string name="whats_new_1_0_0_4">Updated the Kotlin and Compose foundations to newer versions.</string>
     <string name="whats_new_1_0_1_1">Choose the app language: follow the system, Vietnamese or English, in Settings or with the App language tile in the keyboard quick settings (Android 13 and up).</string>
+    <string name="whats_new_1_0_2_1">Added Contact the author in Settings: email or message the author on Zalo.</string>
 </resources>

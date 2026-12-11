@@ -8,5 +8,9 @@ object AppInfo {
     const val NAME = "Keyboard"
     const val GITHUB_REPO = "DamMinhChien/Keyboard"
     const val GITHUB_URL = "https://github.com/$GITHUB_REPO"
+    const val WEBSITE_URL = "https://keyboard.devtoools.tech/"
+
+    /** Thông tin liên hệ chỉ ghi ở trang web (site/index.html, mục `lien-he`); app mở link này, không chép lại. */
+    const val CONTACT_URL = "${WEBSITE_URL}#lien-he"
     const val USER_AGENT = "$NAME-Android"
 }

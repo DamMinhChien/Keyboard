@@ -104,6 +104,7 @@
     <string name="ui_language_english">English</string>
     <string name="quick_ui_language">Ngôn ngữ app: %1$s</string>
     <string name="settings_source_code">Mã nguồn trên GitHub</string>
+    <string name="settings_contact">Liên hệ tác giả</string>
     <string name="settings_privacy_title">Quyền riêng tư</string>
     <string name="settings_height">Chiều cao bàn phím</string>
     <string name="settings_hold_time">Thời gian giữ phím</string>
