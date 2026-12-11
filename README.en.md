@@ -73,13 +73,14 @@ SHA-256 fingerprint of the signing certificate (the same for every release):
 
 When you open the app it asks GitHub Releases whether a newer version exists (at most once a day),
 or you can tap **Settings, Updates, Check for updates**. If there is a new version, a dialog shows the notes and a **Download** button.
-Turn off the automatic check in the same section. The keyboard itself never uses the network; only the app screen calls
+Turn off the automatic check in the same section. If you also turn on **Notify me when a new version is out** (off by default),
+the app additionally checks in the background about every 12 hours and shows a notification. The keyboard itself never uses the network; only the app part calls
 `api.github.com`, and it sends no personal data.
 
 ## Privacy
 
 - What you type is never collected, stored or sent.
-- The network permission is used only to check for new releases (see above); there are no analytics or ads.
+- The network permission is used only to check for new releases (see above); there are no analytics or ads. The notification permission is used only to announce a new version, and only if you turn it on.
 - The clipboard is stored on the device, encrypted, and unpinned items are deleted after the time you choose.
 - The microphone permission is used only when you tap voice input; the audio is handled by the system speech service.
 

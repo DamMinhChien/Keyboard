@@ -98,6 +98,7 @@
     <string name="settings_section_support">Hỗ trợ</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_about">Giới thiệu</string>
+    <string name="settings_source_code">Mã nguồn trên GitHub</string>
     <string name="settings_privacy_title">Quyền riêng tư</string>
     <string name="settings_height">Chiều cao bàn phím</string>
     <string name="settings_hold_time">Thời gian giữ phím</string>
@@ -112,6 +113,7 @@
     <string name="about_2">Tác giả: Đàm Minh Chiến</string>
     <string name="about_3">Giấy phép: MIT, tự do sử dụng, sửa và phát hành lại.</string>
     <string name="about_4">Bộ gõ tiếng Việt dựa trên VietIME (tenextractor, MIT).</string>
+    <string name="about_5">Mã nguồn, báo lỗi và bản phát hành: %1$s</string>
 
     <!-- Màn Thiết lập -->
     <string name="setup_title">Gõ phím, phát sáng</string>
