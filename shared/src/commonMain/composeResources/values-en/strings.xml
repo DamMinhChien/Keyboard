@@ -122,6 +122,7 @@
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
     <string name="update_default_notes">A new update is ready on GitHub.</string>
+    <string name="update_whats_new">What\'s new</string>
     <string name="kb_swap_side">Switch side</string>
     <string name="kb_exit_one_handed">Exit one-handed mode</string>
     <string name="kb_enter_search">Search</string>

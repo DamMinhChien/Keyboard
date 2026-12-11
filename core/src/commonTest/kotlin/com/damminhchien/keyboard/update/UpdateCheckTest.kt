@@ -50,7 +50,7 @@ class UpdateCheckTest {
         assertEquals("v1.2.0", info?.tag)
         assertEquals("https://x/keyboard-1.2.0.apk", info?.apkUrl)
         assertEquals("https://github.com/DamMinhChien/Keyboard/releases/tag/v1.2.0", info?.pageUrl)
-        assertEquals("- Sửa lỗi", info?.notes)
+        assertEquals("• Sửa lỗi", info?.notes)
     }
 
     @Test

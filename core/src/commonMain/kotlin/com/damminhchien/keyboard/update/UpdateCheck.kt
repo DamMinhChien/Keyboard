@@ -50,7 +50,7 @@ fun parseLatestRelease(json: String): ReleaseInfo? = runCatching {
         ?.map { it.jsonObject }
         ?.firstOrNull { it.str("name")?.endsWith(".apk", ignoreCase = true) == true }
         ?.str("browser_download_url")
-    ReleaseInfo(tag, root.str("html_url").orEmpty(), apk, root.str("body").orEmpty())
+    ReleaseInfo(tag, root.str("html_url").orEmpty(), apk, cleanReleaseNotes(root.str("body").orEmpty()))
 }.getOrNull()
 
 private fun JsonObject.str(key: String): String? = this[key]?.jsonPrimitive?.takeIf { it.isString }?.content
