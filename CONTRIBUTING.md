@@ -2,6 +2,8 @@
 
 Cảm ơn bạn đã quan tâm. Dự án là bàn phím Android viết bằng Kotlin và Jetpack Compose.
 
+Khi tham gia, bạn đồng ý tuân theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
+
 ## Trước khi bắt đầu
 
 - Lỗi nhỏ, sai chính tả: mở thẳng PR.
