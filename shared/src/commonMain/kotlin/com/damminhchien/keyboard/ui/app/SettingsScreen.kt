@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AlternateEmail
+import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -65,6 +66,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.AppInfo
 import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.ime.InputMode
 import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
@@ -89,6 +91,7 @@ import keyboard.shared.generated.resources.about_1
 import keyboard.shared.generated.resources.about_2
 import keyboard.shared.generated.resources.about_3
 import keyboard.shared.generated.resources.about_4
+import keyboard.shared.generated.resources.about_5
 import keyboard.shared.generated.resources.clipboard_title
 import keyboard.shared.generated.resources.common_close
 import keyboard.shared.generated.resources.common_grant_permission
@@ -135,6 +138,7 @@ import keyboard.shared.generated.resources.settings_section_support
 import keyboard.shared.generated.resources.settings_section_update
 import keyboard.shared.generated.resources.settings_show_toolbar
 import keyboard.shared.generated.resources.settings_sound
+import keyboard.shared.generated.resources.settings_source_code
 import keyboard.shared.generated.resources.settings_special_keys
 import keyboard.shared.generated.resources.settings_up_to_date
 import keyboard.shared.generated.resources.settings_version
@@ -163,6 +167,7 @@ private fun aboutText(): String = listOf(
     stringResource(Res.string.about_2),
     stringResource(Res.string.about_3),
     stringResource(Res.string.about_4),
+    stringResource(Res.string.about_5, AppInfo.GITHUB_URL),
 ).joinToString("\n\n")
 
 /** Bước 5% của thanh trượt chiều cao: 70..130 có 11 điểm dừng ở giữa. */
@@ -454,6 +459,7 @@ private fun UpdateSection(settings: KeyboardSettings, onChange: SettingsChange) 
 
 @Composable
 private fun SupportSection() {
+    val openUrl = LocalAppActions.current.openUrl
     var showPrivacy by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     SettingsCard(stringResource(Res.string.settings_section_support).uppercase()) {
@@ -464,6 +470,9 @@ private fun SupportSection() {
             ) { showPrivacy = true }
         }
         item { LinkRow(Icons.Outlined.Info, stringResource(Res.string.settings_about)) { showAbout = true } }
+        item {
+            LinkRow(Icons.Outlined.Code, stringResource(Res.string.settings_source_code)) { openUrl(AppInfo.GITHUB_URL) }
+        }
     }
     if (showPrivacy) InfoDialog(
         stringResource(Res.string.settings_privacy_title),

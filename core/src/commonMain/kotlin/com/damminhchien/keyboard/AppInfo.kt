@@ -7,5 +7,6 @@ package com.damminhchien.keyboard
 object AppInfo {
     const val NAME = "Keyboard"
     const val GITHUB_REPO = "DamMinhChien/Keyboard"
+    const val GITHUB_URL = "https://github.com/$GITHUB_REPO"
     const val USER_AGENT = "$NAME-Android"
 }

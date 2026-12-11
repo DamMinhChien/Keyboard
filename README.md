@@ -73,13 +73,14 @@ Mã băm SHA-256 của chứng chỉ ký (khớp với mọi bản phát hành):
 
 Ứng dụng tự hỏi GitHub Releases xem có bản mới không khi bạn mở app (tối đa mỗi ngày một lần),
 hoặc bấm **Cài đặt, Cập nhật, Kiểm tra cập nhật**. Có bản mới thì hộp thoại hiện ghi chú và nút **Tải về**.
-Tắt kiểm tra tự động ở cùng mục. Bàn phím không bao giờ dùng mạng; chỉ màn hình ứng dụng gọi
+Tắt kiểm tra tự động ở cùng mục. Bật thêm **Thông báo khi có bản mới** (mặc định tắt) thì ứng dụng còn
+kiểm tra ngầm khoảng 12 giờ một lần và báo bằng thông báo. Bàn phím không bao giờ dùng mạng; chỉ phần ứng dụng gọi
 `api.github.com`, không gửi dữ liệu cá nhân.
 
 ## Quyền riêng tư
 
 - Không thu thập, không lưu, không gửi nội dung bạn gõ.
-- Quyền mạng chỉ dùng để kiểm tra bản phát hành mới (xem trên), không có thống kê hay quảng cáo.
+- Quyền mạng chỉ dùng để kiểm tra bản phát hành mới (xem trên), không có thống kê hay quảng cáo. Quyền thông báo chỉ dùng để báo có bản mới, và chỉ khi bạn bật.
 - Bảng tạm lưu trên máy, mã hóa, mục chưa ghim tự xóa theo thời gian bạn chọn.
 - Quyền micro chỉ dùng khi bạn bấm nhập giọng nói; âm thanh do dịch vụ nhận dạng giọng nói của hệ thống xử lý.
 
