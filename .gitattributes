@@ -5,3 +5,6 @@
 .claude/** linguist-vendored
 .agents/** linguist-vendored
 .codex/** linguist-vendored
+
+# Script shell luôn dùng LF để chạy được trong Git Bash
+scripts/*.sh text eol=lf

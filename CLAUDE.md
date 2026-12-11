@@ -15,6 +15,7 @@
 - Build debug: `./gradlew :androidApp:assembleDebug`
 - Phân tích tĩnh: `./gradlew detekt` (detekt + ktlint + compose-rules, cấu hình `config/detekt/detekt.yml`, vi phạm cũ ở `baseline.xml`). Hook `.githooks/pre-commit` tự chạy khi commit có file `.kt`. Dọn vi phạm cũ xong thì `./gradlew detektBaseline`.
 - Test: `./gradlew :core:testAndroidHostTest`
+- Phát hành: dùng skill `phat-hanh-keyboard` (script `scripts/release.sh`): nâng phiên bản, ghi chú Có gì mới, merge `dev` vào `main`, đánh tag.
 - Có CI (`.github/workflows/ci.yml`: detekt, test, build debug trên push/PR vào `main`/`dev`). Vẫn chạy xanh ở máy trước khi đẩy; báo rõ phần chưa kiểm.
 
 ## Tham chiếu nhanh bằng CGC (CodeGraphContext)
