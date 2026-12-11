@@ -46,7 +46,13 @@ jobs:
           echo "version=$base" >> "$GITHUB_OUTPUT"
 
       - name: Kiểm tra và test
-        run: ./gradlew detekt :core:testAndroidHostTest :androidApp:testDebugUnitTest
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew detekt :core:testAndroidHostTest :androidApp:testDebugUnitTest && exit 0
+            echo "::warning::Lần $attempt thất bại (có thể do Maven Central giới hạn tốc độ 429), thử lại sau $((attempt * 30))s"
+            sleep $((attempt * 30))
+          done
+          exit 1
 
       - name: Giải mã keystore từ secret
         env:
@@ -65,7 +71,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :androidApp:assembleRelease
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :androidApp:assembleRelease && exit 0
+            echo "::warning::Lần $attempt thất bại (có thể do Maven Central giới hạn tốc độ 429), thử lại sau $((attempt * 30))s"
+            sleep $((attempt * 30))
+          done
+          exit 1
 
       - name: Đặt tên APK và tạo mã băm SHA-256
         id: apk
