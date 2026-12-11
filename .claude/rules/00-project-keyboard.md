@@ -13,7 +13,7 @@
 ## Verify
 - Build: `./gradlew :androidApp:assembleDebug`
 - Test: `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest`.
-- Chưa có CI → xanh ở máy là bằng chứng duy nhất; báo rõ phần chưa kiểm.
+- Có CI (`.github/workflows/ci.yml`: detekt, test, build debug trên push/PR vào `main`/`dev`). Vẫn chạy xanh ở máy trước khi đẩy; báo rõ phần chưa kiểm.
 
 ## Commit
 - Tiếng Việt, tiền tố Conventional Commits (`feat:`, `fix:`…); hook `.githooks/commit-msg` kiểm tra.

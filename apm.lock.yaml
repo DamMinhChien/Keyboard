@@ -124,7 +124,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:284286679e78a5c5aaf9a1dc476f744bb454feb7d7643bfe08a94fb7105b2b87
+  content_hash: sha256:e9d0a6c4ed7fea67952b6efe8b69a4218bd29d79bbae578753c76f2ec8bb7472
 - kind: project-relative
   target: antigravity
   value: .agents/rules/10-mcp-tu-dong-dung.md
@@ -1726,7 +1726,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f4f473da52faa5364c47310bd990283e56946af584335410c01f8d46f2412590
+  content_hash: sha256:4373e85de5d59b0609f5e90d2fa0c103540c4c0433c46576339fb5b063c33ae2
 - kind: project-relative
   target: claude
   value: .claude/rules/10-mcp-tu-dong-dung.md
@@ -3723,7 +3723,7 @@ local_deployed_files:
 - .codex/agents/researcher.toml
 - .codex/agents/verifier.toml
 local_deployed_file_hashes:
-  .agents/rules/00-project-keyboard.md: sha256:284286679e78a5c5aaf9a1dc476f744bb454feb7d7643bfe08a94fb7105b2b87
+  .agents/rules/00-project-keyboard.md: sha256:e9d0a6c4ed7fea67952b6efe8b69a4218bd29d79bbae578753c76f2ec8bb7472
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
   .agents/rules/20-code-kotlin-compose.md: sha256:8f15f0130ce3adc425265b1248e8de21d6c141a47d6d35b6b19a2cd58319b058
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
@@ -3884,7 +3884,7 @@ local_deployed_file_hashes:
   .claude/agents/impeccable-manual-edit-applier.md: sha256:b2d71ff0df7ed49e06dfc4acfce3d3f7eb48afa68be04763ee8c08354df50a07
   .claude/agents/researcher.md: sha256:85db77434918c50837a7960dc8b4d75f5cc2442fff8eb8e33e9cbcd6a8da4b5a
   .claude/agents/verifier.md: sha256:982a8b100a0ddebd9c39866408de4650d3ec716fe41f6200184546f792aae352
-  .claude/rules/00-project-keyboard.md: sha256:f4f473da52faa5364c47310bd990283e56946af584335410c01f8d46f2412590
+  .claude/rules/00-project-keyboard.md: sha256:4373e85de5d59b0609f5e90d2fa0c103540c4c0433c46576339fb5b063c33ae2
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
   .claude/rules/20-code-kotlin-compose.md: sha256:704ec4639d01ab5676f94c7cc05120e38171c115724ee3f834c9ae4444fffbe7
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
