@@ -1,0 +1,28 @@
+package com.damminhchien.keyboard.ui.app
+
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.whats_new_1_0_0_1
+import keyboard.shared.generated.resources.whats_new_1_0_0_2
+import keyboard.shared.generated.resources.whats_new_1_0_0_3
+import keyboard.shared.generated.resources.whats_new_1_0_0_4
+import org.jetbrains.compose.resources.StringResource
+
+internal enum class ChangeKind { NEW, TWEAK, FIX }
+
+internal data class Change(val kind: ChangeKind, val text: StringResource)
+
+/**
+ * Ghi chú thay đổi theo từng phiên bản (khóa là `versionName`). Phát hành bản mới thì thêm một mục ở đây kèm chuỗi
+ * `whats_new_<phiên bản>_<n>` trong `values/whats_new.xml` và `values-en/whats_new.xml`. Bản không có mục thì
+ * không hiện bảng.
+ */
+private val CATALOG: Map<String, List<Change>> = mapOf(
+    "1.0.0" to listOf(
+        Change(ChangeKind.NEW, Res.string.whats_new_1_0_0_1),
+        Change(ChangeKind.NEW, Res.string.whats_new_1_0_0_2),
+        Change(ChangeKind.FIX, Res.string.whats_new_1_0_0_3),
+        Change(ChangeKind.TWEAK, Res.string.whats_new_1_0_0_4),
+    ),
+)
+
+internal fun whatsNewFor(version: String): List<Change>? = CATALOG[version]

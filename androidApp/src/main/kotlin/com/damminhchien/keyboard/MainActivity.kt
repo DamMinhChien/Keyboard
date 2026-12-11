@@ -28,6 +28,7 @@ import com.damminhchien.keyboard.update.ReleaseInfo
 import com.damminhchien.keyboard.update.UpdateNotificationSync
 import com.damminhchien.keyboard.update.UpdateChecker
 import com.damminhchien.keyboard.update.UpdateResult
+import com.damminhchien.keyboard.whatsnew.WhatsNewStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,6 +52,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private val updateNotifications = UpdateNotificationSync(this)
+
+    /** Phiên bản cần báo "Có gì mới"; tính lại mỗi lần tạo Activity cho tới khi người dùng đóng bảng. */
+    private var whatsNewVersion by mutableStateOf<String?>(null)
+    private val whatsNewStore by lazy { WhatsNewStore(this) }
 
     /** Hàm nhận kết quả của lần chọn ảnh nền đang chờ. */
     private var pendingBackgroundPick: ((String?) -> Unit)? = null
@@ -77,6 +82,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         refreshMicGranted()
+        whatsNewVersion = appVersion.takeIf { whatsNewStore.shouldShow(it) }
         // Dọn ảnh nền của các lần chọn đã bỏ (không còn được theme tự tạo dùng).
         val inUse = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
             .settings.value.customTheme?.imageName
@@ -107,6 +113,11 @@ class MainActivity : ComponentActivity() {
                     checkUpdate = { updateChecker.check(System.currentTimeMillis()) },
                     availableUpdate = availableUpdate,
                     onDismissUpdate = { availableUpdate = null },
+                    whatsNewVersion = whatsNewVersion,
+                    onDismissWhatsNew = {
+                        whatsNewVersion?.let(whatsNewStore::markSeen)
+                        whatsNewVersion = null
+                    },
                     openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
                 ),
             )

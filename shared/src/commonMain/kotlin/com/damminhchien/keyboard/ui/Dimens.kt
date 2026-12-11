@@ -51,6 +51,9 @@ object ControlSize {
     val chipHeight = 34.dp
     val badgeLarge = 30.dp
     val badgeSmall = 26.dp
+
+    /** Rộng cố định của nhãn MỚI / CHỈNH / SỬA để chữ các dòng thẳng cột. */
+    val tagWidth = 60.dp
 }
 
 /** Độ dày viền: thường và nổi bật (mục đang chọn). */

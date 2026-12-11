@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_eyebrow">CÓ GÌ MỚI</string>
+    <string name="whats_new_title">Những thay đổi</string>
+    <string name="whats_new_highlights">ĐIỂM NỔI BẬT</string>
+    <string name="whats_new_close">Đã hiểu</string>
+
+    <string name="whats_new_tag_new">MỚI</string>
+    <string name="whats_new_tag_tweak">CHỈNH</string>
+    <string name="whats_new_tag_fix">SỬA</string>
+
+    <string name="whats_new_chip_new">%1$d mới</string>
+    <string name="whats_new_chip_tweak">%1$d chỉnh</string>
+    <string name="whats_new_chip_fix">%1$d sửa</string>
+
+    <!-- Nội dung theo từng phiên bản: whats_new_<phiên bản>_<số thứ tự>. Phát hành bản mới thì thêm khối mới
+         ở đây, ở values-en và khai báo trong WhatsNewCatalog.kt. -->
+    <string name="whats_new_1_0_0_1">Thông báo khi có bản mới: app tự kiểm tra ngầm mỗi 12 giờ và báo qua thông báo, bật trong Cài đặt.</string>
+    <string name="whats_new_1_0_0_2">Bảng Có gì mới này sẽ hiện một lần sau mỗi lần cập nhật.</string>
+    <string name="whats_new_1_0_0_3">Gõ lặp phím dấu để hủy dấu rồi gõ tiếp giờ ra đúng từ, ví dụ push.</string>
+    <string name="whats_new_1_0_0_4">Cập nhật nền tảng Kotlin và Compose lên bản mới.</string>
+</resources>

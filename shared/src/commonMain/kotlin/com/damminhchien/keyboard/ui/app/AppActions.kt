@@ -17,6 +17,9 @@ data class AppActions(
     /** Bản mới do lần tự kiểm tra tìm thấy và người dùng chưa bỏ qua; null nếu không có. */
     val availableUpdate: ReleaseInfo? = null,
     val onDismissUpdate: () -> Unit = {},
+    /** Phiên bản cần báo "Có gì mới" (sau khi cập nhật); null nếu không cần hiện. */
+    val whatsNewVersion: String? = null,
+    val onDismissWhatsNew: () -> Unit = {},
     /** Mở liên kết bằng trình duyệt (trang phát hành hoặc tệp APK). */
     val openUrl: (String) -> Unit = {},
 )
