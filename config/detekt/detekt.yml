@@ -28,8 +28,8 @@ style:
     excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt', '**/*Preview*.kt', '**/ui/Dimens.kt', '**/ui/Palette.kt']
   MaxLineLength:
     active: true
-    # 140: Compose hay có lời gọi dài một dòng; vượt 140 mới tách. Khớp max_line_length trong .editorconfig
-    maxLineLength: 140
+    # 1000: coi như không giới hạn, để chữ ký lớp/hàm viết trên một dòng. Khớp max_line_length trong .editorconfig
+    maxLineLength: 1000
   ReturnCount:
     max: 3
     excludeGuardClauses: true
@@ -73,14 +73,15 @@ ktlint:
     active: false
   ChainWrapping:
     active: false
+  # Gộp chữ ký lớp/hàm về một dòng khi vừa (max_line_length rất lớn nên gần như luôn vừa); tự sửa bằng `./gradlew detekt --auto-correct`
   ClassSignature:
-    active: false
+    active: true
   FunctionLiteral:
     active: false
   FunctionNaming:
     active: false
   FunctionSignature:
-    active: false
+    active: true
   MaximumLineLength:
     active: false
   MultiLineIfElse:

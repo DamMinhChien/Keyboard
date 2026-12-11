@@ -142,7 +142,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8f15f0130ce3adc425265b1248e8de21d6c141a47d6d35b6b19a2cd58319b058
+  content_hash: sha256:b624a6d40a2a5896aba5579489c06b67b13dc6e76061c3e6b64ee58a99aadff9
 - kind: project-relative
   target: antigravity
   value: .agents/rules/30-build-release-android.md
@@ -1771,7 +1771,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:704ec4639d01ab5676f94c7cc05120e38171c115724ee3f834c9ae4444fffbe7
+  content_hash: sha256:f5f4f8e9facc9d0d5e321d1a3d0095a16d6d6de0eb87d07898a1ce18bef26272
 - kind: project-relative
   target: claude
   value: .claude/rules/30-build-release-android.md
@@ -3785,7 +3785,7 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/rules/00-project-keyboard.md: sha256:e9d0a6c4ed7fea67952b6efe8b69a4218bd29d79bbae578753c76f2ec8bb7472
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
-  .agents/rules/20-code-kotlin-compose.md: sha256:8f15f0130ce3adc425265b1248e8de21d6c141a47d6d35b6b19a2cd58319b058
+  .agents/rules/20-code-kotlin-compose.md: sha256:b624a6d40a2a5896aba5579489c06b67b13dc6e76061c3e6b64ee58a99aadff9
   .agents/rules/30-build-release-android.md: sha256:526eade012d4e86682173f4edf281921cb24955e1430c930ed60e7964476291c
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
@@ -3948,7 +3948,7 @@ local_deployed_file_hashes:
   .claude/agents/verifier.md: sha256:982a8b100a0ddebd9c39866408de4650d3ec716fe41f6200184546f792aae352
   .claude/rules/00-project-keyboard.md: sha256:4373e85de5d59b0609f5e90d2fa0c103540c4c0433c46576339fb5b063c33ae2
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
-  .claude/rules/20-code-kotlin-compose.md: sha256:704ec4639d01ab5676f94c7cc05120e38171c115724ee3f834c9ae4444fffbe7
+  .claude/rules/20-code-kotlin-compose.md: sha256:f5f4f8e9facc9d0d5e321d1a3d0095a16d6d6de0eb87d07898a1ce18bef26272
   .claude/rules/30-build-release-android.md: sha256:efbb09614049eb0ca2ffd39553e689204b90b7e4e5baa3083630a349721f7445
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207

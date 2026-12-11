@@ -24,6 +24,10 @@ Luật máy kiểm là `./gradlew detekt` (detekt + ktlint + compose-rules). Cod
 4. Dùng `mutableIntStateOf` / `mutableFloatStateOf` thay `mutableStateOf<Int|Float>` (`MutableStateAutoboxing`).
 5. Tên `@Composable` PascalCase; hàm thường camelCase.
 
+## Định dạng
+1. **Vừa một dòng thì một dòng.** Không giới hạn độ dài dòng (`max_line_length = 1000`). Chữ ký lớp/hàm viết trên một dòng, ví dụ `class BarcodeAnalyzer(private val onBarcodeDetected: (raw: String, format: String) -> Unit) : ImageAnalysis.Analyzer`, không tách mỗi tham số một dòng. `ClassSignature` và `FunctionSignature` kiểm, `./gradlew detekt --auto-correct` tự sửa.
+2. Thân hàm hoặc nhánh đúng một câu thì viết gọn, không thêm khối thừa. Có hàm sẵn thì dùng, không viết lại dài dòng (cùng tinh thần `02-code-gon-de-doc` của LandManagement).
+
 ## Khi sửa luật
 - Muốn nới luật: sửa `config/detekt/detekt.yml` kèm một dòng lý do, không rải `@Suppress` rộng.
 - Dọn xong vi phạm cũ: chạy `./gradlew detektBaseline` để baseline co lại, rồi commit.

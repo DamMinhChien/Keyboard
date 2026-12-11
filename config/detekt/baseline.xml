@@ -9,7 +9,7 @@
     <ID>ComplexCondition:Composer.kt:Composer$isComposing || mode == InputMode.ENGLISH || word.isEmpty() || !word.all { it.isAsciiLetter() }</ID>
     <ID>ComplexCondition:Telex.kt:Telex$(firstVowelIndex &gt; 0) &amp;&amp; !startedFinal &amp;&amp; !doNotOutputNextChar &amp;&amp; modifierIndices['w']!!.size == 1 &amp;&amp; lowercaseVowel.contentEquals("uo")</ID>
     <ID>ComplexCondition:Telex.kt:Telex$modifierIndices['w']!!.size == 1 &amp;&amp; !wHasBeenUsed &amp;&amp; !(lowercaseInput[0] == 'q' &amp;&amp; index == 1) &amp;&amp; !uowIsNotUwow</ID>
-    <ID>ComplexCondition:Telex.kt:Telex$modifierIndices['w']!!.size &gt;= 1 &amp;&amp; index == modifierIndices['w']!!.last() &amp;&amp; lowercaseVowel.any { it == 'a' || it == 'o' || it == 'u'}</ID>
+    <ID>ComplexCondition:Telex.kt:Telex$modifierIndices['w']!!.size &gt;= 1 &amp;&amp; index == modifierIndices['w']!!.last() &amp;&amp; lowercaseVowel.any { it == 'a' || it == 'o' || it == 'u' }</ID>
     <ID>ComplexCondition:Telex.kt:Telex$wIndices.size == 1 &amp;&amp; lowercaseCh == 'o' &amp;&amp; !lowercaseVowel.contentEquals("oa") // ↑ add edge case for "oaw" (should output "oă", not "ơă" or "ơa") &amp;&amp; !(firstVowelIndex != 0 &amp;&amp; lowercaseVowel.contentEquals("ou"))</ID>
     <ID>ComplexCondition:VNI.kt:VNI$ch == 'o' &amp;&amp; modifierExists[7] &amp;&amp; !(output.length != 0 &amp;&amp; lowercaseVowel.contentEquals("ou") &amp;&amp; !startedFinal)</ID>
     <ID>ComplexCondition:VNI.kt:VNI$lowercaseVowel.length &gt; 1 &amp;&amp; (lowercaseInitial.contentEquals("q") &amp;&amp; lowercaseVowel[0] == 'u' || lowercaseInitial.contentEquals("g") &amp;&amp; lowercaseVowel[0] == 'i' )</ID>
