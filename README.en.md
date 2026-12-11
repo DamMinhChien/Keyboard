@@ -122,14 +122,19 @@ Without `.env` the release build is not signed.
 
 Releases run automatically on GitHub Actions when you push a tag:
 
-1. Edit `android-versionName` (and raise `android-versionCode`) in `gradle/libs.versions.toml`, for example `1.0.1`, and commit.
-2. Tag the same version and push it:
+Branch convention: work on `dev`, `main` only receives merges from `dev`, and tags are created only from `main`.
+
+1. On `dev`, edit `android-versionName` (and raise `android-versionCode`) in `gradle/libs.versions.toml`, for example `1.0.1`, and commit.
+2. Merge `dev` into `main`, switch to `main`, tag the same version and push it:
 
    ```powershell
+   git checkout main
+   git merge dev
+   git push origin main
    git tag v1.0.1
    git push origin v1.0.1
    ```
-3. The [`release.yml`](.github/workflows/release.yml) workflow checks that the tag matches `versionName`, runs detekt and tests,
+3. The [`release.yml`](.github/workflows/release.yml) workflow checks that the tag's commit is on `main` and that the tag matches `versionName`, runs detekt and tests,
    builds the APK, signs it with the keystore from secrets, and creates a GitHub Release with the APK, its SHA-256 and generated notes.
    Tags with a suffix (`v1.1.0-beta.1`) are marked as pre-releases.
 
