@@ -14,10 +14,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.outlined.LastPage
 import androidx.compose.material.icons.outlined.FirstPage
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.LastPage
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -122,7 +122,13 @@ fun EditPanel(
         // Hàng dưới cao khoảng một phím.
         Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = Spacing.xxs, vertical = 0.dp)) {
             EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.HOME, onAction, icon = Icons.Outlined.FirstPage)
-            EditPanelCell(Modifier.weight(1f).fillMaxHeight(), theme, EditCommand.END, onAction, icon = Icons.Outlined.LastPage)
+            EditPanelCell(
+                Modifier.weight(1f).fillMaxHeight(),
+                theme,
+                EditCommand.END,
+                onAction,
+                icon = Icons.AutoMirrored.Outlined.LastPage,
+            )
             EditPanelCell(
                 Modifier.weight(1f).fillMaxHeight(),
                 theme,

@@ -27,3 +27,10 @@ dependencies {
     detektPlugins(libs.detekt.ktlint)
     detektPlugins(libs.compose.rules.detekt)
 }
+
+// Cảnh báo của trình biên dịch Kotlin (kể cả dùng API deprecated) làm hỏng build, để không tích lũy nợ kỹ thuật.
+subprojects {
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+        compilerOptions.allWarningsAsErrors.set(true)
+    }
+}
