@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">Keyboard</string>
 
+    <!-- New version notification -->
+    <string name="update_channel_name">Updates</string>
+    <string name="update_notification_title">New version %1$s is available</string>
+    <string name="update_notification_text">Tap to see the notes and download</string>
+
     <!-- Keyboard notices -->
     <string name="notice_image_missing">This image can no longer be found</string>
     <string name="notice_image_unreadable">Could not read this image</string>

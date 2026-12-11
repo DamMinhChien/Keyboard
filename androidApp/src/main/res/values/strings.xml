@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">Keyboard</string>
 
+    <!-- Thông báo có bản mới -->
+    <string name="update_channel_name">Cập nhật</string>
+    <string name="update_notification_title">Có phiên bản mới %1$s</string>
+    <string name="update_notification_text">Chạm để xem ghi chú và tải về</string>
+
     <!-- Thông báo trên bàn phím -->
     <string name="notice_image_missing">Không tìm thấy ảnh này nữa</string>
     <string name="notice_image_unreadable">Không đọc được ảnh này</string>

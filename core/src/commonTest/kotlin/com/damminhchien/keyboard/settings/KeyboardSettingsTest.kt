@@ -168,3 +168,16 @@ class KeyboardSettingsRecentThemesTest {
         assertEquals(s.recentThemeIds, settingsFromMap(s.toMap()).recentThemeIds)
     }
 }
+
+class KeyboardSettingsNotifyUpdateTest {
+    @Test fun defaultsToOff_soNothingRunsInBackgroundUntilUserOptsIn() =
+        assertEquals(false, KeyboardSettings().notifyUpdate)
+
+    @Test fun roundTrip() {
+        val s = KeyboardSettings(notifyUpdate = true)
+        assertEquals(s, settingsFromMap(s.toMap()))
+    }
+
+    @Test fun wrongType_fallsBackToOff() =
+        assertEquals(false, settingsFromMap(mapOf("notifyUpdate" to "yes")).notifyUpdate)
+}

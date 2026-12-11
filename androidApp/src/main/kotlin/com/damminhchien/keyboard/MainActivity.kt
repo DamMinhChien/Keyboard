@@ -25,6 +25,7 @@ import com.damminhchien.keyboard.ime.KeyboardService
 import com.damminhchien.keyboard.ime.computeImeStatus
 import com.damminhchien.keyboard.ui.app.AppActions
 import com.damminhchien.keyboard.update.ReleaseInfo
+import com.damminhchien.keyboard.update.UpdateNotificationSync
 import com.damminhchien.keyboard.update.UpdateChecker
 import com.damminhchien.keyboard.update.UpdateResult
 import kotlinx.coroutines.launch
@@ -46,6 +47,8 @@ class MainActivity : ComponentActivity() {
     private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micGranted = granted
     }
+
+    private val updateNotifications = UpdateNotificationSync(this)
 
     /** Hàm nhận kết quả của lần chọn ảnh nền đang chờ. */
     private var pendingBackgroundPick: ((String?) -> Unit)? = null
@@ -81,6 +84,9 @@ class MainActivity : ComponentActivity() {
             handleIntent(intent)
             autoCheckUpdate()
         }
+        updateNotifications.start(
+            org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>(),
+        )
         setContent {
             App(
                 imeStatus = imeStatus,
@@ -109,6 +115,10 @@ class MainActivity : ComponentActivity() {
     private fun autoCheckUpdate() {
         val store = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
         if (!store.settings.value.autoCheckUpdate || !updateChecker.isAutoCheckDue(System.currentTimeMillis())) return
+        checkUpdateNow()
+    }
+
+    private fun checkUpdateNow() {
         lifecycleScope.launch {
             val result = updateChecker.check(System.currentTimeMillis())
             if (result is UpdateResult.Available) availableUpdate = result.release
@@ -138,6 +148,7 @@ class MainActivity : ComponentActivity() {
         val wantsMic = intent.getBooleanExtra(AppIntents.EXTRA_REQUEST_MIC, false)
         startTab = if (wantsMic) AppIntents.TAB_SETTINGS else intent.getStringExtra(AppIntents.EXTRA_TAB) ?: AppIntents.TAB_HOME
         tabRequest++
+        if (intent.getBooleanExtra(AppIntents.EXTRA_CHECK_UPDATE, false)) checkUpdateNow()
         if (wantsMic && !micGranted) requestMic()
     }
 
