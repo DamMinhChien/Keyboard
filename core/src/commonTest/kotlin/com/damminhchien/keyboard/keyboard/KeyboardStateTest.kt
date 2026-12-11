@@ -4,11 +4,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class KeyboardStateTest {
-    @Test fun tapShift_once_isOnce() =
-        assertEquals(ShiftState.ONCE, KeyboardState().tapShift(doubleTap = false).shift)
+    @Test fun tapShift_once_isOnce() = assertEquals(ShiftState.ONCE, KeyboardState().tapShift(doubleTap = false).shift)
 
-    @Test fun tapShift_double_isCaps() =
-        assertEquals(ShiftState.CAPS, KeyboardState().tapShift(doubleTap = true).shift)
+    @Test fun tapShift_double_isCaps() = assertEquals(ShiftState.CAPS, KeyboardState().tapShift(doubleTap = true).shift)
 
     @Test fun tapShift_whenCaps_isOff() =
         assertEquals(ShiftState.OFF, KeyboardState(shift = ShiftState.CAPS).tapShift(doubleTap = false).shift)
@@ -45,8 +43,7 @@ class KeyboardStateTest {
         assertEquals("1234567890", Layouts.numberRow.filterIsInstance<Key.Letter>().map { it.char }.joinToString(""))
 
     // --- Caps Lock theo thời gian (now tính bằng ms) ---
-    @Test fun tapShift_now_firstTapIsOnce() =
-        assertEquals(ShiftState.ONCE, KeyboardState().tapShift(now = 1000).shift)
+    @Test fun tapShift_now_firstTapIsOnce() = assertEquals(ShiftState.ONCE, KeyboardState().tapShift(now = 1000).shift)
 
     @Test fun tapShift_now_secondTapWithin350IsCaps() {
         val s = KeyboardState().tapShift(now = 1000).tapShift(now = 1300)

@@ -11,11 +11,9 @@ object BackspaceRepeat {
     const val WORD_AFTER_REPEATS = 10
 
     /** Chờ bao lâu trước lần lặp thứ [repeatIndex] (đếm từ 0). */
-    fun delayMillis(repeatIndex: Int): Long =
-        if (repeatIndex <= 0) FIRST_DELAY_MS else REPEAT_DELAY_MS
+    fun delayMillis(repeatIndex: Int): Long = if (repeatIndex <= 0) FIRST_DELAY_MS else REPEAT_DELAY_MS
 
-    fun unitFor(repeatIndex: Int): Unit =
-        if (repeatIndex >= WORD_AFTER_REPEATS) Unit.WORD else Unit.CHAR
+    fun unitFor(repeatIndex: Int): Unit = if (repeatIndex >= WORD_AFTER_REPEATS) Unit.WORD else Unit.CHAR
 }
 
 /**

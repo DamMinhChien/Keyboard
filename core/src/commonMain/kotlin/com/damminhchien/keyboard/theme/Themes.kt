@@ -62,8 +62,14 @@ object Themes {
 
     // 6 theme phẳng cơ bản, không hiệu ứng; chữ/phím đạt tương phản >= 4.5:1 (có test).
     private fun basicTheme(
-        id: String, name: String, background: Long, key: Long, keyPressed: Long,
-        text: Long, functionKey: Long, toolbarIcon: Long,
+        id: String,
+        name: String,
+        background: Long,
+        key: Long,
+        keyPressed: Long,
+        text: Long,
+        functionKey: Long,
+        toolbarIcon: Long,
     ) = KeyboardTheme(
         id = id, name = name, categories = setOf(HOT),
         backgroundColors = listOf(background), keyColor = key, keyPressedColor = keyPressed,
@@ -92,8 +98,15 @@ object Themes {
 
     // Bảng màu phổ biến của dân lập trình và các nền gradient dễ nhìn; phẳng, không hiệu ứng.
     private fun popular(
-        id: String, name: String, bg: List<Long>, key: Long, keyPressed: Long,
-        text: Long, functionKey: Long, toolbarIcon: Long, extra: ThemeCategory,
+        id: String,
+        name: String,
+        bg: List<Long>,
+        key: Long,
+        keyPressed: Long,
+        text: Long,
+        functionKey: Long,
+        toolbarIcon: Long,
+        extra: ThemeCategory,
     ) = KeyboardTheme(
         id = id, name = name, categories = setOf(HOT, extra),
         backgroundColors = bg, keyColor = key, keyPressedColor = keyPressed,

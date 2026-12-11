@@ -7,7 +7,7 @@ object VNI {
         '2' to ToneMark.GRAVE,
         '3' to ToneMark.HOOK,
         '4' to ToneMark.TILDE,
-        '5' to ToneMark.DOT
+        '5' to ToneMark.DOT,
     )
 
     fun VNIToVietnamese(input: String): String {
@@ -27,7 +27,7 @@ object VNI {
 
         // STAGE 1: build modifierIndices and lowercaseVowel
         for ((index, ch) in lowercaseInput.withIndex()) {
-            //if (ch.isAsciiDigit()) modifierIndices[ch.digitToInt()].add(index)
+            // if (ch.isAsciiDigit()) modifierIndices[ch.digitToInt()].add(index)
             if (ch.isLetter()) hasLetters = true
 
             // update firstModifierIndex
@@ -38,7 +38,7 @@ object VNI {
 
             if (!startedFinal && Common.VOWELS.contains(ch)) {
                 if (!startedVowel) startedVowel = true
-                    lowercaseVowel.append(ch)
+                lowercaseVowel.append(ch)
             }
 
             if (startedVowel && Common.CONSONANTS.contains(ch))
@@ -52,8 +52,8 @@ object VNI {
         // apply correction to lowercaseInitial and lowercaseVowel
         var giQuCorrectionApplied = false
         if (lowercaseVowel.length > 1 && (lowercaseInitial.contentEquals("q") && lowercaseVowel[0] == 'u' ||
-            lowercaseInitial.contentEquals("g") && lowercaseVowel[0] == 'i'
-        )) {
+                lowercaseInitial.contentEquals("g") && lowercaseVowel[0] == 'i'
+                )) {
             giQuCorrectionApplied = true
             lowercaseInitial.append(lowercaseVowel[0])
             lowercaseVowel.deleteAt(0)
@@ -65,8 +65,8 @@ object VNI {
         val output = StringBuilder()
 
         /** Tracks if an 'u' has been converted to 'ư'.
-            * This variable is checked to ensure that only the first 'u' is converted to 'ư' when there are multiple 'u's.
-            * For example, "uou7" should output "ươu", not "ươư"; "uu7" should output "ưu", not "ưư".*/
+         * This variable is checked to ensure that only the first 'u' is converted to 'ư' when there are multiple 'u's.
+         * For example, "uou7" should output "ươu", not "ươư"; "uu7" should output "ưu", not "ưư".*/
         var uHornOutputted = false
 
         for ((index, ch) in lowercaseInput.withIndex()) {
@@ -100,27 +100,27 @@ object VNI {
                         !(output.length != 0 && lowercaseVowel.contentEquals("ou") && !startedFinal)) {
                         output.append(Common.HORN_MAP[input[index]])
                         continue
-                        }
+                    }
                 }
 
                 'u' -> if (modifierExists[7] &&
-                !uHornOutputted &&
-                !(output.getOrNull(0)?.lowercaseChar() == 'q' && output.length == 1) &&
-                !(output.length != 0 && lowercaseVowel.contentEquals("uo") && !startedFinal)) {
+                    !uHornOutputted &&
+                    !(output.getOrNull(0)?.lowercaseChar() == 'q' && output.length == 1) &&
+                    !(output.length != 0 && lowercaseVowel.contentEquals("uo") && !startedFinal)) {
                     output.append(Common.HORN_MAP[input[index]])
                     uHornOutputted = true
                     continue
                 }
             }
 
-            //default behavior: output the char in input
+            // default behavior: output the char in input
             output.append(input[index])
         }
 
         // STAGE 3: add tone mark
         if (tone == null) return output.toString()
 
-        //edge case for gi5a > gịa
+        // edge case for gi5a > gịa
         if (lowercaseInput == "gi5a") {
             output[1] = tone.map[output[1]] ?: output[1]
             return output.toString()

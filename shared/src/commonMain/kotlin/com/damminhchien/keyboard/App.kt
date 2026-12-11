@@ -7,18 +7,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
-import com.damminhchien.keyboard.settings.SettingsStore
-import com.damminhchien.keyboard.ui.app.LocalAppDark
-import org.koin.compose.koinInject
 import androidx.compose.ui.Modifier
 import com.damminhchien.keyboard.ime.ImeStatus
+import com.damminhchien.keyboard.settings.SettingsStore
 import com.damminhchien.keyboard.ui.app.AppActions
 import com.damminhchien.keyboard.ui.app.AppDarkColors
 import com.damminhchien.keyboard.ui.app.AppLightColors
 import com.damminhchien.keyboard.ui.app.AppScaffold
+import com.damminhchien.keyboard.ui.app.LocalAppActions
+import com.damminhchien.keyboard.ui.app.LocalAppDark
 import com.damminhchien.keyboard.ui.app.UpdateDialog
 import com.damminhchien.keyboard.ui.app.WhatsNew
-import com.damminhchien.keyboard.ui.app.LocalAppActions
+import org.koin.compose.koinInject
 
 /**
  * Gốc giao diện app. [startTab] là tab bàn phím yêu cầu ("home" hoặc "settings");

@@ -9,12 +9,11 @@ import com.damminhchien.keyboard.util.ListCodec
  */
 object ClipboardCodec {
 
-    fun encode(history: ClipboardHistory): String =
-        ListCodec.encode(
-            history.items.map {
-                ListCodec.encode(listOf(it.text, it.imageUri.orEmpty(), if (it.pinned) "1" else "0", it.createdAt.toString()))
-            },
-        )
+    fun encode(history: ClipboardHistory): String = ListCodec.encode(
+        history.items.map {
+            ListCodec.encode(listOf(it.text, it.imageUri.orEmpty(), if (it.pinned) "1" else "0", it.createdAt.toString()))
+        },
+    )
 
     /**
      * Không bao giờ ném lỗi. Bản ghi hỏng bị bỏ qua; dữ liệu không đọc được thì trả lịch sử rỗng.

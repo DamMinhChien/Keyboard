@@ -22,17 +22,13 @@ object Common {
      * - 3. If a vowel has 2 characters, put the tone mark on the first one
      * - 4. Otherwise, put the tone mark on the second vowel character
      */
-    fun getToneMarkPosition(
-            outputWithoutTone: CharSequence,
-            firstVowelIndex: Int,
-            vowelCount: Int
-    ): Int {
+    fun getToneMarkPosition(outputWithoutTone: CharSequence, firstVowelIndex: Int, vowelCount: Int): Int {
         val SPECIAL_VOWEL_PAIRS = setOf("oa", "oe", "oo", "uy", "uo", "ie")
 
         // If there's only one vowel, then it's guaranteed that the tone mark will go there
         if (vowelCount == 1) return firstVowelIndex
 
-        for (i in firstVowelIndex ..< firstVowelIndex + vowelCount) {
+        for (i in firstVowelIndex..<firstVowelIndex + vowelCount) {
             when (outputWithoutTone[i]) {
                 'ơ', 'Ơ' -> return i
                 'ê', 'Ê' -> return i
@@ -40,7 +36,7 @@ object Common {
             }
         }
 
-        val vowel = outputWithoutTone.slice(firstVowelIndex ..< firstVowelIndex + vowelCount)
+        val vowel = outputWithoutTone.slice(firstVowelIndex..<firstVowelIndex + vowelCount)
 
         // If there is only one vowel with a diacritic (circumflex, breve, horn, etc.), it should
         // get the tone mark
@@ -51,51 +47,51 @@ object Common {
 
         // Special vowels require the tone mark to be placed on the second character
         if (SPECIAL_VOWEL_PAIRS.any { vowel.contains(it, ignoreCase = true) })
-                return firstVowelIndex + 1
+            return firstVowelIndex + 1
 
         // If a syllable end with 2 character vowel, put it on the first character
         if (firstVowelIndex + vowelCount == outputWithoutTone.length && vowelCount == 2)
-                return firstVowelIndex
+            return firstVowelIndex
 
         // Else, put tone mark on second vowel
         return firstVowelIndex + 1
     }
 
-    val CONSONANTS = setOf( 'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n',
-                            'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z')
+    val CONSONANTS = setOf('b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n',
+        'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z',)
 
     val VOWELS = setOf('a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y')
 
     /** A map of characters without accent to character with circumflex accent */
     public val CIRCUMFLEX_MAP =
-            mapOf(
-                'a' to 'â',
-                'e' to 'ê',
-                'o' to 'ô',
-                // uppercase
-                'A' to 'Â',
-                'E' to 'Ê',
-                'O' to 'Ô',
-            )
+        mapOf(
+            'a' to 'â',
+            'e' to 'ê',
+            'o' to 'ô',
+            // uppercase
+            'A' to 'Â',
+            'E' to 'Ê',
+            'O' to 'Ô',
+        )
 
     /** A map of characters without accent to character with dyet (D WITH STROKE) accent */
-    public val STROKE_MAP = mapOf( 'd' to 'đ', 'D' to 'Đ')
+    public val STROKE_MAP = mapOf('d' to 'đ', 'D' to 'Đ')
 
     /** A map of characters without accent to character with horn accent */
     public val HORN_MAP =
-            mapOf(
-                'u' to 'ư',
-                'o' to 'ơ',
-                // uppercase
-                'U' to 'Ư',
-                'O' to 'Ơ',
-            )
+        mapOf(
+            'u' to 'ư',
+            'o' to 'ơ',
+            // uppercase
+            'U' to 'Ư',
+            'O' to 'Ơ',
+        )
 
     /** A map of characters without accent to character with breve accent */
     public val BREVE_MAP =
-            mapOf(
-                'a' to 'ă',
-                // uppercase
-                'A' to 'Ă',
-            )
+        mapOf(
+            'a' to 'ă',
+            // uppercase
+            'A' to 'Ă',
+        )
 }

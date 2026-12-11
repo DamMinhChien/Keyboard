@@ -157,10 +157,14 @@ class ComposerTest {
     @Test fun neverEmptyForNonEmptyRaw() {
         val alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
         for (mode in listOf(InputMode.TELEX, InputMode.VNI)) {
-            for (a in alphabet) for (b in alphabet) for (x in alphabet) {
-                val c = Composer(mode)
-                for (ch in "$a$b$x") if (c.accepts(ch)) c.append(ch)
-                if (c.isComposing) assertTrue(c.display.isNotEmpty(), "empty for <$a$b$x> in $mode")
+            for (a in alphabet) {
+                for (b in alphabet) {
+                    for (x in alphabet) {
+                        val c = Composer(mode)
+                        for (ch in "$a$b$x") if (c.accepts(ch)) c.append(ch)
+                        if (c.isComposing) assertTrue(c.display.isNotEmpty(), "empty for <$a$b$x> in $mode")
+                    }
+                }
             }
         }
     }

@@ -55,11 +55,10 @@ class SecretBox(private val key: () -> SecretKey) {
         }
     }
 
-    private fun newEncryptor(): Cipher =
-        Cipher.getInstance(TRANSFORM).also {
-            it.init(Cipher.ENCRYPT_MODE, key())
-            if (it.iv.size != IV_BYTES) throw IOException("IV không đúng độ dài")
-        }
+    private fun newEncryptor(): Cipher = Cipher.getInstance(TRANSFORM).also {
+        it.init(Cipher.ENCRYPT_MODE, key())
+        if (it.iv.size != IV_BYTES) throw IOException("IV không đúng độ dài")
+    }
 
     private fun newDecryptor(iv: ByteArray): Cipher =
         Cipher.getInstance(TRANSFORM).also { it.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(TAG_BYTES * 8, iv)) }

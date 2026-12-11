@@ -20,11 +20,9 @@ class VoiceInputTest {
 
     @Test fun serverError() = assertEquals(network, voiceErrorRes(SpeechRecognizer.ERROR_SERVER))
 
-    @Test fun audioError() =
-        assertEquals(R.string.voice_err_audio, voiceErrorRes(SpeechRecognizer.ERROR_AUDIO))
+    @Test fun audioError() = assertEquals(R.string.voice_err_audio, voiceErrorRes(SpeechRecognizer.ERROR_AUDIO))
 
-    @Test fun recognizerBusy() =
-        assertEquals(R.string.voice_err_busy, voiceErrorRes(SpeechRecognizer.ERROR_RECOGNIZER_BUSY))
+    @Test fun recognizerBusy() = assertEquals(R.string.voice_err_busy, voiceErrorRes(SpeechRecognizer.ERROR_RECOGNIZER_BUSY))
 
     @Test fun insufficientPermissions() =
         assertEquals(R.string.voice_err_permission, voiceErrorRes(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS))

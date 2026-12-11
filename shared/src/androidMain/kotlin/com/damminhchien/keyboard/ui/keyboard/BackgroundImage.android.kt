@@ -9,9 +9,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import com.damminhchien.keyboard.theme.isSafeImageName
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /** Giữ vài ảnh nền đã giải mã để bàn phím và xem trước không đọc lại tệp mỗi lần vẽ. */
 private val cache = LruCache<String, ImageBitmap>(3)

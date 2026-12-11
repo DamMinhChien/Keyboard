@@ -60,13 +60,12 @@ class GestureDecoderTest {
     }
 
     /** Như [perfectPath] nhưng lệch tất định từng điểm (tối đa 20 px mỗi trục). */
-    private fun noisyPath(word: String): List<GesturePoint> =
-        perfectPath(word).mapIndexed { k, p ->
-            GesturePoint(
-                (p.x + 20.0 * sin(k * 0.7)).toFloat(),
-                (p.y + 20.0 * cos(k * 1.3)).toFloat(),
-            )
-        }
+    private fun noisyPath(word: String): List<GesturePoint> = perfectPath(word).mapIndexed { k, p ->
+        GesturePoint(
+            (p.x + 20.0 * sin(k * 0.7)).toFloat(),
+            (p.y + 20.0 * cos(k * 1.3)).toFloat(),
+        )
+    }
 
     private fun decode(path: List<GesturePoint>, limit: Int = 3, keys: Map<Char, GesturePoint> = centers) =
         decoder.decode(path, keys, keyWidth, limit)

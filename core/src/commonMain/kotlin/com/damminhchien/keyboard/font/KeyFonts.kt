@@ -5,12 +5,7 @@ package com.damminhchien.keyboard.font
  * [fontFile] là tên file font đã nhúng trong app (Android: assets/fonts/<tên>.ttf), ưu tiên dùng;
  * [systemFamily] là tên họ font có sẵn của hệ điều hành; cả hai null là font mặc định của giao diện.
  */
-class KeyFont(
-    val id: String,
-    val name: String,
-    val systemFamily: String? = null,
-    val fontFile: String? = null,
-)
+class KeyFont(val id: String, val name: String, val systemFamily: String? = null, val fontFile: String? = null)
 
 object KeyFonts {
     const val DEFAULT_ID = "default"

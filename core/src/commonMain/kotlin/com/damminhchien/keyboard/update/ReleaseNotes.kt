@@ -16,16 +16,15 @@ private const val BULLET = "• "
  * đường dẫn pull request) thành văn bản thuần dễ đọc cho hộp thoại cập nhật. Trả chuỗi rỗng khi
  * không còn nội dung nào đáng hiển thị.
  */
-fun cleanReleaseNotes(markdown: String): String =
-    markdown.replace("\r\n", "\n")
-        .replace(HTML_COMMENT, "")
-        .lineSequence()
-        .map { it.trimEnd() }
-        .filterNot(::isNoiseLine)
-        .map(::cleanLine)
-        .joinToString("\n")
-        .replace(MANY_BLANK_LINES, "\n\n")
-        .trim()
+fun cleanReleaseNotes(markdown: String): String = markdown.replace("\r\n", "\n")
+    .replace(HTML_COMMENT, "")
+    .lineSequence()
+    .map { it.trimEnd() }
+    .filterNot(::isNoiseLine)
+    .map(::cleanLine)
+    .joinToString("\n")
+    .replace(MANY_BLANK_LINES, "\n\n")
+    .trim()
 
 private fun isNoiseLine(line: String): Boolean {
     val text = line.trim()

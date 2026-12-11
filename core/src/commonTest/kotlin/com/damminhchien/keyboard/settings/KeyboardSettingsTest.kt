@@ -2,9 +2,9 @@ package com.damminhchien.keyboard.settings
 
 import com.damminhchien.keyboard.clipboard.ClipRetention
 import com.damminhchien.keyboard.ime.InputMode
+import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import com.damminhchien.keyboard.keyboard.KeyboardLayoutType
 
 class KeyboardSettingsTest {
     @Test fun defaults_matchScreenshots() {
@@ -69,17 +69,15 @@ class KeyboardSettingsV2Test {
     @Test fun oldSettingsWithVni_keepVniAsVietnameseMethod() =
         assertEquals(InputMode.VNI, settingsFromMap(mapOf("inputMode" to "VNI")).vietnameseMethod)
 
-    @Test fun currentVietnameseMode_winsOverStoredMethod() =
-        assertEquals(
-            InputMode.VNI,
-            settingsFromMap(mapOf("inputMode" to "VNI", "vietnameseMethod" to "TELEX")).vietnameseMethod,
-        )
+    @Test fun currentVietnameseMode_winsOverStoredMethod() = assertEquals(
+        InputMode.VNI,
+        settingsFromMap(mapOf("inputMode" to "VNI", "vietnameseMethod" to "TELEX")).vietnameseMethod,
+    )
 
-    @Test fun vietnameseMethod_cannotBeEnglish() =
-        assertEquals(
-            InputMode.TELEX,
-            settingsFromMap(mapOf("inputMode" to "ENGLISH", "vietnameseMethod" to "ENGLISH")).vietnameseMethod,
-        )
+    @Test fun vietnameseMethod_cannotBeEnglish() = assertEquals(
+        InputMode.TELEX,
+        settingsFromMap(mapOf("inputMode" to "ENGLISH", "vietnameseMethod" to "ENGLISH")).vietnameseMethod,
+    )
 
     @Test fun bothLanguagesDisabledInStorage_reEnablesVietnamese() {
         val s = settingsFromMap(mapOf("vietnameseEnabled" to false, "englishEnabled" to false))
@@ -170,14 +168,12 @@ class KeyboardSettingsRecentThemesTest {
 }
 
 class KeyboardSettingsNotifyUpdateTest {
-    @Test fun defaultsToOff_soNothingRunsInBackgroundUntilUserOptsIn() =
-        assertEquals(false, KeyboardSettings().notifyUpdate)
+    @Test fun defaultsToOff_soNothingRunsInBackgroundUntilUserOptsIn() = assertEquals(false, KeyboardSettings().notifyUpdate)
 
     @Test fun roundTrip() {
         val s = KeyboardSettings(notifyUpdate = true)
         assertEquals(s, settingsFromMap(s.toMap()))
     }
 
-    @Test fun wrongType_fallsBackToOff() =
-        assertEquals(false, settingsFromMap(mapOf("notifyUpdate" to "yes")).notifyUpdate)
+    @Test fun wrongType_fallsBackToOff() = assertEquals(false, settingsFromMap(mapOf("notifyUpdate" to "yes")).notifyUpdate)
 }

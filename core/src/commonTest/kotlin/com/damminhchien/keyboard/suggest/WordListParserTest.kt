@@ -51,16 +51,16 @@ class WordListParserTest {
     @Test
     fun boQuaDongSai() {
         val text = listOf(
-            "'tis 10",      // bắt đầu bằng dấu nháy
-            "abc1 10",      // có chữ số
-            "co-op 10",     // có gạch nối
-            "café 10",      // chữ có dấu
-            "word abc",     // tần suất không phải số
-            "word 0",       // tần suất < 1
-            "word -5",      // tần suất âm
-            "word 1.5",     // không phải số nguyên
+            "'tis 10", // bắt đầu bằng dấu nháy
+            "abc1 10", // có chữ số
+            "co-op 10", // có gạch nối
+            "café 10", // chữ có dấu
+            "word abc", // tần suất không phải số
+            "word 0", // tần suất < 1
+            "word -5", // tần suất âm
+            "word 1.5", // không phải số nguyên
             "word 99999999999", // tràn Int
-            "two words 3",  // thừa cột
+            "two words 3", // thừa cột
             "ok 2",
         ).joinToString("\n")
         assertEquals(listOf(WordEntry("ok", 2)), parseWordList(text))

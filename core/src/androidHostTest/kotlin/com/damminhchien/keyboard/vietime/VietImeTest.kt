@@ -18,13 +18,13 @@ class VietImeTest {
                 throw e
             }
             assertEquals(item.second, output,
-                message = "Failed test case: <${item.first}>" + if (exceptionMessage != "") ": Exception: $exceptionMessage" else ""
+                message = "Failed test case: <${item.first}>" + if (exceptionMessage != "") ": Exception: $exceptionMessage" else "",
             )
         }
     }
 
     fun readCsv(resourceFileName: String): List<Pair<String, String>> {
-        val testData = javaClass.getResource("/${resourceFileName}")!!
+        val testData = javaClass.getResource("/$resourceFileName")!!
             .readText()
             .lineSequence()
             .filter { it.isNotBlank() && !it.trimStart().startsWith("#") }
@@ -49,7 +49,7 @@ class VietImeTest {
             Pair("daxd", "đã"),
             Pair("dadx", "đã"),
             Pair("dadng", "đang"),
-            Pair("dandg", "đang")
+            Pair("dandg", "đang"),
         )
 
         testList(testData, Telex::telexToVietnamese)
@@ -80,7 +80,7 @@ class VietImeTest {
             Pair("ddu", "đu"),
             Pair("ddur", "đủ"),
             Pair("duw", "dư"),
-            Pair("thuws", "thứ")
+            Pair("thuws", "thứ"),
         )
 
         testList(testData, Telex::telexToVietnamese)
@@ -153,7 +153,7 @@ class VietImeTest {
             Pair("yeen", "yên"),
             Pair("yeems", "yếm"),
             Pair("yeeu", "yêu"),
-            Pair("yeeus", "yếu")
+            Pair("yeeus", "yếu"),
         )
 
         testList(testData, Telex::telexToVietnamese)
@@ -192,7 +192,7 @@ class VietImeTest {
             Pair("ho", "ho"),
             Pair("hosawt", "hoắt"),
             Pair("chew", "chew"),
-            Pair("cfrs", "cfrs")
+            Pair("cfrs", "cfrs"),
         )
 
         testList(testData, Telex::telexToVietnamese)
@@ -201,21 +201,21 @@ class VietImeTest {
     @Test fun vowelModifierTest() {
         val testData = listOf(
             Pair("uow", "ươ"),
-            Pair("uwow", "ươ"), 
+            Pair("uwow", "ươ"),
             Pair("uocws", "ước"),
             // Pair("duow", "dươ"),
-            // Pair("duowf", "dườ"), 
+            // Pair("duowf", "dườ"),
             // Pair("thuowf", "thuờ"),
             Pair("thuawf", "thừa"),
             Pair("thuongwf", "thường"),
-            Pair("quonw","quơn"),
-            Pair("quown","quơn"),
-            // Pair("khuow","khươ"), 
-            Pair("luwow","lươ"), 
-            // Pair("cuow","cươ"), 
-            // Pair("truow","trươ"), 
-            Pair("luaw","lưa"),
-            Pair("luawr","lửa")
+            Pair("quonw", "quơn"),
+            Pair("quown", "quơn"),
+            // Pair("khuow","khươ"),
+            Pair("luwow", "lươ"),
+            // Pair("cuow","cươ"),
+            // Pair("truow","trươ"),
+            Pair("luaw", "lưa"),
+            Pair("luawr", "lửa"),
         )
 
         testList(testData, Telex::telexToVietnamese)
@@ -230,7 +230,7 @@ class VietImeTest {
             Pair("gija", "gịa"),
             Pair("giaj", "giạ"),
             Pair("gyaj", "gỵa"),
-            Pair("uonwx", "ưỡn")
+            Pair("uonwx", "ưỡn"),
         )
 
         testList(testData, Telex::telexToVietnamese)

@@ -8,8 +8,7 @@ import kotlin.test.assertTrue
 
 class LayoutsTest {
     /** Chuỗi ký tự của các phím chữ trong hàng (bỏ phím chức năng). */
-    private fun chars(row: List<Key>): String =
-        row.filterIsInstance<Key.Letter>().map { it.char }.joinToString("")
+    private fun chars(row: List<Key>): String = row.filterIsInstance<Key.Letter>().map { it.char }.joinToString("")
 
     /** Chuỗi gợi ý của các phím chữ; phím không có gợi ý bị bỏ qua. */
     private fun hints(row: List<Key>): String =

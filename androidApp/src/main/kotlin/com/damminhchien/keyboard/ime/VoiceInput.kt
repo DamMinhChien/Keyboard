@@ -135,10 +135,12 @@ class VoiceInput(
 @StringRes
 fun voiceErrorRes(code: Int): Int = when (code) {
     SpeechRecognizer.ERROR_NO_MATCH,
-    SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> R.string.voice_err_not_heard
+    SpeechRecognizer.ERROR_SPEECH_TIMEOUT,
+    -> R.string.voice_err_not_heard
     SpeechRecognizer.ERROR_NETWORK,
     SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
-    SpeechRecognizer.ERROR_SERVER -> R.string.voice_err_network
+    SpeechRecognizer.ERROR_SERVER,
+    -> R.string.voice_err_network
     SpeechRecognizer.ERROR_AUDIO -> R.string.voice_err_audio
     SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> R.string.voice_err_busy
     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> R.string.voice_err_permission

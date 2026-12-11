@@ -30,11 +30,9 @@ class InputTypesTest {
     @Test fun uri_blocksComposition() =
         assertEquals(false, isTextInputWithComposition(text or InputType.TYPE_TEXT_VARIATION_URI))
 
-    @Test fun number_blocksComposition() =
-        assertEquals(false, isTextInputWithComposition(InputType.TYPE_CLASS_NUMBER))
+    @Test fun number_blocksComposition() = assertEquals(false, isTextInputWithComposition(InputType.TYPE_CLASS_NUMBER))
 
-    @Test fun phone_blocksComposition() =
-        assertEquals(false, isTextInputWithComposition(InputType.TYPE_CLASS_PHONE))
+    @Test fun phone_blocksComposition() = assertEquals(false, isTextInputWithComposition(InputType.TYPE_CLASS_PHONE))
 
     @Test fun nullType_blocksComposition() = assertEquals(false, isTextInputWithComposition(InputType.TYPE_NULL))
 }

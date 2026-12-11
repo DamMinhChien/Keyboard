@@ -6,8 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class SettingsStoreImplTest {
-    @Test fun emptyStorage_givesDefaults() =
-        assertEquals(KeyboardSettings(), SettingsStoreImpl(MapSettings()).settings.value)
+    @Test fun emptyStorage_givesDefaults() = assertEquals(KeyboardSettings(), SettingsStoreImpl(MapSettings()).settings.value)
 
     @Test fun update_persistsAndEmits() {
         val backing = MapSettings()

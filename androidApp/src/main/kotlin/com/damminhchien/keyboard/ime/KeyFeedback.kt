@@ -9,10 +9,7 @@ import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 
 /** Âm thanh và rung khi bấm phím, theo cài đặt hiện tại. */
-internal class KeyFeedback(
-    private val context: Context,
-    private val settings: () -> KeyboardSettings,
-) {
+internal class KeyFeedback(private val context: Context, private val settings: () -> KeyboardSettings) {
     private var lastBackspaceAt = 0L
 
     fun onAction(action: KeyAction) {

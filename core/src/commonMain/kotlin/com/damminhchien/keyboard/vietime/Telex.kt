@@ -7,7 +7,7 @@ object Telex {
         'j' to ToneMark.DOT,
         'r' to ToneMark.HOOK,
         's' to ToneMark.ACUTE,
-        'x' to ToneMark.TILDE
+        'x' to ToneMark.TILDE,
     )
 
     /** These are the modifiers that should only be active if they come after the first vowel letter.
@@ -18,9 +18,8 @@ object Telex {
     /** Convert a string that represents a Vietnamese syllable written in the Telex convention ([input])
      * to a syllable written in Vietnamese orthography.
      * Example: input = "vietej", output = "việt"
-    */
+     */
     public fun telexToVietnamese(input: String): String {
-
         // STAGE 1: calculate modifierIndices, firstVowelIndex, startedFinal and lowercaseVowel
         // Example:
         //   Input: "vietej"
@@ -53,7 +52,6 @@ object Telex {
         )
 
         for ((index, ch) in lowercaseInput.withIndex()) {
-
             if (!startedVowel) {
                 if (Common.VOWELS.contains(ch)) {
                     // TODO: this code needs to be refined further
@@ -84,19 +82,17 @@ object Telex {
             }
         }
 
-
         // STAGE 1.5: apply a correction to firstVowelIndex
         // If the input contains more than one 'd' before the vowel starts
         // (example: "ddi" > "đi", "dddi" > "ddi"), one of the characters will be deleted
         // and therefore the firstVowelIndex needs to be corrected to account for this
         if (modifierIndices['d']!!.size > 1 && modifierIndices['d']!!.last() < firstVowelIndex)
             firstVowelIndex--
-        
+
         // apply correction to lowercaseVowel:
         // "gi" (unless there is no other vowel letter) and "qu" should be considered consonants
         if (lowercaseVowel.length > 1 && (lowercaseInput.slice(0..<2) == "gi" || lowercaseInput.slice(0..<2) == "qu"))
             lowercaseVowel.deleteAt(0)
-
 
         // STAGE 2: use modifierIndices to apply diacritics (except tone marks) to the syllable
         // Example:
@@ -158,11 +154,11 @@ object Telex {
                     }
 
                     if (wIndices.size == 1 && lowercaseCh == 'o'
-                    && !lowercaseVowel.contentEquals("oa")
-                    // ↑ add edge case for "oaw" (should output "oă", not "ơă" or "ơa")
-                    && !(firstVowelIndex != 0 && lowercaseVowel.contentEquals("ou"))
-                    // ↑ add edge case: any initial consonant + vowel "ou" with modifier 'w' + no final
-                    // should output "oư" and not "ơư"
+                        && !lowercaseVowel.contentEquals("oa")
+                        // ↑ add edge case for "oaw" (should output "oă", not "ơă" or "ơa")
+                        && !(firstVowelIndex != 0 && lowercaseVowel.contentEquals("ou"))
+                        // ↑ add edge case: any initial consonant + vowel "ou" with modifier 'w' + no final
+                        // should output "oư" and not "ơư"
                     ) {
                         output.append(Common.HORN_MAP[ch])
                         wHasBeenUsed = true
@@ -185,7 +181,7 @@ object Telex {
                     // edge case for `uwow` > `ươ`:
                     // the first instance of
                     if (lowercaseInput.length >= index + 4) {
-                        if (lowercaseInput.slice(index..<index+4) == "uwow" && modifierIndices['w']!!.size == 2) {
+                        if (lowercaseInput.slice(index..<index + 4) == "uwow" && modifierIndices['w']!!.size == 2) {
                             modifierIndices['w']!!.removeAt(0)
                             doNotOutputNextChar = true
                         }
@@ -200,7 +196,7 @@ object Telex {
                     var uowIsNotUwow = false
                     if ((firstVowelIndex > 0) && !startedFinal && !doNotOutputNextChar
                         && modifierIndices['w']!!.size == 1 && lowercaseVowel.contentEquals("uo")) {
-                         uowIsNotUwow = true
+                        uowIsNotUwow = true
                     }
 
                     if (modifierIndices['w']!!.size == 1 && !wHasBeenUsed && !(lowercaseInput[0] == 'q' && index == 1) && !uowIsNotUwow) {
@@ -213,7 +209,7 @@ object Telex {
 
                 'w' -> {
                     if (modifierIndices['w']!!.size >= 1 && index == modifierIndices['w']!!.last() &&
-                        lowercaseVowel.any { it == 'a' || it == 'o' || it == 'u'}) continue
+                        lowercaseVowel.any { it == 'a' || it == 'o' || it == 'u' }) continue
                 }
             }
 
@@ -236,8 +232,8 @@ object Telex {
         // but for the sake of better error/edge case handling the correction will only be applied
         // if there is another vowel letter.
         if (vowelCount > 1 && (lowercaseInput.slice(0..<2) == "gi" || lowercaseInput.slice(0..<2) == "qu")) {
-                vowelCount--
-                firstVowelIndex++
+            vowelCount--
+            firstVowelIndex++
         }
 
         // if there has been some error applying the correction, just output without the tone mark

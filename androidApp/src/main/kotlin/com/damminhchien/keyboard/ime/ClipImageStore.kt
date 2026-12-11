@@ -42,8 +42,7 @@ private val CLIP_FILE_NAME = Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.
  * Tên tệp trong URI ảnh của app, hoặc null nếu không đúng dạng `<uuid>.<đuôi>`.
  * Chỉ nhận tên do chính app tạo nên dữ liệu lưu hỏng cũng không trỏ ra ngoài thư mục ảnh.
  */
-fun clipFileName(uri: String): String? =
-    uri.substringAfterLast('/').takeIf { CLIP_FILE_NAME.matches(it) }
+fun clipFileName(uri: String): String? = uri.substringAfterLast('/').takeIf { CLIP_FILE_NAME.matches(it) }
 
 /** Chép [input] sang [output], tối đa [limit] byte. Trả false nếu rỗng hoặc vượt giới hạn (đầu ra khi đó không dùng được). */
 fun copyLimited(input: InputStream, output: OutputStream, limit: Long): Boolean {

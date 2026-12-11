@@ -40,8 +40,7 @@ object Layouts {
     }
 
     /** Hàng 3 của trang ký tự: More, các ký tự, Backspace. */
-    private fun symbolRow3(chars: String): List<Key> =
-        listOf<Key>(Key.More) + plainRow(chars) + Key.Backspace
+    private fun symbolRow3(chars: String): List<Key> = listOf<Key>(Key.More) + plainRow(chars) + Key.Backspace
 
     private const val MATH_ROW = "~`|•√π÷×¶∆" // ~`|•√π÷×¶∆
     private const val CURRENCY_ROW = "£€¥¢^°={}\\" // £€¥¢^°={}\

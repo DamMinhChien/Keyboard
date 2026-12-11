@@ -61,12 +61,7 @@ private const val SPACE_KEY = 6f
 private const val HINT_ALPHA = 0.7f
 
 @Composable
-private fun RowScope.SearchKey(
-    weight: Float,
-    fill: Long,
-    onClick: () -> Unit,
-    content: @Composable () -> Unit,
-) {
+private fun RowScope.SearchKey(weight: Float, fill: Long, onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
         Modifier.weight(weight).fillMaxSize().padding(Spacing.xxs).clip(RoundedCornerShape(Corner.xs))
             .background(Color(fill)).clickable(onClick = onClick),

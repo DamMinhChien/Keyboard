@@ -313,9 +313,8 @@ private val NavCircleRing = 2.5.dp
 private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
 
 /** Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng. */
-private fun navSurface(colors: ColorScheme): Color =
-    if (colors.background.luminance() > LIGHT_BACKGROUND_LUMINANCE) {
-        Palette.navSurfaceLight
-    } else {
-        colors.surfaceContainerHigh
-    }
+private fun navSurface(colors: ColorScheme): Color = if (colors.background.luminance() > LIGHT_BACKGROUND_LUMINANCE) {
+    Palette.navSurfaceLight
+} else {
+    colors.surfaceContainerHigh
+}

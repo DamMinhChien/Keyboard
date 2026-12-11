@@ -12,10 +12,12 @@ class SettingsStoreImpl(private val storage: Settings) : SettingsStore {
 
     override fun update(transform: (KeyboardSettings) -> KeyboardSettings) {
         val next = transform(read())
-        for ((k, v) in next.toMap()) when (v) {
-            is Boolean -> storage.putBoolean(k, v)
-            is String -> storage.putString(k, v)
-            is Int -> storage.putInt(k, v)
+        for ((k, v) in next.toMap()) {
+            when (v) {
+                is Boolean -> storage.putBoolean(k, v)
+                is String -> storage.putString(k, v)
+                is Int -> storage.putInt(k, v)
+            }
         }
         state.value = next
     }

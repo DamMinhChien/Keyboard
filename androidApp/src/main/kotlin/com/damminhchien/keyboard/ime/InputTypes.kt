@@ -11,7 +11,8 @@ fun isTextInputWithComposition(inputType: Int): Boolean {
         InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD,
         InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
         InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,
-        InputType.TYPE_TEXT_VARIATION_URI -> false
+        InputType.TYPE_TEXT_VARIATION_URI,
+        -> false
         else -> true
     }
 }

@@ -183,7 +183,12 @@ internal fun RowIcon(icon: ImageVector) {
 
 /** Dòng có tiêu đề (và giá trị bên phải) với phần điều khiển (chip, thanh trượt, ô chọn) nằm bên dưới. */
 @Composable
-internal fun BlockRow(icon: ImageVector, title: String, value: String? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun BlockRow(
+    icon: ImageVector,
+    title: String,
+    value: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.xl, vertical = Spacing.lg)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             RowIcon(icon)

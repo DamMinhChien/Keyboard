@@ -18,17 +18,13 @@ class EnterKeyTest {
     @Test fun done() = assertEquals(EnterKind.DONE, enterKind(6, text))
     @Test fun previous_isNext() = assertEquals(EnterKind.NEXT, enterKind(7, text))
 
-    @Test fun multiLine_isNewlineEvenWithAction() =
-        assertEquals(EnterKind.NEWLINE, enterKind(3, text or multiLine))
+    @Test fun multiLine_isNewlineEvenWithAction() = assertEquals(EnterKind.NEWLINE, enterKind(3, text or multiLine))
 
-    @Test fun noEnterActionFlag_isNewline() =
-        assertEquals(EnterKind.NEWLINE, enterKind(3 or noEnterAction, text))
+    @Test fun noEnterActionFlag_isNewline() = assertEquals(EnterKind.NEWLINE, enterKind(3 or noEnterAction, text))
 
-    @Test fun otherFlagsIgnored() =
-        assertEquals(EnterKind.SEARCH, enterKind(3 or 0x10000000, text))
+    @Test fun otherFlagsIgnored() = assertEquals(EnterKind.SEARCH, enterKind(3 or 0x10000000, text))
 
-    @Test fun multiLineFlagOnNonTextClass_isIgnored() =
-        assertEquals(EnterKind.SEND, enterKind(4, 0x2 or multiLine))
+    @Test fun multiLineFlagOnNonTextClass_isIgnored() = assertEquals(EnterKind.SEND, enterKind(4, 0x2 or multiLine))
 
     @Test fun unknownAction_isNewline() = assertEquals(EnterKind.NEWLINE, enterKind(99, text))
 
