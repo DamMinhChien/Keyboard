@@ -22,4 +22,6 @@
     <string name="whats_new_1_0_3_1">Updated Compose, Kotlin and other core libraries to newer versions.</string>
     <string name="whats_new_1_0_4_1">Fixed the app crashing on open because some text resources were missing from the install package.</string>
     <string name="whats_new_1_0_5_1">Made the install package much smaller: from about 55 MB down to about 5 MB.</string>
+    <string name="whats_new_1_0_6_1">The app icon now has a monochrome layer that follows the themed icons on Android 13 and up.</string>
+    <string name="whats_new_1_0_6_2">The update dialog is tidier and release notes are shown cleaner.</string>
 </resources>

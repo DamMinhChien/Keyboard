@@ -24,4 +24,6 @@
     <string name="whats_new_1_0_3_1">Cập nhật Compose, Kotlin và các thư viện nền tảng lên bản mới.</string>
     <string name="whats_new_1_0_4_1">Sửa lỗi app bị đóng đột ngột khi mở do thiếu tài nguyên chữ trong gói cài đặt.</string>
     <string name="whats_new_1_0_5_1">Giảm dung lượng bản cài đặt từ khoảng 55 MB xuống còn khoảng 5 MB.</string>
+    <string name="whats_new_1_0_6_1">Icon app có thêm lớp đơn sắc, hợp với biểu tượng theo chủ đề màu trên Android 13 trở lên.</string>
+    <string name="whats_new_1_0_6_2">Hộp thoại cập nhật gọn gàng hơn, ghi chú phát hành hiển thị sạch hơn.</string>
 </resources>
