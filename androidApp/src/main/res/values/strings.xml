@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Keyboard</string>
+
+    <!-- Thông báo trên bàn phím -->
+    <string name="notice_image_missing">Không tìm thấy ảnh này nữa</string>
+    <string name="notice_image_unreadable">Không đọc được ảnh này</string>
+    <string name="notice_sticker_missing">Không tìm thấy sticker này nữa</string>
+    <string name="notice_image_not_accepted">Ô nhập này không nhận ảnh. Đã đưa ảnh vào clipboard, hãy dán thủ công.</string>
+    <string name="clip_image_label">Ảnh</string>
+    <string name="clip_image_description">Ảnh đã sao chép</string>
+
+    <!-- Thêm sticker -->
+    <string name="sticker_none_added">Không thêm được ảnh nào (chỉ nhận GIF, PNG, JPG, WebP dưới 8 MB)</string>
+    <string name="sticker_added_partial">Đã thêm %1$d/%2$d ảnh, các ảnh còn lại không hợp lệ</string>
+    <string name="sticker_added">Đã thêm %1$d ảnh</string>
+
+    <!-- Nhập giọng nói -->
+    <string name="voice_unavailable">Máy chưa có dịch vụ nhận giọng nói</string>
+    <string name="voice_err_not_heard">Chưa nghe rõ, thử lại nhé</string>
+    <string name="voice_err_network">Dịch vụ nhận giọng nói cần mạng hoặc đang lỗi</string>
+    <string name="voice_err_audio">Không mở được micro</string>
+    <string name="voice_err_busy">Dịch vụ đang bận, thử lại sau</string>
+    <string name="voice_err_permission">Cần quyền micro</string>
+    <string name="voice_err_stopped">Đã dừng nghe</string>
+    <string name="voice_err_unknown">Không nhận được giọng nói</string>
 </resources>

@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 /** Bảy ô của thanh công cụ, theo thứ tự từ trái sang phải. */
 enum class ToolbarItem { SETTINGS, EDIT, CLIPBOARD, ONE_HANDED, VOICE, EMOJI, THEMES }

@@ -8,7 +8,9 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import com.damminhchien.keyboard.ui.keyboard.VoiceUiState
+import androidx.annotation.StringRes
+import com.damminhchien.keyboard.R
+import com.damminhchien.keyboard.presentation.VoiceUiState
 import kotlin.math.abs
 
 /**
@@ -34,7 +36,7 @@ class VoiceInput(
             return
         }
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            onState(VoiceUiState.Error("Máy chưa có dịch vụ nhận giọng nói"))
+            onState(VoiceUiState.Error(context.getString(R.string.voice_unavailable)))
             return
         }
         val speech = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also {
@@ -100,7 +102,7 @@ class VoiceInput(
             if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
                 onState(VoiceUiState.NeedsPermission)
             } else {
-                onState(VoiceUiState.Error(voiceErrorMessage(error)))
+                onState(VoiceUiState.Error(context.getString(voiceErrorRes(error))))
             }
         }
 
@@ -112,7 +114,7 @@ class VoiceInput(
                 onResult(text)
                 onState(VoiceUiState.Idle)
             } else {
-                onState(VoiceUiState.Error(voiceErrorMessage(SpeechRecognizer.ERROR_NO_MATCH)))
+                onState(VoiceUiState.Error(context.getString(voiceErrorRes(SpeechRecognizer.ERROR_NO_MATCH))))
             }
         }
 
@@ -129,18 +131,19 @@ class VoiceInput(
         bundle?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
 }
 
-/** Đổi mã lỗi `SpeechRecognizer.ERROR_*` thành câu ngắn tiếng Việt. */
-fun voiceErrorMessage(code: Int): String = when (code) {
+/** Đổi mã lỗi `SpeechRecognizer.ERROR_*` thành tài nguyên chuỗi của câu thông báo ngắn. */
+@StringRes
+fun voiceErrorRes(code: Int): Int = when (code) {
     SpeechRecognizer.ERROR_NO_MATCH,
-    SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Chưa nghe rõ, thử lại nhé"
+    SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> R.string.voice_err_not_heard
     SpeechRecognizer.ERROR_NETWORK,
     SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
-    SpeechRecognizer.ERROR_SERVER -> "Dịch vụ nhận giọng nói cần mạng hoặc đang lỗi"
-    SpeechRecognizer.ERROR_AUDIO -> "Không mở được micro"
-    SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Dịch vụ đang bận, thử lại sau"
-    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Cần quyền micro"
-    SpeechRecognizer.ERROR_CLIENT -> "Đã dừng nghe"
-    else -> "Không nhận được giọng nói"
+    SpeechRecognizer.ERROR_SERVER -> R.string.voice_err_network
+    SpeechRecognizer.ERROR_AUDIO -> R.string.voice_err_audio
+    SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> R.string.voice_err_busy
+    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> R.string.voice_err_permission
+    SpeechRecognizer.ERROR_CLIENT -> R.string.voice_err_stopped
+    else -> R.string.voice_err_unknown
 }
 
 /** Đổi âm lượng khoảng -2..10 dB thành 0..1 (kẹp hai đầu). */

@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import com.damminhchien.keyboard.R
 import com.damminhchien.keyboard.ime.StickerStore
 
 private const val MAX_PICK = 20
@@ -27,9 +28,9 @@ class AddStickersActivity : ComponentActivity() {
     }
 
     private fun message(added: Int, total: Int): String = when {
-        added == 0 -> "Không thêm được ảnh nào (chỉ nhận GIF, PNG, JPG, WebP dưới 8 MB)"
-        added < total -> "Đã thêm $added/$total ảnh, các ảnh còn lại không hợp lệ"
-        else -> "Đã thêm $added ảnh"
+        added == 0 -> getString(R.string.sticker_none_added)
+        added < total -> getString(R.string.sticker_added_partial, added, total)
+        else -> getString(R.string.sticker_added, added)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

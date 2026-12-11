@@ -7,6 +7,7 @@
 - **Copy trước, tự chế sau.** Việc gì đã có ở các dự án khác của Chiến (`D:\Project\LandManagement`, `D:\cty\vbdt`) thì xem và chép trước.
 - Phiên bản thư viện khai ở `gradle/libs.versions.toml`, không ghi cứng trong `build.gradle.kts`.
 - Không ghi secret, keystore, `local.properties` vào commit.
+- **Nhánh và phát hành:** làm việc trên `dev`; `main` chỉ nhận merge từ `dev`; tag `vX.Y.Z` chỉ đánh từ `main` (workflow `release.yml` từ chối tag có commit chưa nằm trên `main`). Không sửa trực tiếp trên `main`, trừ hotfix phát hành rồi nhớ merge ngược về `dev`.
 - Commit tiếng Việt, tiền tố Conventional Commits (`feat:`, `fix:`…); hook `.githooks/commit-msg` kiểm tra (bật bằng `git config core.hooksPath .githooks`, đã bật sẵn khi setup).
 
 ## Lệnh thường dùng

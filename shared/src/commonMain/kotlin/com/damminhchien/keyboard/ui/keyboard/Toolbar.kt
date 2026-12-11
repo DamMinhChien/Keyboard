@@ -21,10 +21,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.presentation.KeyAction
+import com.damminhchien.keyboard.presentation.ToolbarItem
+import com.damminhchien.keyboard.presentation.toolbarAction
 import com.damminhchien.keyboard.settings.KeyboardSettings
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.IconSize
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.clipboard_title
+import keyboard.shared.generated.resources.edit_title
+import keyboard.shared.generated.resources.one_handed
+import keyboard.shared.generated.resources.toolbar_emoji
+import keyboard.shared.generated.resources.toolbar_quick_settings
+import keyboard.shared.generated.resources.toolbar_themes
+import keyboard.shared.generated.resources.voice
+import org.jetbrains.compose.resources.stringResource
 
 private fun ToolbarItem.icon(): ImageVector = when (this) {
     ToolbarItem.SETTINGS -> Icons.Outlined.Settings
@@ -36,14 +48,15 @@ private fun ToolbarItem.icon(): ImageVector = when (this) {
     ToolbarItem.THEMES -> Icons.Outlined.Palette
 }
 
+@Composable
 private fun ToolbarItem.description(): String = when (this) {
-    ToolbarItem.SETTINGS -> "Cài đặt nhanh"
-    ToolbarItem.EDIT -> "Sửa văn bản"
-    ToolbarItem.CLIPBOARD -> "Bảng tạm"
-    ToolbarItem.ONE_HANDED -> "Chế độ một tay"
-    ToolbarItem.VOICE -> "Giọng nói"
-    ToolbarItem.EMOJI -> "Emoji"
-    ToolbarItem.THEMES -> "Chủ đề"
+    ToolbarItem.SETTINGS -> stringResource(Res.string.toolbar_quick_settings)
+    ToolbarItem.EDIT -> stringResource(Res.string.edit_title)
+    ToolbarItem.CLIPBOARD -> stringResource(Res.string.clipboard_title)
+    ToolbarItem.ONE_HANDED -> stringResource(Res.string.one_handed)
+    ToolbarItem.VOICE -> stringResource(Res.string.voice)
+    ToolbarItem.EMOJI -> stringResource(Res.string.toolbar_emoji)
+    ToolbarItem.THEMES -> stringResource(Res.string.toolbar_themes)
 }
 
 @Composable
@@ -59,7 +72,7 @@ internal fun Toolbar(theme: KeyboardTheme, settings: KeyboardSettings, onAction:
                     item.icon(),
                     contentDescription = item.description(),
                     tint = if (active) theme.accentColor() else Color(theme.toolbarIconColor),
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(IconSize.lg),
                 )
             }
         }

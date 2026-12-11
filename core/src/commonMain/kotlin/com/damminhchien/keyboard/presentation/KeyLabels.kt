@@ -1,4 +1,4 @@
-package com.damminhchien.keyboard.ui.keyboard
+package com.damminhchien.keyboard.presentation
 
 import com.damminhchien.keyboard.ime.EnterKind
 import com.damminhchien.keyboard.ime.InputMode
@@ -8,15 +8,18 @@ import com.damminhchien.keyboard.keyboard.ShiftState
 /** Biểu tượng vẽ bằng icon thay cho chữ trên phím Enter. */
 enum class EnterIcon { SEARCH, SEND }
 
-/** Hiển thị phím Enter: đúng một trong [text] hoặc [icon] khác null. */
-data class EnterDisplay(val text: String?, val icon: EnterIcon?)
+/** Chữ trên phím Enter; bản dịch do tầng UI lấy theo giá trị này. */
+enum class EnterWord { GO, NEXT }
+
+/** Hiển thị phím Enter: đúng một trong [text] (ký hiệu), [icon] hoặc [word] khác null. */
+data class EnterDisplay(val text: String?, val icon: EnterIcon?, val word: EnterWord? = null)
 
 fun enterDisplay(kind: EnterKind): EnterDisplay = when (kind) {
     EnterKind.NEWLINE -> EnterDisplay("↵", null)
-    EnterKind.GO -> EnterDisplay("Đi", null)
+    EnterKind.GO -> EnterDisplay(null, null, EnterWord.GO)
     EnterKind.SEARCH -> EnterDisplay(null, EnterIcon.SEARCH)
     EnterKind.SEND -> EnterDisplay(null, EnterIcon.SEND)
-    EnterKind.NEXT -> EnterDisplay("Tiếp", null)
+    EnterKind.NEXT -> EnterDisplay(null, null, EnterWord.NEXT)
     EnterKind.DONE -> EnterDisplay("✓", null)
 }
 

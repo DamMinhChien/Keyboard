@@ -1,71 +1,71 @@
 package com.damminhchien.keyboard.ui.app
 
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.LayoutDirection
-import kotlin.math.roundToInt
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TextFormat
-import androidx.compose.material.icons.outlined.TextFormat
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.TextFormat
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import cafe.adriel.voyager.navigator.tab.TabOptions
@@ -74,14 +74,26 @@ import com.damminhchien.keyboard.settings.SettingsStore
 import com.damminhchien.keyboard.settings.withThemeSelected
 import com.damminhchien.keyboard.theme.CUSTOM_THEME_ID
 import com.damminhchien.keyboard.theme.Themes
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Palette
+import com.damminhchien.keyboard.ui.Spacing
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.nav_fonts
+import keyboard.shared.generated.resources.nav_settings
+import keyboard.shared.generated.resources.nav_themes
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import kotlin.math.roundToInt
 
 /** Khóa tab Cài đặt, trùng `AppIntents.TAB_SETTINGS` bên androidApp. */
 private const val TAB_SETTINGS_KEY = "settings"
 
 private object HomeTab : Tab {
     override val options: TabOptions
-        @Composable get() = remember { TabOptions(0u, "Giao diện") }
+        @Composable get() {
+            val title = stringResource(Res.string.nav_themes)
+            return remember(title) { TabOptions(0u, title) }
+        }
 
     @Composable
     override fun Content() {
@@ -108,7 +120,10 @@ private object HomeTab : Tab {
 
 private object FontsTab : Tab {
     override val options: TabOptions
-        @Composable get() = remember { TabOptions(1u, "Phông chữ") }
+        @Composable get() {
+            val title = stringResource(Res.string.nav_fonts)
+            return remember(title) { TabOptions(1u, title) }
+        }
 
     @Composable
     override fun Content() {
@@ -120,7 +135,10 @@ private object FontsTab : Tab {
 
 private object SettingsTab : Tab {
     override val options: TabOptions
-        @Composable get() = remember { TabOptions(2u, "Cài đặt") }
+        @Composable get() {
+            val title = stringResource(Res.string.nav_settings)
+            return remember(title) { TabOptions(2u, title) }
+        }
 
     @Composable
     override fun Content() {
@@ -234,15 +252,14 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val minCenter = with(density) { (NavCorner + NavHumpHalfWidth).toPx() }
     val centerX = if (widthPx <= 0f) 0f else (fraction * widthPx).coerceIn(minCenter, widthPx - minCenter)
     val ring = remember {
-        Brush.sweepGradient(listOf(Color(0xFF00E5FF), Color(0xFFBF5AF2), Color(0xFFFF2DAA), Color(0xFFFFD60A), Color(0xFF00E5FF)))
+        Brush.sweepGradient(Palette.brandRing)
     }
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(Modifier.fillMaxWidth().height(NavHeight + bottomInset).onSizeChanged { widthPx = it.width.toFloat() }) {
         Surface(
             modifier = Modifier.matchParentSize(),
             shape = HumpShape(centerX),
-            // Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng.
-            color = if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh,
+            color = navSurface(colors),
             shadowElevation = 16.dp,
         ) {}
         Row(Modifier.matchParentSize().padding(top = NavHump, bottom = bottomInset)) {
@@ -256,9 +273,9 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                         .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) }),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(Spacing.lg))
                     // Mục đang chọn: icon nằm trong vòng tròn nổi, chỗ này chừa trống.
-                    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(IconSize.xxl), contentAlignment = Alignment.Center) {
                         if (!selected) Icon(iconOf(tab, false), contentDescription = null, tint = tint)
                     }
                     Text(
@@ -267,7 +284,7 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                         maxLines = 1,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = Spacing.xs),
                     )
                 }
             }
@@ -275,11 +292,11 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
         if (widthPx > 0f) {
             Box(
                 Modifier
-                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), 4.dp.roundToPx()) }
+                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), Spacing.xs.roundToPx()) }
                     .size(NavCircle)
-                    .shadow(10.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
-                    .background(if (colors.background.luminance() > 0.5f) Color.White else colors.surfaceContainerHigh, CircleShape)
-                    .border(2.5.dp, ring, CircleShape),
+                    .shadow(NavCircleShadow, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
+                    .background(navSurface(colors), CircleShape)
+                    .border(NavCircleRing, ring, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Crossfade(current, label = "navIcon") { t ->
@@ -289,3 +306,16 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
         }
     }
 }
+
+private val NavCircleShadow = 10.dp
+private val NavCircleRing = 2.5.dp
+
+private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
+
+/** Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng. */
+private fun navSurface(colors: ColorScheme): Color =
+    if (colors.background.luminance() > LIGHT_BACKGROUND_LUMINANCE) {
+        Palette.navSurfaceLight
+    } else {
+        colors.surfaceContainerHigh
+    }

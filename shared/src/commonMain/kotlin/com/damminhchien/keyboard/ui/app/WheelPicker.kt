@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.damminhchien.keyboard.ui.Corner
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
@@ -74,7 +75,7 @@ internal fun WheelPicker(
     Box(modifier.fillMaxWidth().height(ItemHeight * VISIBLE_ROWS)) {
         Box(
             Modifier.align(Alignment.Center).fillMaxWidth().height(ItemHeight)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(Corner.md))
                 .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = BAND_ALPHA)),
         )
         LazyColumn(

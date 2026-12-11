@@ -142,7 +142,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7bc539edfe826b6c60b54a42640acacad268ea21177cc48901da5726d86990be
+  content_hash: sha256:8f15f0130ce3adc425265b1248e8de21d6c141a47d6d35b6b19a2cd58319b058
 - kind: project-relative
   target: antigravity
   value: .agents/skills/brainstorming
@@ -1744,7 +1744,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:dab604f559cb5063f429d3da7e6665c157d09a226ce9f0d52b240fddfe62c673
+  content_hash: sha256:704ec4639d01ab5676f94c7cc05120e38171c115724ee3f834c9ae4444fffbe7
 - kind: project-relative
   target: claude
   value: .claude/skills/brainstorming
@@ -3725,7 +3725,7 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/rules/00-project-keyboard.md: sha256:284286679e78a5c5aaf9a1dc476f744bb454feb7d7643bfe08a94fb7105b2b87
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:663d07aa92c70ecdf620a03a2e80e0b90206b49579985b2bcfdb2b28953fff05
-  .agents/rules/20-code-kotlin-compose.md: sha256:7bc539edfe826b6c60b54a42640acacad268ea21177cc48901da5726d86990be
+  .agents/rules/20-code-kotlin-compose.md: sha256:8f15f0130ce3adc425265b1248e8de21d6c141a47d6d35b6b19a2cd58319b058
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .agents/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e
@@ -3886,7 +3886,7 @@ local_deployed_file_hashes:
   .claude/agents/verifier.md: sha256:982a8b100a0ddebd9c39866408de4650d3ec716fe41f6200184546f792aae352
   .claude/rules/00-project-keyboard.md: sha256:f4f473da52faa5364c47310bd990283e56946af584335410c01f8d46f2412590
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:6e23a43ce91079574cc4e987db7748d88e5c771bef5fd59aa654c54edc45f3fb
-  .claude/rules/20-code-kotlin-compose.md: sha256:dab604f559cb5063f429d3da7e6665c157d09a226ce9f0d52b240fddfe62c673
+  .claude/rules/20-code-kotlin-compose.md: sha256:704ec4639d01ab5676f94c7cc05120e38171c115724ee3f834c9ae4444fffbe7
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .claude/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e

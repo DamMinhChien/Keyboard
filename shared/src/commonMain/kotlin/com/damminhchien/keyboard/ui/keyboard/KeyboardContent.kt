@@ -1,6 +1,5 @@
 package com.damminhchien.keyboard.ui.keyboard
 
-import com.damminhchien.keyboard.font.KeyFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -47,19 +46,44 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.damminhchien.keyboard.font.KeyFonts
 import com.damminhchien.keyboard.keyboard.Key
 import com.damminhchien.keyboard.keyboard.KeyboardPage
 import com.damminhchien.keyboard.keyboard.Layouts
 import com.damminhchien.keyboard.keyboard.ShiftState
+import com.damminhchien.keyboard.presentation.EnterIcon
+import com.damminhchien.keyboard.presentation.EnterWord
+import com.damminhchien.keyboard.presentation.KeyAction
+import com.damminhchien.keyboard.presentation.KeyboardMetrics
+import com.damminhchien.keyboard.presentation.KeyboardPanel
+import com.damminhchien.keyboard.presentation.KeyboardUiState
+import com.damminhchien.keyboard.presentation.enterDisplay
+import com.damminhchien.keyboard.presentation.previewRect
+import com.damminhchien.keyboard.presentation.shiftDisplay
+import com.damminhchien.keyboard.presentation.showsPreview
+import com.damminhchien.keyboard.presentation.swappedOneHanded
+import com.damminhchien.keyboard.presentation.voiceLanguageLabel
 import com.damminhchien.keyboard.settings.OneHandedMode
 import com.damminhchien.keyboard.settings.spaceLabel
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.Alpha
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.IconSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.panels.ClipboardPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EditPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.EmojiPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.QuickSettingsPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.kb_enter_go
+import keyboard.shared.generated.resources.kb_enter_next
+import keyboard.shared.generated.resources.kb_enter_search
+import keyboard.shared.generated.resources.kb_enter_send
+import keyboard.shared.generated.resources.kb_exit_one_handed
+import keyboard.shared.generated.resources.kb_swap_side
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Toàn bộ giao diện bàn phím: thanh công cụ, thân phím hoặc một bảng (emoji, bảng tạm...).
@@ -98,7 +122,7 @@ fun KeyboardContent(
             .onGloballyPositioned { rootBounds = it.boundsInRoot() },
     ) {
         OneHandedFrame(settings.oneHandedMode, frameHeight, theme, onAction) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.xxs, vertical = Spacing.xs)) {
                 val panel = uiState.panel
                 if (panel != null) {
                     // Bảng tự vẽ tiêu đề, thay cả thanh công cụ lẫn thân phím và giữ nguyên chiều cao.
@@ -185,10 +209,10 @@ private fun OneHandedFrame(
 @Composable
 private fun OneHandedSide(modifier: Modifier, theme: KeyboardTheme, onAction: (KeyAction) -> Unit) {
     Column(modifier.fillMaxHeight()) {
-        SideIconButton(theme, Icons.Outlined.SwapHoriz, "Đổi bên") {
+        SideIconButton(theme, Icons.Outlined.SwapHoriz, stringResource(Res.string.kb_swap_side)) {
             onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = swappedOneHanded(it.oneHandedMode)) })
         }
-        SideIconButton(theme, Icons.Outlined.OpenInFull, "Thoát chế độ một tay") {
+        SideIconButton(theme, Icons.Outlined.OpenInFull, stringResource(Res.string.kb_exit_one_handed)) {
             onAction(KeyAction.ChangeSettings { it.copy(oneHandedMode = OneHandedMode.OFF) })
         }
     }
@@ -205,7 +229,12 @@ private fun ColumnScope.SideIconButton(
         Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = description, tint = Color(theme.toolbarIconColor), modifier = Modifier.size(24.dp))
+        Icon(
+            icon,
+            contentDescription = description,
+            tint = Color(theme.toolbarIconColor),
+            modifier = Modifier.size(IconSize.xl),
+        )
     }
 }
 
@@ -273,7 +302,7 @@ private fun RowScope.KeyCell(
     }
 
     Box(
-        Modifier.weight(spec.weight).fillMaxSize().padding(2.dp)
+        Modifier.weight(spec.weight).fillMaxSize().padding(Spacing.xxs)
             .onGloballyPositioned { bounds = it.boundsInRoot() }
             .themedKey(theme, pressed, spec.function, col, phase)
             .then(if (spec.highlighted) Modifier.background(Color(theme.keyTextColor)) else Modifier)
@@ -322,7 +351,7 @@ private fun RowScope.KeyCell(
                 EnterIcon.SEARCH -> Icons.Outlined.Search
                 EnterIcon.SEND -> Icons.AutoMirrored.Outlined.Send
             }
-            Icon(vector, contentDescription = spec.label, tint = textColor, modifier = Modifier.size(24.dp))
+            Icon(vector, contentDescription = spec.label, tint = textColor, modifier = Modifier.size(IconSize.xl))
         } else {
             Text(
                 spec.label,
@@ -337,23 +366,24 @@ private fun RowScope.KeyCell(
         if (spec.hint != null) {
             Text(
                 spec.hint.toString(),
-                color = Color(theme.keyTextColor).copy(alpha = 0.6f),
-                fontSize = 10.sp,
-                modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 2.dp),
+                color = Color(theme.keyTextColor).copy(alpha = Alpha.MUTED_TEXT),
+                fontSize = FontSize.xxs,
+                modifier = Modifier.align(Alignment.TopEnd).padding(end = Spacing.xs, top = Spacing.xxs),
             )
         }
         if (spec.hintIcon != null) {
             Icon(
                 spec.hintIcon,
                 contentDescription = null,
-                tint = Color(theme.keyTextColor).copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 3.dp).size(11.dp),
+                tint = Color(theme.keyTextColor).copy(alpha = Alpha.MUTED_TEXT),
+                modifier = Modifier.align(Alignment.TopEnd)
+                    .padding(end = Spacing.xs, top = HintTopPadding).size(HintIconSize),
             )
         }
         if (spec.underline) {
             Box(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
-                    .width(16.dp).height(2.dp).background(textColor),
+                Modifier.align(Alignment.BottomCenter).padding(bottom = Spacing.sm)
+                    .width(UnderlineWidth).height(Spacing.xxs).background(textColor),
             )
         }
     }
@@ -382,6 +412,7 @@ private data class KeySpec(
     val underline: Boolean = false,
 )
 
+@Composable
 private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
     val state = ui.keyboardState
     val settings = ui.settings
@@ -425,12 +456,24 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
         Key.Period -> KeySpec(".", KeyAction.Char('.'), function = true, preview = preview)
         Key.Enter -> {
             val d = enterDisplay(ui.enterKind)
+            val label = d.text ?: stringResource(
+                when {
+                    d.word == EnterWord.GO -> Res.string.kb_enter_go
+                    d.word == EnterWord.NEXT -> Res.string.kb_enter_next
+                    d.icon == EnterIcon.SEARCH -> Res.string.kb_enter_search
+                    else -> Res.string.kb_enter_send
+                },
+            )
             KeySpec(
-                label = d.text ?: if (d.icon == EnterIcon.SEARCH) "Tìm kiếm" else "Gửi",
+                label = label,
                 action = KeyAction.Enter, weight = 1.5f, function = true,
-                fontSize = if ((d.text?.length ?: 0) > 1) 16 else 22,
+                fontSize = if (label.length > 1 && d.icon == null) 16 else 22,
                 icon = d.icon,
             )
         }
     }
 }
+
+private val HintTopPadding = 3.dp
+private val HintIconSize = 11.dp
+private val UnderlineWidth = 16.dp

@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Delete
@@ -34,14 +34,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.clipboard.ClipItem
 import com.damminhchien.keyboard.clipboard.ClipRetention
+import com.damminhchien.keyboard.presentation.ClipOp
+import com.damminhchien.keyboard.presentation.KeyAction
 import com.damminhchien.keyboard.theme.KeyboardTheme
-import com.damminhchien.keyboard.ui.keyboard.ClipOp
-import com.damminhchien.keyboard.ui.keyboard.KeyAction
+import com.damminhchien.keyboard.ui.Alpha
+import com.damminhchien.keyboard.ui.ControlSize
+import com.damminhchien.keyboard.ui.Corner
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.clip_clear_unpinned
+import keyboard.shared.generated.resources.clip_disabled
+import keyboard.shared.generated.resources.clip_empty
+import keyboard.shared.generated.resources.clip_no_pinned
+import keyboard.shared.generated.resources.clip_show_all
+import keyboard.shared.generated.resources.clip_show_pinned
+import keyboard.shared.generated.resources.clip_unpin
+import keyboard.shared.generated.resources.clipboard_title
+import keyboard.shared.generated.resources.common_delete
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Bảng tạm thay cho vùng phím: tiêu đề giữa, nút quay lại trái, nút ghim ở phải tiêu đề để lọc mục đã ghim.
@@ -69,20 +84,32 @@ fun ClipboardPanel(
     val shown = if (onlyPinned) items.filter { it.pinned } else items
     Column(modifier.fillMaxWidth().height(height)) {
         PanelHeader(
-            title = "Bảng tạm",
+            title = stringResource(Res.string.clipboard_title),
             theme = theme,
             onBack = { onAction(KeyAction.ClosePanel) },
             trailing = {
                 if (items.any { !it.pinned }) {
                     IconButton(onClick = { onAction(KeyAction.Clip(ClipOp.CLEAR)) }) {
-                        Icon(Icons.Outlined.DeleteSweep, contentDescription = "Xóa các mục chưa ghim", tint = iconColor)
+                        Icon(
+                            Icons.Outlined.DeleteSweep,
+                            contentDescription = stringResource(Res.string.clip_clear_unpinned),
+                            tint = iconColor,
+                        )
                     }
                 }
                 IconButton(onClick = { onlyPinned = !onlyPinned }) {
                     if (onlyPinned) {
-                        Icon(Icons.Filled.PushPin, contentDescription = "Hiện tất cả", tint = theme.accentColor())
+                        Icon(
+                            Icons.Filled.PushPin,
+                            contentDescription = stringResource(Res.string.clip_show_all),
+                            tint = theme.accentColor(),
+                        )
                     } else {
-                        Icon(Icons.Outlined.PushPin, contentDescription = "Chỉ hiện mục đã ghim", tint = iconColor)
+                        Icon(
+                            Icons.Outlined.PushPin,
+                            contentDescription = stringResource(Res.string.clip_show_pinned),
+                            tint = iconColor,
+                        )
                     }
                 }
             },
@@ -91,27 +118,27 @@ fun ClipboardPanel(
             Text(
                 notice,
                 color = theme.accentColor(),
-                fontSize = 12.sp,
+                fontSize = FontSize.sm,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.xs),
             )
         } else if (!historyEnabled) {
             Text(
-                "Lịch sử bảng tạm đang tắt trong Cài đặt",
-                color = textColor.copy(alpha = 0.7f),
-                fontSize = 12.sp,
+                stringResource(Res.string.clip_disabled),
+                color = textColor.copy(alpha = Alpha.DIM_TEXT),
+                fontSize = FontSize.sm,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.xs),
             )
         }
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (shown.isEmpty()) {
                 Text(
-                    if (items.isEmpty()) "Chưa có gì được sao chép" else "Chưa có mục nào được ghim",
-                    color = textColor.copy(alpha = 0.7f),
-                    fontSize = 14.sp,
+                    stringResource(if (items.isEmpty()) Res.string.clip_empty else Res.string.clip_no_pinned),
+                    color = textColor.copy(alpha = Alpha.DIM_TEXT),
+                    fontSize = FontSize.lg,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),
                 )
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
@@ -136,43 +163,47 @@ private fun ClipRow(
     val iconColor = Color(theme.toolbarIconColor)
     val imageUri = item.imageUri
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        Modifier.fillMaxWidth().heightIn(min = ControlSize.touchTarget),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (imageUri != null) {
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = ControlSize.touchTarget)
                     .clickable { onPasteImage(imageUri) }
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
                 contentAlignment = Alignment.CenterStart,
             ) {
-                imageContent(imageUri, Modifier.size(width = 96.dp, height = 56.dp).clip(RoundedCornerShape(6.dp)))
+                imageContent(imageUri, Modifier.size(width = 96.dp, height = 56.dp).clip(RoundedCornerShape(Corner.xs)))
             }
         } else {
             Text(
                 item.text,
                 color = Color(theme.keyTextColor),
-                fontSize = 15.sp,
+                fontSize = FontSize.xl,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = ControlSize.touchTarget)
                     .clickable { onAction(KeyAction.CommitText(item.text)) }
-                    .padding(horizontal = 12.dp, vertical = 14.dp),
+                    .padding(horizontal = Spacing.lg, vertical = 14.dp),
             )
         }
         IconButton(onClick = { onAction(KeyAction.Clip(if (item.pinned) ClipOp.UNPIN else ClipOp.PIN, item.key)) }) {
             if (item.pinned) {
-                Icon(Icons.Filled.PushPin, contentDescription = "Bỏ ghim", tint = theme.accentColor())
+                Icon(
+                    Icons.Filled.PushPin,
+                    contentDescription = stringResource(Res.string.clip_unpin),
+                    tint = theme.accentColor(),
+                )
             } else {
                 Icon(Icons.Outlined.PushPin, contentDescription = "Ghim", tint = iconColor)
             }
         }
         IconButton(onClick = { onAction(KeyAction.Clip(ClipOp.DELETE, item.key)) }) {
-            Icon(Icons.Outlined.Delete, contentDescription = "Xóa", tint = iconColor)
+            Icon(Icons.Outlined.Delete, contentDescription = stringResource(Res.string.common_delete), tint = iconColor)
         }
     }
 }

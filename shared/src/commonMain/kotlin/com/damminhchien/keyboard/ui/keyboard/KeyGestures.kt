@@ -9,11 +9,12 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.positionChange
 import com.damminhchien.keyboard.ime.BackspaceRepeat
-import kotlin.math.abs
+import com.damminhchien.keyboard.presentation.dragSteps
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 /**
  * Chạm thường: [onTap] khi nhả trước [longPressMillis]. Giữ đủ lâu thì gọi [onLongPressArmed] (để đổi bong bóng),

@@ -1,5 +1,7 @@
 <div align="center">
 
+**Tiếng Việt** | [English](README.en.md)
+
 # Keyboard
 
 **Bàn phím Android gõ tiếng Việt, giao diện LED phát sáng, chạy ngoại tuyến.**
@@ -120,14 +122,19 @@ Không có `.env` thì bản release không được ký.
 
 Phát hành chạy tự động bằng GitHub Actions khi đánh tag:
 
-1. Sửa `android-versionName` (và tăng `android-versionCode`) trong `gradle/libs.versions.toml`, ví dụ `1.0.1`, rồi commit.
-2. Đánh tag trùng phiên bản và đẩy lên:
+Quy ước nhánh: làm trên `dev`, `main` chỉ nhận merge từ `dev`, tag chỉ đánh từ `main`.
+
+1. Trên `dev`, sửa `android-versionName` (và tăng `android-versionCode`) trong `gradle/libs.versions.toml`, ví dụ `1.0.1`, rồi commit.
+2. Merge `dev` vào `main`, chuyển sang `main`, đánh tag trùng phiên bản và đẩy lên:
 
    ```powershell
+   git checkout main
+   git merge dev
+   git push origin main
    git tag v1.0.1
    git push origin v1.0.1
    ```
-3. Workflow [`release.yml`](.github/workflows/release.yml) kiểm tra tag khớp `versionName`, chạy detekt và test,
+3. Workflow [`release.yml`](.github/workflows/release.yml) kiểm tra commit của tag đã nằm trên `main` và tag khớp `versionName`, chạy detekt và test,
    build APK, ký bằng keystore trong secrets, rồi tạo GitHub Release kèm APK, mã SHA-256 và ghi chú tự sinh.
    Tag có hậu tố (`v1.1.0-beta.1`) được đánh dấu là bản tiền phát hành.
 

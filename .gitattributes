@@ -1,1 +1,7 @@
 .githooks/* text eol=lf
+
+# Bộ công cụ agent (bản sinh bởi apm install): không tính vào thống kê ngôn ngữ trên GitHub
+.apm/** linguist-vendored
+.claude/** linguist-vendored
+.agents/** linguist-vendored
+.codex/** linguist-vendored

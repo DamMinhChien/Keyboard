@@ -20,8 +20,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.damminhchien.keyboard.theme.KeyboardTheme
+import com.damminhchien.keyboard.ui.FontSize
+import com.damminhchien.keyboard.ui.Spacing
+import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.common_back
+import org.jetbrains.compose.resources.stringResource
 
 /** Chiều cao hàng trên cùng (thanh công cụ, gợi ý, tiêu đề bảng). */
 val TopRowHeight: Dp = 40.dp
@@ -44,19 +48,23 @@ fun PanelHeader(
             Modifier.align(Alignment.CenterStart).size(TopRowHeight).clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại", tint = Color(theme.toolbarIconColor))
+            Icon(
+                Icons.AutoMirrored.Outlined.ArrowBack,
+                contentDescription = stringResource(Res.string.common_back),
+                tint = Color(theme.toolbarIconColor),
+            )
         }
         Text(
             title,
             color = Color(theme.keyTextColor),
-            fontSize = 16.sp,
+            fontSize = FontSize.xxl,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = TopRowHeight + 8.dp),
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = TopRowHeight + Spacing.md),
         )
         Row(
-            Modifier.align(Alignment.CenterEnd).height(TopRowHeight).padding(end = 4.dp),
+            Modifier.align(Alignment.CenterEnd).height(TopRowHeight).padding(end = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
             content = trailing,
         )
