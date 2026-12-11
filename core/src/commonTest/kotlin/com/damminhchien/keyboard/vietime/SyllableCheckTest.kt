@@ -66,6 +66,21 @@ class SyllableCheckTest {
         assertEquals("android", typed("android", InputMode.VNI))
     }
 
+    @Test fun goLapPhimDauDeHuyDauRoiGoTiepThanhTuAnh() {
+        assertEquals("pú", typed("pus"))
+        assertEquals("pus", typed("puss"))
+        assertEquals("push", typed("pussh"))
+        // Gõ thẳng chữ h sau pú: púh không phải âm tiết nên giữ nguyên chữ đã gõ.
+        assertEquals("push", typed("push"))
+    }
+
+    @Test fun baLanPhimDauChoRaHaiChuGiongNhau() = assertEquals("pass", typed("passs"))
+
+    @Test fun lapPhimKhiChuaCoDauHienRaThiGiuNguyenChuDaGo() {
+        assertEquals("class", typed("class"))
+        assertEquals("stress", typed("stress"))
+    }
+
     @Test fun tatKiemTraThiGoTuDoNhuCu() = assertNotEquals("android", typed("android", strict = false))
 
     @Test fun xoaLuiTrongTuBiKhoiPhuc() {

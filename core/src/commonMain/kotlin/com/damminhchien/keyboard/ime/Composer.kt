@@ -15,16 +15,37 @@ class Composer(var mode: InputMode) {
     /** Bật thì từ không phải âm tiết tiếng Việt ("android", "text") được giữ nguyên chữ đã gõ, không bỏ dấu. */
     var strict: Boolean = true
 
+    private fun convert(s: String): String = runCatching {
+        when (mode) {
+            InputMode.TELEX -> Telex.telexToVietnamese(s)
+            InputMode.VNI -> VNI.VNIToVietnamese(s)
+            InputMode.ENGLISH -> s
+        }
+    }.getOrDefault(s).ifEmpty { s }
+
     private fun displayOf(s: String): String {
         if (s.isEmpty()) return ""
-        val converted = runCatching {
-            when (mode) {
-                InputMode.TELEX -> Telex.telexToVietnamese(s)
-                InputMode.VNI -> VNI.VNIToVietnamese(s)
-                InputMode.ENGLISH -> s
-            }
-        }.getOrDefault(s).ifEmpty { s }
-        return if (strict && !isPlausibleSyllable(converted)) s else converted
+        val converted = convert(s)
+        return if (!strict || isPlausibleSyllable(converted) || undidTone(s)) converted else s
+    }
+
+    /**
+     * True nếu trong [s] có lần gõ lặp phím dấu để hủy dấu của một âm tiết đang hợp lệ: "pus" hiện "pú",
+     * gõ thêm `s` thì hủy dấu thành "pus", rồi gõ `h` ra "push". Khi đó chữ hiển thị là chữ đã hủy dấu,
+     * không phải chuỗi thô (nếu không sẽ ra "puss", "pussh"). Lặp phím mà trước đó chưa hề hiện dấu
+     * ("class", "stress") thì không tính: những từ này vẫn giữ nguyên chữ đã gõ.
+     */
+    private fun undidTone(s: String): Boolean {
+        if (mode != InputMode.TELEX) return false
+        return s.indices.any { j ->
+            val key = s[j].lowercaseChar()
+            if (key !in Telex.TONES) return@any false
+            val before = s.substring(0, j)
+            val firstVowel = before.indexOfFirst { it.lowercaseChar() in VOWEL_LETTERS }
+            val earlier = if (firstVowel < 0) 0 else before.drop(firstVowel).count { it.lowercaseChar() == key }
+            val shown = convert(before)
+            earlier == 1 && shown != before && isPlausibleSyllable(shown)
+        }
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
@@ -92,4 +113,8 @@ class Composer(var mode: InputMode) {
     }
 
     private fun Char.isAsciiLetter() = this in 'a'..'z' || this in 'A'..'Z'
+
+    private companion object {
+        const val VOWEL_LETTERS = "aeiouy"
+    }
 }
