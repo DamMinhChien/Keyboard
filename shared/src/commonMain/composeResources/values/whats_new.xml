@@ -23,4 +23,5 @@
     <string name="whats_new_1_0_2_1">Thêm mục Liên hệ tác giả trong Cài đặt: gửi Gmail hoặc nhắn Zalo cho tác giả.</string>
     <string name="whats_new_1_0_3_1">Cập nhật Compose, Kotlin và các thư viện nền tảng lên bản mới.</string>
     <string name="whats_new_1_0_4_1">Sửa lỗi app bị đóng đột ngột khi mở do thiếu tài nguyên chữ trong gói cài đặt.</string>
+    <string name="whats_new_1_0_5_1">Giảm dung lượng bản cài đặt từ khoảng 55 MB xuống còn khoảng 5 MB.</string>
 </resources>

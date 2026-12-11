@@ -21,4 +21,5 @@
     <string name="whats_new_1_0_2_1">Added Contact the author in Settings: email or message the author on Zalo.</string>
     <string name="whats_new_1_0_3_1">Updated Compose, Kotlin and other core libraries to newer versions.</string>
     <string name="whats_new_1_0_4_1">Fixed the app crashing on open because some text resources were missing from the install package.</string>
+    <string name="whats_new_1_0_5_1">Made the install package much smaller: from about 55 MB down to about 5 MB.</string>
 </resources>
