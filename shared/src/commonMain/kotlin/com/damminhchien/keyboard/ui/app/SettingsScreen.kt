@@ -80,6 +80,7 @@ import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
+import com.damminhchien.keyboard.ui.label
 import com.damminhchien.keyboard.update.ReleaseInfo
 import com.damminhchien.keyboard.update.UpdateResult
 import keyboard.shared.generated.resources.Res
@@ -345,7 +346,7 @@ private fun ClipboardSection(settings: KeyboardSettings, onChange: SettingsChang
                 ChoiceRow(
                     Icons.Outlined.Schedule,
                     stringResource(Res.string.settings_retention),
-                    ClipRetention.entries.map { it to it.label },
+                    ClipRetention.entries.map { it to it.label() },
                     settings.clipboardRetention,
                 ) { r -> onChange { it.copy(clipboardRetention = r) } }
             }

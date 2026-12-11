@@ -49,6 +49,7 @@ import com.damminhchien.keyboard.ui.Spacing
 import com.damminhchien.keyboard.ui.keyboard.KeyAction
 import com.damminhchien.keyboard.ui.keyboard.PanelHeader
 import com.damminhchien.keyboard.ui.keyboard.accentColor
+import com.damminhchien.keyboard.ui.label
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.toolbar_quick_settings
 import org.jetbrains.compose.resources.stringResource
@@ -76,7 +77,9 @@ fun QuickSettingsPanel(
             quickTiles(settings).chunked(4).forEach { row ->
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     row.forEach { tile ->
-                        QuickTileCell(tile, theme, Modifier.weight(1f).fillMaxHeight()) { onAction(quickTileAction(tile.id)) }
+                        QuickTileCell(tile, tile.label(settings), theme, Modifier.weight(1f).fillMaxHeight()) {
+                            onAction(quickTileAction(tile.id))
+                        }
                     }
                     // Hàng cuối thiếu ô thì chừa chỗ để ô không bị kéo giãn.
                     repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -87,7 +90,13 @@ fun QuickSettingsPanel(
 }
 
 @Composable
-private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modifier, onClick: () -> Unit) {
+private fun QuickTileCell(
+    tile: QuickTile,
+    label: String,
+    theme: KeyboardTheme,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     val accent = theme.accentColor()
     val shape = RoundedCornerShape(Corner.md)
     // Ô đang bật: nền ngả màu nhấn, viền màu nhấn, chữ đậm. Ô đang tắt: nền phím thường, icon và chữ mờ hơn.
@@ -107,7 +116,7 @@ private fun QuickTileCell(tile: QuickTile, theme: KeyboardTheme, modifier: Modif
         Icon(tile.id.quickTileIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(IconSize.lg))
         Spacer(Modifier.height(Spacing.xs))
         Text(
-            tile.label,
+            label,
             color = textColor,
             fontSize = FontSize.xs,
             fontWeight = if (tile.active) FontWeight.SemiBold else FontWeight.Normal,

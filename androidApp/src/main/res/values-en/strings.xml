@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Keyboard</string>
+
+    <!-- Keyboard notices -->
+    <string name="notice_image_missing">This image can no longer be found</string>
+    <string name="notice_image_unreadable">Could not read this image</string>
+    <string name="notice_sticker_missing">This sticker can no longer be found</string>
+    <string name="notice_image_not_accepted">This field does not accept images. The image was put on the clipboard, paste it manually.</string>
+    <string name="clip_image_label">Image</string>
+    <string name="clip_image_description">Copied image</string>
+
+    <!-- Add stickers -->
+    <string name="sticker_none_added">No images could be added (only GIF, PNG, JPG, WebP under 8 MB)</string>
+    <string name="sticker_added_partial">Added %1$d/%2$d images, the rest are not valid</string>
+    <string name="sticker_added">Added %1$d images</string>
+
+    <!-- Voice input -->
+    <string name="voice_unavailable">This device has no speech recognition service</string>
+    <string name="voice_err_not_heard">Could not hear you clearly, please try again</string>
+    <string name="voice_err_network">The speech service needs a network connection or is having problems</string>
+    <string name="voice_err_audio">Could not open the microphone</string>
+    <string name="voice_err_busy">The service is busy, try again later</string>
+    <string name="voice_err_permission">Microphone permission is needed</string>
+    <string name="voice_err_stopped">Stopped listening</string>
+    <string name="voice_err_unknown">Could not recognize speech</string>
+</resources>

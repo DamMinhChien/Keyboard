@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.ime
 
+import com.damminhchien.keyboard.R
 import com.damminhchien.keyboard.font.TextFonts
 import android.content.ClipData
 import android.content.ClipDescription
@@ -432,13 +433,13 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         val file = images.fileFor(fileUri)?.takeIf { it.isFile }
         val mime = file?.let { mimeForExtension(it.extension) }
         if (file == null || mime == null) {
-            showNotice("Không tìm thấy ảnh này nữa")
+            showNotice(getString(R.string.notice_image_missing))
             return
         }
         // Tệp lưu đã mã hóa nên không chia sẻ trực tiếp: giải mã ra bản tạm rồi chia sẻ bản đó.
         val shared = images.exportForPaste(fileUri)
         if (shared == null) {
-            showNotice("Không đọc được ảnh này")
+            showNotice(getString(R.string.notice_image_unreadable))
             return
         }
         val contentUri = try {
@@ -461,7 +462,7 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
             }
         }
         if (uri == null || mime == null) {
-            showNotice("Không tìm thấy sticker này nữa")
+            showNotice(getString(R.string.notice_sticker_missing))
             refreshStickers()
         } else {
             commitImage(uri, mime)
@@ -493,14 +494,15 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
         if (ic != null && info != null) {
             val accepted = EditorInfoCompat.getContentMimeTypes(info).any { ClipDescription.compareMimeTypes(mime, it) }
             if (accepted) {
-                val content = InputContentInfoCompat(contentUri, ClipDescription("Ảnh", arrayOf(mime)), null)
+                val description = ClipDescription(getString(R.string.clip_image_label), arrayOf(mime))
+                val content = InputContentInfoCompat(contentUri, description, null)
                 val flags = InputConnectionCompat.INPUT_CONTENT_GRANT_READ_URI_PERMISSION
                 if (InputConnectionCompat.commitContent(ic, info, content, flags, null)) return
             }
         }
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-        cm.setPrimaryClip(ClipData.newUri(contentResolver, "Ảnh", contentUri))
-        showNotice("Ô nhập này không nhận ảnh. Đã đưa ảnh vào clipboard, hãy dán thủ công.")
+        cm.setPrimaryClip(ClipData.newUri(contentResolver, getString(R.string.clip_image_label), contentUri))
+        showNotice(getString(R.string.notice_image_not_accepted))
     }
 
     private fun typeSpace(ic: InputConnection) {

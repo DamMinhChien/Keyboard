@@ -14,16 +14,16 @@ class KeyLabelsTest {
     @Test fun enter_newlineShowsReturnGlyph() = assertEquals(EnterDisplay("↵", null), enterDisplay(EnterKind.NEWLINE))
     @Test fun enter_searchUsesIcon() = assertEquals(EnterIcon.SEARCH, enterDisplay(EnterKind.SEARCH).icon)
     @Test fun enter_sendUsesIcon() = assertEquals(EnterIcon.SEND, enterDisplay(EnterKind.SEND).icon)
-    @Test fun enter_goNextDoneUseText() {
-        assertEquals("Đi", enterDisplay(EnterKind.GO).text)
-        assertEquals("Tiếp", enterDisplay(EnterKind.NEXT).text)
+    @Test fun enter_goNextUseWord_doneUsesGlyph() {
+        assertEquals(EnterWord.GO, enterDisplay(EnterKind.GO).word)
+        assertEquals(EnterWord.NEXT, enterDisplay(EnterKind.NEXT).word)
         assertEquals("✓", enterDisplay(EnterKind.DONE).text)
     }
 
     @Test fun enter_everyKindHasExactlyOneOfTextOrIcon() {
         EnterKind.entries.forEach {
             val d = enterDisplay(it)
-            assertTrue((d.text == null) != (d.icon == null), "Thiếu hoặc thừa nhãn cho $it")
+            assertEquals(1, listOfNotNull(d.text, d.icon, d.word).size, "Thiếu hoặc thừa nhãn cho $it")
         }
     }
 

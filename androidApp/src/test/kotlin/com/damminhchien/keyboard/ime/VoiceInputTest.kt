@@ -1,36 +1,37 @@
 package com.damminhchien.keyboard.ime
 
 import android.speech.SpeechRecognizer
+import com.damminhchien.keyboard.R
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class VoiceInputTest {
-    private val notHeard = "Chưa nghe rõ, thử lại nhé"
-    private val network = "Dịch vụ nhận giọng nói cần mạng hoặc đang lỗi"
+    private val notHeard = R.string.voice_err_not_heard
+    private val network = R.string.voice_err_network
 
-    @Test fun noMatch() = assertEquals(notHeard, voiceErrorMessage(SpeechRecognizer.ERROR_NO_MATCH))
+    @Test fun noMatch() = assertEquals(notHeard, voiceErrorRes(SpeechRecognizer.ERROR_NO_MATCH))
 
-    @Test fun speechTimeout() = assertEquals(notHeard, voiceErrorMessage(SpeechRecognizer.ERROR_SPEECH_TIMEOUT))
+    @Test fun speechTimeout() = assertEquals(notHeard, voiceErrorRes(SpeechRecognizer.ERROR_SPEECH_TIMEOUT))
 
-    @Test fun networkError() = assertEquals(network, voiceErrorMessage(SpeechRecognizer.ERROR_NETWORK))
+    @Test fun networkError() = assertEquals(network, voiceErrorRes(SpeechRecognizer.ERROR_NETWORK))
 
-    @Test fun networkTimeout() = assertEquals(network, voiceErrorMessage(SpeechRecognizer.ERROR_NETWORK_TIMEOUT))
+    @Test fun networkTimeout() = assertEquals(network, voiceErrorRes(SpeechRecognizer.ERROR_NETWORK_TIMEOUT))
 
-    @Test fun serverError() = assertEquals(network, voiceErrorMessage(SpeechRecognizer.ERROR_SERVER))
+    @Test fun serverError() = assertEquals(network, voiceErrorRes(SpeechRecognizer.ERROR_SERVER))
 
     @Test fun audioError() =
-        assertEquals("Không mở được micro", voiceErrorMessage(SpeechRecognizer.ERROR_AUDIO))
+        assertEquals(R.string.voice_err_audio, voiceErrorRes(SpeechRecognizer.ERROR_AUDIO))
 
     @Test fun recognizerBusy() =
-        assertEquals("Dịch vụ đang bận, thử lại sau", voiceErrorMessage(SpeechRecognizer.ERROR_RECOGNIZER_BUSY))
+        assertEquals(R.string.voice_err_busy, voiceErrorRes(SpeechRecognizer.ERROR_RECOGNIZER_BUSY))
 
     @Test fun insufficientPermissions() =
-        assertEquals("Cần quyền micro", voiceErrorMessage(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS))
+        assertEquals(R.string.voice_err_permission, voiceErrorRes(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS))
 
-    @Test fun clientError() = assertEquals("Đã dừng nghe", voiceErrorMessage(SpeechRecognizer.ERROR_CLIENT))
+    @Test fun clientError() = assertEquals(R.string.voice_err_stopped, voiceErrorRes(SpeechRecognizer.ERROR_CLIENT))
 
-    @Test fun unknownCode() = assertEquals("Không nhận được giọng nói", voiceErrorMessage(9999))
+    @Test fun unknownCode() = assertEquals(R.string.voice_err_unknown, voiceErrorRes(9999))
 
     @Test fun rmsBelowRange_isZero() = assertEquals(0f, normalizedRms(-10f))
 

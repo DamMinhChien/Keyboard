@@ -10,6 +10,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import com.damminhchien.keyboard.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -55,7 +57,7 @@ fun ClipThumbnail(cache: ThumbnailCache, uri: String, modifier: Modifier = Modif
     bitmap?.let {
         Image(
             bitmap = it.asImageBitmap(),
-            contentDescription = "Ảnh đã sao chép",
+            contentDescription = stringResource(R.string.clip_image_description),
             modifier = modifier,
             contentScale = ContentScale.Fit,
         )

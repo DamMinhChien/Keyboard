@@ -66,6 +66,7 @@ import com.damminhchien.keyboard.ui.ControlSize
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
+import com.damminhchien.keyboard.ui.displayName
 import com.damminhchien.keyboard.ui.keyboard.KeyboardContent
 import com.damminhchien.keyboard.ui.keyboard.KeyboardUiState
 import com.damminhchien.keyboard.ui.keyboard.LocalAnimateKeyEffects
@@ -182,7 +183,8 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
         BorderStroke(BorderWidth.thin, colors.outlineVariant)
     }
     val editDescription = stringResource(Res.string.home_edit_my_theme)
-    val description = if (selected) stringResource(Res.string.home_theme_selected, theme.name) else theme.name
+    val themeName = theme.displayName()
+    val description = if (selected) stringResource(Res.string.home_theme_selected, themeName) else themeName
     Column(
         Modifier
             .clip(shape)
@@ -227,7 +229,7 @@ private fun ThemeCard(theme: KeyboardTheme, selected: Boolean, onEdit: (() -> Un
             }
         }
         Text(
-            theme.name,
+            themeName,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) colors.primary else colors.onSurface,

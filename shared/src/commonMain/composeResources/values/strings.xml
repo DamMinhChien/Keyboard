@@ -175,4 +175,44 @@
     <string name="voice_listening">Đang nghe…</string>
     <string name="voice_tap_mic">Chạm micro để nói</string>
     <string name="voice_need_permission">Cần quyền micro để nhập bằng giọng nói.</string>
+
+    <!-- Nhãn của dữ liệu ở core -->
+    <string name="retention_15m">15 phút</string>
+    <string name="retention_1h">1 giờ</string>
+    <string name="retention_1d">1 ngày</string>
+    <string name="retention_1w">1 tuần</string>
+    <string name="retention_1mo">1 tháng</string>
+    <string name="quick_sound">Âm thanh</string>
+    <string name="quick_vibrate">Rung</string>
+    <string name="quick_number_row">Hàng số</string>
+    <string name="quick_special_keys">Ký tự đặc biệt</string>
+    <string name="quick_layout">Bố cục: %1$s</string>
+    <string name="quick_language">Ngôn ngữ: %1$s</string>
+    <string name="quick_one_handed_left">Một tay: Trái</string>
+    <string name="quick_one_handed_right">Một tay: Phải</string>
+    <string name="quick_height">Chiều cao: %1$s</string>
+    <string name="quick_more">Khác</string>
+    <string name="kb_enter_go">Đi</string>
+    <string name="kb_enter_next">Tiếp</string>
+    <string name="font_default">Mặc định</string>
+    <string name="font_serif">Có chân</string>
+    <string name="font_mono">Đơn cách</string>
+    <string name="text_font_normal">Bình thường</string>
+    <string name="text_font_script">Viết tay</string>
+    <string name="text_font_double">Nét đôi</string>
+    <string name="text_font_mono">Máy chữ</string>
+    <string name="text_font_circled">Bong bóng</string>
+    <string name="text_font_fullwidth">Rộng</string>
+    <string name="text_font_small_caps">Chữ hoa nhỏ</string>
+    <string name="text_font_strike">Gạch ngang</string>
+    <string name="text_font_underline">Gạch chân</string>
+    <string name="text_font_slash">Gạch chéo</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="theme_blue">Xanh dương</string>
+    <string name="theme_pink">Hồng</string>
+    <string name="theme_green">Xanh lá</string>
+    <string name="theme_sunset">Hoàng hôn</string>
+    <string name="theme_ocean">Đại dương</string>
+    <string name="theme_custom">Của tôi</string>
 </resources>

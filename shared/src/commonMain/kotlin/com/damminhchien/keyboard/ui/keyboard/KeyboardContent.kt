@@ -65,6 +65,8 @@ import com.damminhchien.keyboard.ui.keyboard.panels.QuickSettingsPanel
 import com.damminhchien.keyboard.ui.keyboard.panels.StickerTab
 import com.damminhchien.keyboard.ui.keyboard.panels.VoicePanel
 import keyboard.shared.generated.resources.Res
+import keyboard.shared.generated.resources.kb_enter_go
+import keyboard.shared.generated.resources.kb_enter_next
 import keyboard.shared.generated.resources.kb_enter_search
 import keyboard.shared.generated.resources.kb_enter_send
 import keyboard.shared.generated.resources.kb_exit_one_handed
@@ -442,12 +444,18 @@ private fun keySpec(key: Key, ui: KeyboardUiState): KeySpec {
         Key.Period -> KeySpec(".", KeyAction.Char('.'), function = true, preview = preview)
         Key.Enter -> {
             val d = enterDisplay(ui.enterKind)
+            val label = d.text ?: stringResource(
+                when {
+                    d.word == EnterWord.GO -> Res.string.kb_enter_go
+                    d.word == EnterWord.NEXT -> Res.string.kb_enter_next
+                    d.icon == EnterIcon.SEARCH -> Res.string.kb_enter_search
+                    else -> Res.string.kb_enter_send
+                },
+            )
             KeySpec(
-                label = d.text ?: stringResource(
-                    if (d.icon == EnterIcon.SEARCH) Res.string.kb_enter_search else Res.string.kb_enter_send,
-                ),
+                label = label,
                 action = KeyAction.Enter, weight = 1.5f, function = true,
-                fontSize = if ((d.text?.length ?: 0) > 1) 16 else 22,
+                fontSize = if (label.length > 1 && d.icon == null) 16 else 22,
                 icon = d.icon,
             )
         }

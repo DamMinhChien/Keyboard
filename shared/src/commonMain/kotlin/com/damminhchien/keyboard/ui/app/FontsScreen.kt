@@ -44,6 +44,7 @@ import com.damminhchien.keyboard.ui.BorderWidth
 import com.damminhchien.keyboard.ui.Corner
 import com.damminhchien.keyboard.ui.IconSize
 import com.damminhchien.keyboard.ui.Spacing
+import com.damminhchien.keyboard.ui.displayName
 import com.damminhchien.keyboard.ui.keyboard.rememberKeyFontFamily
 import keyboard.shared.generated.resources.Res
 import keyboard.shared.generated.resources.fonts_in_use
@@ -87,7 +88,7 @@ fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> Key
             if (section == 0) {
                 items(KeyFonts.all, key = { "k" + it.id }) { font ->
                     FontCard(
-                        name = font.name,
+                        name = font.displayName(),
                         sample = sample,
                         family = rememberKeyFontFamily(font),
                         selected = font.id == settings.keyFontId,
@@ -96,7 +97,7 @@ fun FontsScreen(settings: KeyboardSettings, onChange: ((KeyboardSettings) -> Key
             } else {
                 items(TextFonts.all, key = { "t" + it.id }) { font ->
                     FontCard(
-                        name = font.name,
+                        name = font.displayName(),
                         sample = font.apply(sample),
                         family = FontFamily.Default,
                         selected = font.id == settings.fontId,

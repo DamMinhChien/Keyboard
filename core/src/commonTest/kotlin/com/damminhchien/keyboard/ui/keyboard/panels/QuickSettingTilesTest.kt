@@ -16,16 +16,9 @@ class QuickSettingTilesTest {
         assertIs<KeyAction.ChangeSettings>(quickTileAction(id)).transform(s)
 
     @Test
-    fun thuTuVaNhanVoiCaiDatMacDinh() {
+    fun thuTuVoiCaiDatMacDinh() {
         val tiles = quickTiles(KeyboardSettings())
         assertEquals(QuickTileId.entries.toList(), tiles.map { it.id })
-        assertEquals(
-            listOf(
-                "Chủ đề", "Âm thanh", "Rung", "Hàng số", "Ký tự đặc biệt",
-                "Bố cục: QWERTY", "Ngôn ngữ: Tiếng Việt", "Một tay", "Chiều cao: 100%", "Khác",
-            ),
-            tiles.map { it.label },
-        )
     }
 
     @Test
@@ -67,17 +60,12 @@ class QuickSettingTilesTest {
         assertEquals(false, tiles.getValue(QuickTileId.VIBRATE).active)
         assertEquals(false, tiles.getValue(QuickTileId.NUMBER_ROW).active)
         assertEquals(false, tiles.getValue(QuickTileId.SPECIAL_KEYS).active)
-        assertEquals("Bố cục: Dvorak", tiles.getValue(QuickTileId.LAYOUT).label)
         assertEquals(true, tiles.getValue(QuickTileId.LAYOUT).active)
-        assertEquals("Ngôn ngữ: English", tiles.getValue(QuickTileId.LANGUAGE).label)
         assertEquals(false, tiles.getValue(QuickTileId.LANGUAGE).active)
-        assertEquals("Một tay: Trái", tiles.getValue(QuickTileId.ONE_HANDED).label)
         assertEquals(true, tiles.getValue(QuickTileId.ONE_HANDED).active)
-        assertEquals("Chiều cao: 90%", tiles.getValue(QuickTileId.HEIGHT).label)
         assertEquals(true, tiles.getValue(QuickTileId.HEIGHT).active)
 
         val right = quickTiles(KeyboardSettings(oneHandedMode = OneHandedMode.RIGHT)).associateBy { it.id }
-        assertEquals("Một tay: Phải", right.getValue(QuickTileId.ONE_HANDED).label)
         assertEquals(true, right.getValue(QuickTileId.ONE_HANDED).active)
     }
 
