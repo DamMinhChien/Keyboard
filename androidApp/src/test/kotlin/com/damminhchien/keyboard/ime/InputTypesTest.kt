@@ -27,8 +27,11 @@ class InputTypesTest {
     @Test fun email_blocksComposition() =
         assertEquals(false, isTextInputWithComposition(text or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS))
 
-    @Test fun uri_blocksComposition() =
-        assertEquals(false, isTextInputWithComposition(text or InputType.TYPE_TEXT_VARIATION_URI))
+    @Test fun uri_allowsComposition() =
+        assertEquals(true, isTextInputWithComposition(text or InputType.TYPE_TEXT_VARIATION_URI))
+
+    @Test fun flagsOnlyWithoutClass_allowsComposition() =
+        assertEquals(true, isTextInputWithComposition(InputType.TYPE_TEXT_FLAG_MULTI_LINE))
 
     @Test fun number_blocksComposition() = assertEquals(false, isTextInputWithComposition(InputType.TYPE_CLASS_NUMBER))
 

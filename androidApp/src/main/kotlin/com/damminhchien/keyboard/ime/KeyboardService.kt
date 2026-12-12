@@ -174,6 +174,13 @@ class KeyboardService :
         composer.clear()
         val inputType = attribute?.inputType ?: 0
         composingAllowed = isTextInputWithComposition(inputType)
+        // TẠM THỜI để điều tra lỗi Shopee: xóa trước khi commit.
+        android.util.Log.d(
+            "KbDiag",
+            "onStartInput pkg=${attribute?.packageName} inputType=0x${Integer.toHexString(inputType)} " +
+                "imeOptions=0x${Integer.toHexString(attribute?.imeOptions ?: 0)} " +
+                "privateIme=${attribute?.privateImeOptions} restarting=$restarting composing=$composingAllowed",
+        )
         if (!restarting) {
             val cls = inputType and InputType.TYPE_MASK_CLASS
             keyboardState = KeyboardState(
