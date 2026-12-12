@@ -6,7 +6,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,7 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -54,6 +53,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.layout
@@ -260,7 +261,6 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
             modifier = Modifier.matchParentSize(),
             shape = HumpShape(centerX),
             color = navSurface(colors),
-            shadowElevation = 16.dp,
         ) {}
         Row(Modifier.matchParentSize().padding(top = NavHump, bottom = bottomInset)) {
             tabs.forEach { tab ->
@@ -294,9 +294,8 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                 Modifier
                     .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), Spacing.xs.roundToPx()) }
                     .size(NavCircle)
-                    .shadow(NavCircleShadow, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
-                    .background(navSurface(colors), CircleShape)
-                    .border(NavCircleRing, ring, CircleShape),
+                    .drawBehind { drawRainbowGlow(ring) }
+                    .background(navSurface(colors), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Crossfade(current, label = "navIcon") { t ->
@@ -307,8 +306,24 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     }
 }
 
-private val NavCircleShadow = 10.dp
-private val NavCircleRing = 2.5.dp
+private val NavGlowWidth = 12.dp
+private const val GLOW_STEPS = 12
+private const val GLOW_MAX_ALPHA = 0.6f
+
+/** Quầng sáng cầu vồng mềm quanh vòng tròn: các vành mảnh xếp ngoài vòng, càng xa càng nhạt. */
+private fun DrawScope.drawRainbowGlow(brush: Brush) {
+    val step = NavGlowWidth.toPx() / GLOW_STEPS
+    val inner = size.minDimension / 2f
+    repeat(GLOW_STEPS) { i ->
+        val fade = 1f - i / GLOW_STEPS.toFloat()
+        drawCircle(
+            brush = brush,
+            radius = inner + step * (i + 0.5f),
+            style = Stroke(width = step),
+            alpha = GLOW_MAX_ALPHA * fade * fade,
+        )
+    }
+}
 
 private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
 

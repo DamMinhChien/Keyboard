@@ -63,19 +63,19 @@ internal fun InputSection(settings: KeyboardSettings, onChange: SettingsChange) 
         item {
             val onlyVietnamese = settings.vietnameseEnabled && !settings.englishEnabled
             val onlyEnglish = settings.englishEnabled && !settings.vietnameseEnabled
-            BlockRow(Icons.Outlined.Language, stringResource(Res.string.settings_languages)) {
-                // Ô của ngôn ngữ duy nhất còn bật bị khóa để luôn có ít nhất một ngôn ngữ.
-                CheckboxRow(
-                    stringResource(Res.string.settings_vietnamese),
-                    settings.vietnameseEnabled,
-                    enabled = !onlyVietnamese,
-                ) { v ->
-                    onChange { it.withLanguagesEnabled(vietnamese = v, english = it.englishEnabled) }
-                }
-                CheckboxRow("English (US)", settings.englishEnabled, enabled = !onlyEnglish) { v ->
-                    onChange { it.withLanguagesEnabled(vietnamese = it.vietnameseEnabled, english = v) }
-                }
-            }
+            // Ô của ngôn ngữ duy nhất còn bật bị khóa để luôn có ít nhất một ngôn ngữ.
+            MultiChoiceRow(
+                Icons.Outlined.Language,
+                stringResource(Res.string.settings_languages),
+                listOf(
+                    MultiOption(stringResource(Res.string.settings_vietnamese), settings.vietnameseEnabled, !onlyVietnamese) { v ->
+                        onChange { it.withLanguagesEnabled(vietnamese = v, english = it.englishEnabled) }
+                    },
+                    MultiOption("English (US)", settings.englishEnabled, !onlyEnglish) { v ->
+                        onChange { it.withLanguagesEnabled(vietnamese = it.vietnameseEnabled, english = v) }
+                    },
+                ),
+            )
         }
         item {
             ChoiceRow(

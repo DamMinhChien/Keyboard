@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.UnfoldMore
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -23,8 +21,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,46 +59,6 @@ internal fun LinkRow(icon: ImageVector, label: String, value: String? = null, on
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-/** Dòng chọn một trong nhiều mục: giá trị hiện tại nằm bên phải, chạm vào thì hộp cuộn dọc mở ngay dưới dòng. */
-@Composable
-internal fun <T> ChoiceRow(
-    icon: ImageVector,
-    title: String,
-    options: List<Pair<T, String>>,
-    selected: T,
-    onSelect: (T) -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    val selectedIndex = options.indexOfFirst { it.first == selected }.coerceAtLeast(0)
-    Column(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(Spacing.xl),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RowIcon(icon)
-            Text(title, modifier = Modifier.weight(1f).padding(start = Spacing.xl))
-            Text(
-                options[selectedIndex].second,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = Spacing.md),
-            )
-            Icon(
-                if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.UnfoldMore,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        if (expanded) {
-            WheelPicker(
-                labels = options.map { it.second },
-                selectedIndex = selectedIndex,
-                onSelect = { index -> onSelect(options[index].first) },
-                modifier = Modifier.padding(start = 72.dp, end = Spacing.xl, bottom = Spacing.md),
-            )
-        }
     }
 }
 
