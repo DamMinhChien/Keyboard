@@ -24,4 +24,7 @@
     <string name="whats_new_1_0_5_1">Made the install package much smaller: from about 55 MB down to about 5 MB.</string>
     <string name="whats_new_1_0_6_1">The app icon now has a monochrome layer that follows the themed icons on Android 13 and up.</string>
     <string name="whats_new_1_0_6_2">The update dialog is tidier and release notes are shown cleaner.</string>
+    <string name="whats_new_1_0_7_1">Fixed Vietnamese typing not working in the Chrome address bar and the Shopee search box.</string>
+    <string name="whats_new_1_0_7_2">Choices in Settings now open a dialog with a checkmark, easier to pick.</string>
+    <string name="whats_new_1_0_7_3">The app's bottom bar is cleaner, and the selected button has a soft rainbow glow.</string>
 </resources>

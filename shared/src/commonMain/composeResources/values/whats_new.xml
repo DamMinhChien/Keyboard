@@ -26,4 +26,7 @@
     <string name="whats_new_1_0_5_1">Giảm dung lượng bản cài đặt từ khoảng 55 MB xuống còn khoảng 5 MB.</string>
     <string name="whats_new_1_0_6_1">Icon app có thêm lớp đơn sắc, hợp với biểu tượng theo chủ đề màu trên Android 13 trở lên.</string>
     <string name="whats_new_1_0_6_2">Hộp thoại cập nhật gọn gàng hơn, ghi chú phát hành hiển thị sạch hơn.</string>
+    <string name="whats_new_1_0_7_1">Sửa lỗi không gõ được tiếng Việt ở thanh địa chỉ Chrome và ô tìm kiếm Shopee.</string>
+    <string name="whats_new_1_0_7_2">Các mục chọn trong Cài đặt mở hộp thoại có dấu tick, dễ chọn hơn.</string>
+    <string name="whats_new_1_0_7_3">Thanh dưới của app gọn hơn, nút đang chọn có quầng cầu vồng mềm.</string>
 </resources>
