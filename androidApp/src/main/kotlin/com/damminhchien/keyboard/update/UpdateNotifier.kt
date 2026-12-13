@@ -1,6 +1,7 @@
 package com.damminhchien.keyboard.update
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -11,6 +12,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import com.damminhchien.keyboard.AppIntents
 import com.damminhchien.keyboard.MainActivity
 import com.damminhchien.keyboard.R
@@ -20,6 +22,7 @@ class UpdateNotifier(private val context: Context) {
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Trả về true nếu đã hiện thông báo; false nếu đã báo bản này rồi hoặc chưa được cấp quyền. */
+    @SuppressLint("MissingPermission")
     fun notifyIfNew(release: ReleaseInfo): Boolean {
         if (prefs.getString(KEY_LAST_NOTIFIED, null) == release.tag || !canPost()) return false
         ensureChannel()
@@ -40,7 +43,7 @@ class UpdateNotifier(private val context: Context) {
             .setAutoCancel(true)
             .build()
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-        prefs.edit().putString(KEY_LAST_NOTIFIED, release.tag).apply()
+        prefs.edit { putString(KEY_LAST_NOTIFIED, release.tag) }
         return true
     }
 

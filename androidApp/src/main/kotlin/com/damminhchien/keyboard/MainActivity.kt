@@ -2,10 +2,8 @@ package com.damminhchien.keyboard
 
 import android.Manifest
 import android.content.ComponentName
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
@@ -18,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.damminhchien.keyboard.ime.ImeStatus
@@ -99,7 +98,7 @@ class MainActivity : ComponentActivity() {
             App(
                 imeStatus = imeStatus,
                 onOpenImeSettings = { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
-                onPickIme = { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },
+                onPickIme = { (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() },
                 startTab = startTab,
                 tabRequest = tabRequest,
                 appActions = AppActions(
@@ -118,7 +117,7 @@ class MainActivity : ComponentActivity() {
                         whatsNewVersion?.let(whatsNewStore::markSeen)
                         whatsNewVersion = null
                     },
-                    openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
+                    openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) },
                 ),
             )
         }
@@ -134,7 +133,9 @@ class MainActivity : ComponentActivity() {
     private fun checkUpdateNow() {
         lifecycleScope.launch {
             val result = updateChecker.check(System.currentTimeMillis())
-            if (result is UpdateResult.Available) availableUpdate = result.release
+            if (result is UpdateResult.Available) {
+                availableUpdate = result.release
+            }
         }
     }
 
@@ -174,7 +175,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refreshImeStatus() {
-        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         // Id có thể ở dạng rút gọn ("pkg/.ime.X", do adb ime set) hoặc đầy đủ; chuẩn hoá để so sánh đúng.
         fun full(id: String?) = id?.let { ComponentName.unflattenFromString(it)?.flattenToString() } ?: id
         val enabled = imm.enabledInputMethodList.map { full(it.id).orEmpty() }

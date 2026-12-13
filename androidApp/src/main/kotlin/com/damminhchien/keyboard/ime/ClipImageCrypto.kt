@@ -58,7 +58,7 @@ fun openStoredImage(input: InputStream, box: SecretBox): InputStream? {
         VERSION_PLAIN -> decrypted
         VERSION_GZIP -> try {
             GZIPInputStream(decrypted)
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             null
         }
         else -> null

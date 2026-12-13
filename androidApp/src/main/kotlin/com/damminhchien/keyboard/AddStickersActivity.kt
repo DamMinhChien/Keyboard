@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
-import com.damminhchien.keyboard.R
 import com.damminhchien.keyboard.ime.StickerStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

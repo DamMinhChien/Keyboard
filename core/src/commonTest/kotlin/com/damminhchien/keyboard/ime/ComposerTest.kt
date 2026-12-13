@@ -1,5 +1,6 @@
 package com.damminhchien.keyboard.ime
 
+import com.damminhchien.keyboard.vietime.Telex
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -136,6 +137,57 @@ class ComposerTest {
     }
 
     @Test fun vni_a1_displaysA_acute() = assertEquals("á", type(InputMode.VNI, "a1").display)
+
+    @Test fun telex_data_variations() {
+        // Kiểm tra Telex engine chuyển đổi trực tiếp:
+        assertEquals("dât", Telex.telexToVietnamese("data"))
+        assertEquals("data", Telex.telexToVietnamese("dataa"))
+        assertEquals("đât", Telex.telexToVietnamese("ddata"))
+        assertEquals("đata", Telex.telexToVietnamese("ddataa"))
+
+        // Kiểm tra qua Composer (chế độ strict giữ nguyên từ tiếng Anh):
+        val c = type(InputMode.TELEX, "dataa")
+        assertEquals("dataa", c.display)
+        c.strict = false
+        assertEquals("data", c.display)
+    }
+
+    private fun simulateTyping(mode: InputMode, keystrokes: String): String {
+        val composer = Composer(mode)
+        val result = StringBuilder()
+        for (ch in keystrokes) {
+            if (composer.accepts(ch)) {
+                composer.append(ch)
+            } else {
+                if (composer.isComposing) {
+                    result.append(composer.take())
+                }
+                result.append(ch)
+            }
+        }
+        if (composer.isComposing) {
+            result.append(composer.take())
+        }
+        return result.toString()
+    }
+
+    @Test fun telex_mixed_paragraph_typing() {
+        val rawKeys = "Chaof banj, chunsg tooi ddang dungf Android Studio ddeer vietes code dataa vaf telex!"
+        val expected = "Chào bạn, chúng tôi đang dùng Android Studio để viết code dataa và telex!"
+        assertEquals(expected, simulateTyping(InputMode.TELEX, rawKeys))
+    }
+
+    @Test fun telex_backend_article_paragraph_1() {
+        val rawKeys = "API (Application Programming Interface) laf mootj taapj hopwj casc quy tacws cho pheps casc uwngs dungj giao tieeps voisw nhau."
+        val expected = "API (Application Programming Interface) là một tập hợp các quy tắc cho phép các ứng dụng giao tiếp với nhau."
+        assertEquals(expected, simulateTyping(InputMode.TELEX, rawKeys))
+    }
+
+    @Test fun telex_backend_article_paragraph_2() {
+        val rawKeys = "RESTful API hoox trowj casc phuowng thuwcs HTTP nhuw GET, POSTS, PUT, DELETE ddeer tuowng tacs voisw cow sowr duwx lieeuj Caching vaf Load Balancer."
+        val expected = "RESTful API hỗ trợ các phương thức HTTP như GET, POST, PUT, DELETE để tương tác với cơ sở dữ liệu Caching và Load Balancer."
+        assertEquals(expected, simulateTyping(InputMode.TELEX, rawKeys))
+    }
 
     @Test fun take_returnsDisplayAndClears() {
         val c = type(InputMode.TELEX, "cas")

@@ -90,10 +90,10 @@ class ClipImageStore(private val context: Context, private val box: SecretBox) {
      */
     fun open(source: Uri): InputStream? = try {
         context.contentResolver.openInputStream(source)
-    } catch (e: SecurityException) {
+    } catch (_: SecurityException) {
         Log.w(TAG, "không mở được ảnh: SecurityException")
         null
-    } catch (e: IOException) {
+    } catch (_: IOException) {
         Log.w(TAG, "không mở được ảnh: IOException")
         null
     } catch (e: RuntimeException) {

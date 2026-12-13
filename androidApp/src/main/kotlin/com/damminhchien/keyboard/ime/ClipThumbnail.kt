@@ -24,11 +24,11 @@ class ThumbnailCache(private val read: (String) -> ByteArray?, private val targe
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
     }
 
-    fun cached(uri: String): Bitmap? = cache.get(uri)
+    fun cached(uri: String): Bitmap? = cache[uri]
 
     /** Giải mã trên luồng IO; null nếu tệp mất hoặc hỏng. */
     suspend fun load(uri: String): Bitmap? {
-        cache.get(uri)?.let { return it }
+        cache[uri]?.let { return it }
         val bitmap = withContext(Dispatchers.IO) { decode(uri) } ?: return null
         cache.put(uri, bitmap)
         return bitmap
@@ -44,7 +44,7 @@ class ThumbnailCache(private val read: (String) -> ByteArray?, private val targe
                 inSampleSize = thumbnailSampleSize(bounds.outWidth, bounds.outHeight, targetPx)
             }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-        } catch (e: OutOfMemoryError) {
+        } catch (_: OutOfMemoryError) {
             null
         }
     }

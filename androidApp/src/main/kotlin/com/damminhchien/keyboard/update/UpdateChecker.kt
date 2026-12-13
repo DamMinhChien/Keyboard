@@ -2,6 +2,7 @@ package com.damminhchien.keyboard.update
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 import com.damminhchien.keyboard.AppInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -28,7 +29,7 @@ class UpdateChecker(context: Context, private val currentVersion: String) {
             return@withContext UpdateResult.Failed
         }
         val release = parseLatestRelease(body) ?: return@withContext UpdateResult.Failed
-        prefs.edit().putLong(KEY_LAST_CHECK, nowMillis).apply()
+        prefs.edit { putLong(KEY_LAST_CHECK, nowMillis) }
         if (isNewerVersion(release.tag, currentVersion)) UpdateResult.Available(release) else UpdateResult.UpToDate
     }
 

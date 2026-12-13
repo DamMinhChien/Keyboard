@@ -1,6 +1,7 @@
 package com.damminhchien.keyboard.whatsnew
 
 import android.content.Context
+import androidx.core.content.edit
 
 /** Nhớ phiên bản đã báo "Có gì mới" để mỗi bản chỉ hiện một lần. */
 class WhatsNewStore(private val context: Context) {
@@ -19,7 +20,7 @@ class WhatsNewStore(private val context: Context) {
     }
 
     fun markSeen(version: String) {
-        prefs.edit().putString(KEY_LAST_SEEN, version).apply()
+        prefs.edit { putString(KEY_LAST_SEEN, version) }
     }
 
     private companion object {

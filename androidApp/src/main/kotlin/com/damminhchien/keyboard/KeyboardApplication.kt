@@ -2,7 +2,6 @@ package com.damminhchien.keyboard
 
 import android.app.Application
 import android.app.LocaleManager
-import android.content.Context
 import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.RequiresApi
@@ -36,12 +35,12 @@ class KeyboardApplication : Application() {
                     single<Settings>(named(PANEL_STORE)) {
                         // Lịch sử bảng tạm, emoji gần đây: file riêng để loại khỏi sao lưu.
                         SharedPreferencesSettings(
-                            androidContext().getSharedPreferences(PanelDataStore.FILE_NAME, Context.MODE_PRIVATE),
+                            this@KeyboardApplication.getSharedPreferences(PanelDataStore.FILE_NAME, MODE_PRIVATE),
                         )
                     }
                     single<Settings> {
                         SharedPreferencesSettings(
-                            androidContext().getSharedPreferences("keyboard_settings", Context.MODE_PRIVATE),
+                            this@KeyboardApplication.getSharedPreferences("keyboard_settings", MODE_PRIVATE),
                         )
                     }
                 },

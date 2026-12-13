@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
 import android.util.Log
+import androidx.core.graphics.scale
 import androidx.exifinterface.media.ExifInterface
 import com.damminhchien.keyboard.ime.thumbnailSampleSize
 import java.io.File
@@ -41,11 +42,11 @@ class BackgroundImageStore(private val context: Context) {
             val decoded = context.contentResolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, options) }
             decoded?.let { save(orient(source, shrink(it))) }
         }
-    } catch (e: IOException) {
+    } catch (_: IOException) {
         Log.w(TAG, "không đọc được ảnh: IOException"); null
-    } catch (e: SecurityException) {
+    } catch (_: SecurityException) {
         Log.w(TAG, "không đọc được ảnh: SecurityException"); null
-    } catch (e: OutOfMemoryError) {
+    } catch (_: OutOfMemoryError) {
         Log.w(TAG, "ảnh quá lớn"); null
     }
 
@@ -55,8 +56,10 @@ class BackgroundImageStore(private val context: Context) {
     }
 
     private fun shrink(bitmap: Bitmap): Bitmap {
-        val (w, h) = scaledSize(bitmap.width, bitmap.height, MAX_EDGE)
-        return if (w == bitmap.width && h == bitmap.height) bitmap else Bitmap.createScaledBitmap(bitmap, w, h, true)
+        val size = scaledSize(bitmap.width, bitmap.height, MAX_EDGE)
+        val w = size.first
+        val h = size.second
+        return if (w == bitmap.width && h == bitmap.height) bitmap else bitmap.scale(w, h)
     }
 
     /** Ảnh chụp bằng máy ảnh hay lưu kèm hướng xoay trong EXIF mà bộ giải mã không áp dụng. */
@@ -65,7 +68,7 @@ class BackgroundImageStore(private val context: Context) {
             context.contentResolver.openInputStream(source)?.use {
                 ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
             } ?: ExifInterface.ORIENTATION_NORMAL
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             ExifInterface.ORIENTATION_NORMAL
         }
         val degrees = when (orientation) {
@@ -83,7 +86,7 @@ class BackgroundImageStore(private val context: Context) {
         return try {
             file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
             name
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             file.delete(); null
         }
     }
