@@ -1,5 +1,4 @@
 # XcodeGen: trên máy Mac chạy `xcodegen` trong thư mục iosApp/ để sinh Keyboard.xcodeproj.
-# Chưa từng được chạy thử (viết trên Windows); xem iosApp/README.md.
 #
 # Lõi logic là module Kotlin Multiplatform core/ của repo, build thành framework tĩnh KeyboardCore
 # (scripts/build-core.sh chạy Gradle trước mỗi lần build). Swift chỉ viết UI, extension và lớp cầu nối Shared/Bridge.
@@ -28,7 +27,6 @@ settings:
     SWIFT_VERSION: "5.9"
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    # Điền Team ID của bạn (hoặc chọn Team trong Xcode: Signing & Capabilities).
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
@@ -71,7 +69,6 @@ targets:
         INFOPLIST_FILE: KeyboardExtension/Info.plist
         CODE_SIGN_ENTITLEMENTS: KeyboardExtension/KeyboardExtension.entitlements
         GENERATE_INFOPLIST_FILE: NO
-        # Extension chỉ được dùng API an toàn cho extension.
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
     preBuildScripts:
@@ -83,14 +80,17 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      # Chỉ lớp cầu nối (không import UI) nên test không cần app chủ.
-      - path: Shared/Bridge
+      - path: Shared
       - path: Tests
+    dependencies:
+      - target: Keyboard
     settings:
       groups: [CoreFramework]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard.Tests
         GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Keyboard.app/Keyboard"
     preBuildScripts:
       - name: Build KeyboardCore (Gradle)
         script: '"$SRCROOT/scripts/build-core.sh"'
