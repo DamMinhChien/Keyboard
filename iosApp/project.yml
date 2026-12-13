@@ -80,6 +80,7 @@ targets:
     dependencies:
       - target: Keyboard
     settings:
+      groups: [CoreFramework]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard.Tests
         GENERATE_INFOPLIST_FILE: YES
