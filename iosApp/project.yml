@@ -1,7 +1,4 @@
 # XcodeGen: trên máy Mac chạy `xcodegen` trong thư mục iosApp/ để sinh Keyboard.xcodeproj.
-#
-# Lõi logic là module Kotlin Multiplatform core/ của repo, build thành framework tĩnh KeyboardCore
-# (scripts/build-core.sh chạy Gradle trước mỗi lần build). Swift chỉ viết UI, extension và lớp cầu nối Shared/Bridge.
 name: Keyboard
 
 options:
@@ -13,10 +10,8 @@ options:
 
 settingGroups:
   CoreFramework:
-    # Framework tĩnh do Gradle sinh ra: core/build/bin/<iosArm64|iosSimulatorArm64>/<debugFramework|releaseFramework>.
     ENABLE_USER_SCRIPT_SANDBOXING: NO
-    # Force-load Objective-C classes exported by the static Kotlin framework.
-    OTHER_LDFLAGS: ["$(inherited)", "-ObjC", "-framework", "KeyboardCore"]
+    OTHER_LDFLAGS: ["$(inherited)", "-framework", "KeyboardCore"]
     CORE_ARCH_DIR: iosSimulatorArm64
     "CORE_ARCH_DIR[sdk=iphoneos*]": iosArm64
     CORE_CONF_DIR: debugFramework
@@ -81,21 +76,15 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: Shared
       - path: Tests
     dependencies:
       - target: Keyboard
     settings:
-      groups: [CoreFramework]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.keyboard.Tests
         GENERATE_INFOPLIST_FILE: YES
         BUNDLE_LOADER: "$(TEST_HOST)"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Keyboard.app/Keyboard"
-    preBuildScripts:
-      - name: Build KeyboardCore (Gradle)
-        script: '"$SRCROOT/scripts/build-core.sh"'
-        basedOnDependencyAnalysis: false
 
 schemes:
   Keyboard:

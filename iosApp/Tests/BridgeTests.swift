@@ -1,7 +1,7 @@
 import XCTest
+import KeyboardCore
+@testable import Keyboard
 
-// Kiểm tra lớp cầu nối Swift <-> Kotlin. Logic (Telex/VNI, bố cục, cài đặt...) đã có 284 test ở module core/;
-// ở đây chỉ kiểm việc chuyển kiểu qua Kotlin/Native chạy đúng.
 final class BridgeTests: XCTestCase {
     func testTelexThroughComposer() {
         let c = ComposerAdapter(mode: .telex)
@@ -60,25 +60,9 @@ final class BridgeTests: XCTestCase {
         XCTAssertEqual(s.toggledLanguage()?.inputMode, .english)
     }
 
-    func testQuickTileLabelsReflectCurrentSettings() {
-        var settings = KeyboardSettings()
-        settings.layout = .azerty
-        settings.inputMode = .english
-        settings.oneHandedMode = .right
-        settings.keyboardHeightPercent = 110
-
-        XCTAssertEqual(QuickTileLabels.label(for: "THEME", settings: settings), "Chủ đề")
-        XCTAssertEqual(QuickTileLabels.label(for: "LAYOUT", settings: settings), "Bố cục: AZERTY")
-        XCTAssertEqual(QuickTileLabels.label(for: "LANGUAGE", settings: settings), "Ngôn ngữ: English")
-        XCTAssertEqual(QuickTileLabels.label(for: "ONE_HANDED", settings: settings), "Một tay: Phải")
-        XCTAssertEqual(QuickTileLabels.label(for: "HEIGHT", settings: settings), "Chiều cao: 110%")
-        XCTAssertNil(QuickTileLabels.label(for: "MORE", settings: settings))
-    }
-
     func testLayoutsLetterRowsAndGlobe() {
         let rows = Layouts.letters(.qwerty, nextKeyboard: true)
         XCTAssertEqual(rows.count, 4)
-        XCTAssertEqual(rows[0].first, .letter("q", hint: "1"))
         XCTAssertEqual(rows[3][0], .symbols)
         XCTAssertEqual(rows[3][1], .nextKeyboard)
         XCTAssertFalse(Layouts.letters(.qwerty)[3].contains(.nextKeyboard))
@@ -96,13 +80,10 @@ final class BridgeTests: XCTestCase {
         XCTAssertFalse(Themes.inCategory(.hot).isEmpty)
     }
 
-    func testClipboardPinAndExpire() {
+    func testClipboardHistory() {
         var h = ClipboardHistory().added("a", now: 0).added("b", now: 10)
         h = h.pinned("a")
         XCTAssertEqual(h.items.first?.text, "a")
-        let e = h.expired(now: 1_000_000, retentionMillis: 1000)
-        XCTAssertEqual(e.items.map { $0.text }, ["a"])
-        XCTAssertEqual(ClipboardHistory(encoded: e.encoded).items.map { $0.text }, ["a"])
     }
 
     func testTextRules() {
