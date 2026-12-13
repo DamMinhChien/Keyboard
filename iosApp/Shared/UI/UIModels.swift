@@ -112,6 +112,20 @@ struct QuickTile {
     let active: Bool
 }
 
+func quickTileLabel(_ id: QuickTileId) -> String {
+    switch id {
+    case .theme: return "Chủ đề"
+    case .sound: return "Âm thanh"
+    case .vibrate: return "Rung"
+    case .numberRow: return "Hàng số"
+    case .specialKeys: return "Phím đặc biệt"
+    case .layout: return "Bố cục"
+    case .language: return "Ngôn ngữ"
+    case .oneHanded: return "Một tay"
+    case .height: return "Chiều cao"
+    }
+}
+
 /// Nhãn và trạng thái bật của từng ô do Kotlin quyết định (`quickTiles`); biểu tượng SF Symbol là phần riêng của iOS.
 func quickTiles(_ s: KeyboardSettings) -> [QuickTile] {
     let symbols: [String: String] = [
@@ -126,7 +140,7 @@ func quickTiles(_ s: KeyboardSettings) -> [QuickTile] {
     // Ô "Khác" (mở app) không có trên iOS nên bị bỏ qua.
     return QuickSettingTilesKt.quickTiles(settings: s.core).compactMap { (tile: KeyboardCore.QuickTile) -> QuickTile? in
         guard let id = ids[tile.id.name] else { return nil }
-        return QuickTile(id: id, label: tile.label, symbol: symbols[tile.id.name] ?? "square", active: tile.active)
+        return QuickTile(id: id, label: quickTileLabel(id), symbol: symbols[tile.id.name] ?? "square", active: tile.active)
     }
 }
 
