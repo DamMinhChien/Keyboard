@@ -4,7 +4,8 @@ import KeyboardCore
 extension Key {
     /// Đổi phím Kotlin (`KeyboardCore.Key`) sang phím Swift. Phím lạ thì coi là chữ cách (không xảy ra với bản core hiện tại).
     init(core k: KeyboardCore.Key) {
-        if let l = k as? KeyboardCore.Key.Letter {
+        switch k {
+        case let l as KeyboardCore.Key.Letter:
             let ch = Character(UnicodeScalar(l.char_) ?? " ")
             let hint: Character? = {
                 if let h = l.hint {
@@ -13,25 +14,25 @@ extension Key {
                 return nil
             }()
             self = .letter(ch, hint: hint)
-        } else if k is KeyboardCore.Key.Shift {
+        case is KeyboardCore.Key.Shift:
             self = .shift
-        } else if k is KeyboardCore.Key.Backspace {
+        case is KeyboardCore.Key.Backspace:
             self = .backspace
-        } else if k is KeyboardCore.Key.Symbols {
+        case is KeyboardCore.Key.Symbols:
             self = .symbols
-        } else if k is KeyboardCore.Key.Letters {
+        case is KeyboardCore.Key.Letters:
             self = .letters
-        } else if k is KeyboardCore.Key.More {
+        case is KeyboardCore.Key.More:
             self = .more
-        } else if k is KeyboardCore.Key.Comma {
+        case is KeyboardCore.Key.Comma:
             self = .comma
-        } else if k is KeyboardCore.Key.Language {
+        case is KeyboardCore.Key.Language:
             self = .language
-        } else if k is KeyboardCore.Key.Period {
+        case is KeyboardCore.Key.Period:
             self = .period
-        } else if k is KeyboardCore.Key.Enter {
+        case is KeyboardCore.Key.Enter:
             self = .enter
-        } else {
+        default:
             self = .space
         }
     }
