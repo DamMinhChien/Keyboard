@@ -8,10 +8,14 @@ extension Key {
         case let l as KeyLetter:
             let ch = Character(UnicodeScalar(l.char_) ?? " ")
             let hint: Character? = {
-                if let h = l.hint {
-                    return Character(UnicodeScalar(h.uint16Value) ?? " ")
+                switch l.hint {
+                case let h as KotlinChar:
+                    return Character(UnicodeScalar(h.value))
+                case let h as NSNumber:
+                    return Character(UnicodeScalar(h.uint16Value))
+                default:
+                    return nil
                 }
-                return nil
             }()
             self = .letter(ch, hint: hint)
         case is KeyShift:
@@ -122,7 +126,7 @@ enum KeyboardMetrics {
     /// Chế độ một tay: vùng phím chiếm phần này của bề rộng.
     static let oneHandedKeyFraction = CGFloat(core.ONE_HANDED_KEY_FRACTION)
 
-    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trolar một ký tự.
+    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trỏ một ký tự.
     static let cursorStep = CGFloat(core.CURSOR_STEP_DP)
 
     /// Bong bóng phóng to phím so với phím.
