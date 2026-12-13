@@ -87,7 +87,7 @@ struct KeyboardSettings: Equatable {
             if let s = value as? String {
                 m[key] = s
             } else if let n = value as? NSNumber {
-                m[key] = intKeys.contains(key) ? KotlinInt(int: n.int32Value) : KotlinBoolean(bool: n.boolValue)
+                m[key] = intKeys.contains(key) ? n.int32Value : n.boolValue
             }
         }
         return KeyboardSettingsKt.settingsFromMap(m: m)
