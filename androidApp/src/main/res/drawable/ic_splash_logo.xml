@@ -4,13 +4,53 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Background circle for Splash Screen -->
     <path
         android:fillColor="#3F4FD8"
         android:pathData="M54,54m-36,0a36,36 0 1 1 72,0a36,36 0 1 1 -72,0" />
+
+    <!-- 1. Bàn phím trắng gốc -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M34,41h40a4,4 0 0 1 4,4v18a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-18a4,4 0 0 1 4,-4z" />
     <path
         android:fillColor="#3F4FD8"
         android:pathData="M37,44h4v4h-4zM43,44h4v4h-4zM49,44h4v4h-4zM55,44h4v4h-4zM61,44h4v4h-4zM67,44h4v4h-4zM37,51h4v4h-4zM43,51h4v4h-4zM49,51h4v4h-4zM55,51h4v4h-4zM61,51h4v4h-4zM67,51h4v4h-4zM43,58h22v4h-22z" />
+
+    <!-- 2. Cụm lá phong đủ 5 thùy, chia 3 mảng màu từ trái qua phải -->
+    <group
+        android:pivotX="72"
+        android:pivotY="38"
+        android:rotation="16">
+
+        <!-- Rãnh cắt đồng màu nền (#3F4FD8) tạo khoảng tách lớp ôm sát toàn bộ chiếc lá -->
+        <path
+            android:fillColor="#3F4FD8"
+            android:strokeColor="#3F4FD8"
+            android:strokeWidth="2.8"
+            android:strokeLineJoin="round"
+            android:pathData="M72,21 L75,28.5 L81.5,27.5 L78.8,33.5 L86.5,36.5 L80.5,41 L82.2,46 L73,44 L73,53.5 L71,53.5 L71,44 L61.8,46 L63.5,41 L57.5,36.5 L65.2,33.5 L62.5,27.5 L69,28.5 Z" />
+
+        <!-- Giới hạn vùng tô màu nằm gọn trong khung lá phong -->
+        <clip-path
+            android:pathData="M72,21 L75,28.5 L81.5,27.5 L78.8,33.5 L86.5,36.5 L80.5,41 L82.2,46 L73,44 L73,53.5 L71,53.5 L71,44 L61.8,46 L63.5,41 L57.5,36.5 L65.2,33.5 L62.5,27.5 L69,28.5 Z" />
+
+        <!-- Mảng 1 (Bên trái): Xám đá -->
+        <path
+            android:fillColor="#9E948E"
+            android:pathData="M56,20 L68,20 L66,55 L56,55 Z" />
+
+        <!-- Mảng 2 (Ở giữa): Vàng hổ phách -->
+        <path
+            android:fillColor="#E39D2B"
+            android:pathData="M68,20 L76.5,20 L75,55 L66,55 Z" />
+
+        <!-- Mảng 3 (Bên phải): Đỏ gạch -->
+        <path
+            android:fillColor="#D9533F"
+            android:pathData="M76.5,20 L88,20 L88,55 L75,55 Z" />
+
+    </group>
+
 </vector>
