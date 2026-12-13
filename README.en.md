@@ -119,7 +119,7 @@ adb shell ime set com.damminhchien.keyboard/.ime.KeyboardService
 | `core/` | Pure Kotlin Multiplatform logic: Telex/VNI, syllable check, key layouts, settings, themes, clipboard, version check. Unit tested. |
 | `shared/` | Shared Compose UI: keyboard, emoji panel, settings screen. |
 | `androidApp/` | The Android app: `InputMethodService`, activities, permissions, update check. |
-| `iosApp/` | The iOS version, work in progress. |
+| `iosApp/` | The iOS keyboard (Swift/SwiftUI + KMP Bridge), see [iOS guide](iosApp/README.md) and [iOS CI/CD lessons learned](iosApp/LESSONS_LEARNED.md). |
 
 ### Signing a release
 
