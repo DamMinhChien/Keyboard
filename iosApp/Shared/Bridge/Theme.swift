@@ -7,7 +7,14 @@ enum ThemeCategory: String, CaseIterable {
     case mechanical = "MECHANICAL"
     case gradient = "GRADIENT"
 
-    var core: KeyboardCore.ThemeCategory { coreEnum(KeyboardCore.ThemeCategory.values(), named: rawValue) }
+    var core: KeyboardCore.ThemeCategory {
+        switch self {
+        case .hot: return .hot
+        case .led: return .led
+        case .mechanical: return .mechanical
+        case .gradient: return .gradient
+        }
+    }
 
     var label: String {
         switch self {

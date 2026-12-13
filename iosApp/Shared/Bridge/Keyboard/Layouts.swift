@@ -5,7 +5,7 @@ extension Key {
     /// Đổi phím Kotlin (`KeyboardCore.Key`) sang phím Swift. Phím lạ thì coi là chữ cách (không xảy ra với bản core hiện tại).
     init(core k: KeyboardCore.Key) {
         switch k {
-        case let l as KeyboardCore.Key.Letter:
+        case let l as KeyLetter:
             let ch = Character(UnicodeScalar(l.char_) ?? " ")
             let hint: Character? = {
                 if let h = l.hint {
@@ -14,23 +14,23 @@ extension Key {
                 return nil
             }()
             self = .letter(ch, hint: hint)
-        case is KeyboardCore.Key.Shift:
+        case is KeyShift:
             self = .shift
-        case is KeyboardCore.Key.Backspace:
+        case is KeyBackspace:
             self = .backspace
-        case is KeyboardCore.Key.Symbols:
+        case is KeySymbols:
             self = .symbols
-        case is KeyboardCore.Key.Letters:
+        case is KeyLetters:
             self = .letters
-        case is KeyboardCore.Key.More:
+        case is KeyMore:
             self = .more
-        case is KeyboardCore.Key.Comma:
+        case is KeyComma:
             self = .comma
-        case is KeyboardCore.Key.Language:
+        case is KeyLanguage:
             self = .language
-        case is KeyboardCore.Key.Period:
+        case is KeyPeriod:
             self = .period
-        case is KeyboardCore.Key.Enter:
+        case is KeyEnter:
             self = .enter
         default:
             self = .space
@@ -122,7 +122,7 @@ enum KeyboardMetrics {
     /// Chế độ một tay: vùng phím chiếm phần này của bề rộng.
     static let oneHandedKeyFraction = CGFloat(core.ONE_HANDED_KEY_FRACTION)
 
-    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trỏ một ký tự.
+    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trolar một ký tự.
     static let cursorStep = CGFloat(core.CURSOR_STEP_DP)
 
     /// Bong bóng phóng to phím so với phím.

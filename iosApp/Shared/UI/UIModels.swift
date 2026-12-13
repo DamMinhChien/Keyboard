@@ -124,7 +124,7 @@ func quickTiles(_ s: KeyboardSettings) -> [QuickTile] {
         "LAYOUT": .layout, "LANGUAGE": .language, "ONE_HANDED": .oneHanded, "HEIGHT": .height,
     ]
     // Ô "Khác" (mở app) không có trên iOS nên bị bỏ qua.
-    return QuickSettingTilesKt.quickTiles(settings: s.core).compactMap { tile in
+    return QuickSettingTilesKt.quickTiles(settings: s.core).compactMap { (tile: KeyboardCore.QuickTile) -> QuickTile? in
         guard let id = ids[tile.id.name] else { return nil }
         return QuickTile(id: id, label: tile.label, symbol: symbols[tile.id.name] ?? "square", active: tile.active)
     }
