@@ -29,4 +29,7 @@
     <string name="whats_new_1_0_7_1">Sửa lỗi không gõ được tiếng Việt ở thanh địa chỉ Chrome và ô tìm kiếm Shopee.</string>
     <string name="whats_new_1_0_7_2">Các mục chọn trong Cài đặt mở hộp thoại có dấu tick, dễ chọn hơn.</string>
     <string name="whats_new_1_0_7_3">Thanh dưới của app gọn hơn, nút đang chọn có quầng cầu vồng mềm.</string>
+    <string name="whats_new_1_0_8_1">Tự động nhận diện và lưu ảnh chụp màn hình vào Bảng tạm.</string>
+    <string name="whats_new_1_0_8_2">Cập nhật biểu tượng ứng dụng và màn hình khởi động với lá phong 5 thùy.</string>
+    <string name="whats_new_1_0_8_3">Hỗ trợ đóng gói và tự động kiểm thử cho hệ điều hành iOS qua GitHub Actions.</string>
 </resources>

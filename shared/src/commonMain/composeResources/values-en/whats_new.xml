@@ -27,4 +27,7 @@
     <string name="whats_new_1_0_7_1">Fixed Vietnamese typing not working in the Chrome address bar and the Shopee search box.</string>
     <string name="whats_new_1_0_7_2">Choices in Settings now open a dialog with a checkmark, easier to pick.</string>
     <string name="whats_new_1_0_7_3">The app's bottom bar is cleaner, and the selected button has a soft rainbow glow.</string>
+    <string name="whats_new_1_0_8_1">Automatically detect and save screenshots into Clipboard history.</string>
+    <string name="whats_new_1_0_8_2">Updated app launcher icon and splash screen with a 5-lobed maple leaf.</string>
+    <string name="whats_new_1_0_8_3">Added automated build, testing, and IPA packaging workflow for iOS on GitHub Actions.</string>
 </resources>

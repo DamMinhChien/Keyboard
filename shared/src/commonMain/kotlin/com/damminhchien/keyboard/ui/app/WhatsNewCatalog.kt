@@ -15,6 +15,9 @@ import keyboard.shared.generated.resources.whats_new_1_0_6_2
 import keyboard.shared.generated.resources.whats_new_1_0_7_1
 import keyboard.shared.generated.resources.whats_new_1_0_7_2
 import keyboard.shared.generated.resources.whats_new_1_0_7_3
+import keyboard.shared.generated.resources.whats_new_1_0_8_1
+import keyboard.shared.generated.resources.whats_new_1_0_8_2
+import keyboard.shared.generated.resources.whats_new_1_0_8_3
 import org.jetbrains.compose.resources.StringResource
 
 internal enum class ChangeKind { NEW, TWEAK, FIX }
@@ -56,6 +59,11 @@ private val CATALOG: Map<String, List<Change>> = mapOf(
         Change(ChangeKind.FIX, Res.string.whats_new_1_0_7_1),
         Change(ChangeKind.TWEAK, Res.string.whats_new_1_0_7_2),
         Change(ChangeKind.TWEAK, Res.string.whats_new_1_0_7_3),
+    ),
+    "1.0.8" to listOf(
+        Change(ChangeKind.NEW, Res.string.whats_new_1_0_8_1),
+        Change(ChangeKind.TWEAK, Res.string.whats_new_1_0_8_2),
+        Change(ChangeKind.NEW, Res.string.whats_new_1_0_8_3),
     ),
 )
 
