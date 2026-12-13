@@ -1,0 +1,49 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build & Test iOS (KMP + Swift)
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build KMP iOS Framework
+        run: ./gradlew :core:linkDebugFrameworkIosSimulatorArm64
+
+      - name: Generate Xcode Project
+        run: |
+          cd iosApp
+          xcodegen
+
+      - name: Build & Test iOS App on Simulator
+        run: |
+          xcodebuild test \
+            -project iosApp/Keyboard.xcodeproj \
+            -scheme Keyboard \
+            -destination 'platform=iOS Simulator,name=iPhone 15'
