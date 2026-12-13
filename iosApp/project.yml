@@ -15,7 +15,8 @@ settingGroups:
   CoreFramework:
     # Framework tĩnh do Gradle sinh ra: core/build/bin/<iosArm64|iosSimulatorArm64>/<debugFramework|releaseFramework>.
     ENABLE_USER_SCRIPT_SANDBOXING: NO
-    OTHER_LDFLAGS: ["$(inherited)", "-framework", "KeyboardCore"]
+    # Force-load Objective-C classes exported by the static Kotlin framework.
+    OTHER_LDFLAGS: ["$(inherited)", "-ObjC", "-framework", "KeyboardCore"]
     CORE_ARCH_DIR: iosSimulatorArm64
     "CORE_ARCH_DIR[sdk=iphoneos*]": iosArm64
     CORE_CONF_DIR: debugFramework
