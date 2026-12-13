@@ -8,7 +8,7 @@ extension Key {
         case let l as KeyLetter:
             let ch = Character(UnicodeScalar(l.char_) ?? " ")
             let hint: Character? = {
-                if let h = l.hint {
+                if let h = l.hint as? NSNumber {
                     return Character(UnicodeScalar(h.uint16Value) ?? " ")
                 }
                 return nil
