@@ -101,17 +101,17 @@ struct KeyboardSettings: Equatable {
 
     /// Chạm phím ngôn ngữ: Tiếng Việt <-> English. Trả nil khi chỉ bật một ngôn ngữ.
     func toggledLanguage() -> KeyboardSettings? {
-        LanguageSwitchKt.toggledLanguage(core).map { KeyboardSettings(core: $0) }
+        core.toggledLanguage().map { KeyboardSettings(core: $0) }
     }
 
     /// Chọn kiểu gõ Tiếng Việt; đang gõ Tiếng Việt thì đổi luôn chế độ hiện tại.
     func withVietnameseMethod(_ method: InputMode) -> KeyboardSettings {
-        KeyboardSettings(core: LanguageSwitchKt.withVietnameseMethod(core, method: method.core))
+        KeyboardSettings(core: core.withVietnameseMethod(method: method.core))
     }
 
     /// Bật/tắt ngôn ngữ; tắt cả hai bị từ chối.
     func withLanguagesEnabled(vietnamese: Bool, english: Bool) -> KeyboardSettings {
-        KeyboardSettings(core: LanguageSwitchKt.withLanguagesEnabled(core, vietnamese: vietnamese, english: english))
+        KeyboardSettings(core: core.withLanguagesEnabled(vietnamese: vietnamese, english: english))
     }
 
     /// Theme đang chọn.

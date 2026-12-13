@@ -4,27 +4,32 @@ import KeyboardCore
 extension Key {
     /// Đổi phím Kotlin (`KeyboardCore.Key`) sang phím Swift. Phím lạ thì coi là chữ cách (không xảy ra với bản core hiện tại).
     init(core k: KeyboardCore.Key) {
-        if let l = k as? KeyLetter {
-            let ch = Character(UnicodeScalar(l.char) ?? " ")
-            let hint = l.hint.flatMap { UnicodeScalar($0.charValue) }.map { Character($0) }
+        if let l = k as? KeyboardCore.Key.Letter {
+            let ch = Character(UnicodeScalar(l.char_) ?? " ")
+            let hint: Character? = {
+                if let h = l.hint {
+                    return Character(UnicodeScalar(h.uint16Value) ?? " ")
+                }
+                return nil
+            }()
             self = .letter(ch, hint: hint)
-        } else if k is KeyShift {
+        } else if k is KeyboardCore.Key.Shift {
             self = .shift
-        } else if k is KeyBackspace {
+        } else if k is KeyboardCore.Key.Backspace {
             self = .backspace
-        } else if k is KeySymbols {
+        } else if k is KeyboardCore.Key.Symbols {
             self = .symbols
-        } else if k is KeyLetters {
+        } else if k is KeyboardCore.Key.Letters {
             self = .letters
-        } else if k is KeyMore {
+        } else if k is KeyboardCore.Key.More {
             self = .more
-        } else if k is KeyComma {
+        } else if k is KeyboardCore.Key.Comma {
             self = .comma
-        } else if k is KeyLanguage {
+        } else if k is KeyboardCore.Key.Language {
             self = .language
-        } else if k is KeyPeriod {
+        } else if k is KeyboardCore.Key.Period {
             self = .period
-        } else if k is KeyEnter {
+        } else if k is KeyboardCore.Key.Enter {
             self = .enter
         } else {
             self = .space
