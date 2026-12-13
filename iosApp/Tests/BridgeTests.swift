@@ -75,7 +75,7 @@ final class BridgeTests: XCTestCase {
     }
 
     func testThemes() {
-        XCTAssertEqual(Themes.all.count, 14)
+        XCTAssertEqual(Themes.all.count, 22)
         XCTAssertEqual(Themes.byId("khong-co").id, Themes.defaultTheme.id)
         XCTAssertFalse(Themes.inCategory(.hot).isEmpty)
     }
