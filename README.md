@@ -4,17 +4,20 @@
 
 # Keyboard
 
-**Bàn phím Android gõ tiếng Việt, giao diện LED phát sáng, chạy ngoại tuyến.**
+**Bàn phím Android & iOS gõ tiếng Việt, giao diện LED phát sáng, chạy ngoại tuyến.**
 
-[![Tải APK về máy](https://img.shields.io/badge/%E2%AC%87%20T%E1%BA%A2I%20APK%20V%E1%BB%80%20M%C3%81Y-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+[![Tải APK Android](https://img.shields.io/badge/%E2%AC%87%20T%E1%BA%A2I%20APK%20(ANDROID)-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+[![Tải IPA iOS](https://img.shields.io/badge/%EF%A3%BF%20T%E1%BA%A2I%20IPA%20(iOS)-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml)
 
-Bấm nút xanh, kéo xuống mục **Assets** và chọn tệp **`.apk`**. Xem [hướng dẫn cài](#cài-đặt) bên dưới.
+Bấm nút **Tải APK** cho Android (mục Assets tệp `.apk`) hoặc nút **Tải IPA** cho iOS (mục Artifacts tệp `.ipa`). Xem [hướng dẫn cài](#cài-đặt) bên dưới.
 
-[![CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
+[![Android CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
+[![iOS CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml)
 [![Bản phát hành](https://img.shields.io/github/v/release/DamMinhChien/Keyboard?sort=semver&color=28a745)](https://github.com/DamMinhChien/Keyboard/releases/latest)
 [![Giấy phép: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
+![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
+![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)
 
 [Trang web](https://keyboard.devtoools.tech/) ·
 [Tính năng](#tính-năng) ·
@@ -25,7 +28,7 @@ Bấm nút xanh, kéo xuống mục **Assets** và chọn tệp **`.apk`**. Xem 
 
 </div>
 
-Keyboard là bàn phím mã nguồn mở cho Android, viết hoàn toàn bằng Kotlin và Jetpack Compose.
+Keyboard là bàn phím mã nguồn mở đa nền tảng cho Android & iOS, viết bằng Kotlin Multiplatform, Jetpack Compose và Swift.
 Gõ Telex/VNI mượt, tự giữ nguyên từ tiếng Anh (gõ `android` không bị thành `anđoi`),
 kèm nhiều giao diện LED phát sáng, emoji, nhãn dán, bảng tạm mã hóa và gõ vuốt.
 Không quảng cáo, không tài khoản, không thu thập nội dung bạn gõ.
@@ -52,11 +55,19 @@ Không quảng cáo, không tài khoản, không thu thập nội dung bạn gõ
 
 ## Cài đặt
 
+### Android
 1. Tải tệp `keyboard-<phiên bản>.apk` ở trang [Releases](https://github.com/DamMinhChien/Keyboard/releases/latest).
 2. Mở tệp vừa tải và cho phép cài ứng dụng từ nguồn này nếu Android hỏi.
 3. Mở ứng dụng Keyboard, làm theo hai bước: **Bật bàn phím**, rồi **Chọn làm bàn phím chính**.
 
 Yêu cầu Android 9 (API 28) trở lên.
+
+### iOS
+1. Tải tệp **`Keyboard.ipa`** ở mục **Artifacts** của [lượt build iOS CI mới nhất](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml).
+2. Sideload vào iPhone qua AltStore, SideStore hoặc Sideloadly.
+3. Mở **Cài đặt iOS > Cài đặt chung > Bàn phím > Bàn phím > Thêm bàn phím mới… > Keyboard**.
+
+Yêu cầu iOS 16.0 trở lên.
 
 ### Kiểm tra tệp tải về
 

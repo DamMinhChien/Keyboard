@@ -4,17 +4,20 @@
 
 # Keyboard
 
-**An Android keyboard for typing Vietnamese, with glowing LED themes, working fully offline.**
+**An Android & iOS keyboard for typing Vietnamese, with glowing LED themes, working fully offline.**
 
-[![Download the APK](https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD%20THE%20APK-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD%20APK%20(ANDROID)-28a745?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/Keyboard/releases/latest)
+[![Download iOS IPA](https://img.shields.io/badge/%EF%A3%BF%20DOWNLOAD%20IPA%20(iOS)-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml)
 
-Click the green button, scroll to **Assets** and pick the **`.apk`** file. See the [install steps](#install) below.
+Click **Download APK** for Android (under Assets `.apk`) or **Download IPA** for iOS (under Artifacts `.ipa`). See [install steps](#install) below.
 
-[![CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
+[![Android CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ci.yml)
+[![iOS CI](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml)
 [![Release](https://img.shields.io/github/v/release/DamMinhChien/Keyboard?sort=semver&color=28a745)](https://github.com/DamMinhChien/Keyboard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
+![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
+![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)
 
 [Website](https://keyboard.devtoools.tech/) ·
 [Features](#features) ·
@@ -25,7 +28,7 @@ Click the green button, scroll to **Assets** and pick the **`.apk`** file. See t
 
 </div>
 
-Keyboard is an open-source Android keyboard written entirely in Kotlin and Jetpack Compose.
+Keyboard is an open-source multiplatform keyboard for Android & iOS written in Kotlin Multiplatform, Jetpack Compose, and Swift.
 It types Vietnamese smoothly with Telex/VNI, leaves English words alone (typing `android` does not turn into `anđoi`),
 and adds glowing LED themes, emoji, stickers, an encrypted clipboard and swipe typing.
 No ads, no account, and it never collects what you type.
@@ -52,11 +55,19 @@ No ads, no account, and it never collects what you type.
 
 ## Install
 
+### Android
 1. Download `keyboard-<version>.apk` from the [Releases](https://github.com/DamMinhChien/Keyboard/releases/latest) page.
 2. Open the file and allow installing apps from this source if Android asks.
 3. Open the Keyboard app and follow two steps: **Enable keyboard**, then **Choose as the main keyboard**.
 
 Requires Android 9 (API 28) or later.
+
+### iOS
+1. Download **`Keyboard.ipa`** under **Artifacts** from the [latest iOS CI build](https://github.com/DamMinhChien/Keyboard/actions/workflows/ios-ci.yml).
+2. Sideload onto your iPhone using AltStore, SideStore, or Sideloadly.
+3. Open **iOS Settings > General > Keyboard > Keyboards > Add New Keyboard… > Keyboard**.
+
+Requires iOS 16.0 or later.
 
 ### Verify the download
 
