@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build-ios:
-    name: Build & Test iOS (KMP + Swift)
+    name: Build, Test & Package IPA (iOS)
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -47,3 +47,27 @@ jobs:
             -project iosApp/Keyboard.xcodeproj \
             -scheme Keyboard \
             -destination 'platform=iOS Simulator,name=iPhone 15'
+
+      - name: Archive iOS App
+        run: |
+          xcodebuild archive \
+            -project iosApp/Keyboard.xcodeproj \
+            -scheme Keyboard \
+            -archivePath iosApp/build/Keyboard.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package Keyboard.ipa
+        run: |
+          cd iosApp/build
+          mkdir -p Payload
+          cp -R Keyboard.xcarchive/Products/Applications/*.app Payload/
+          zip -r Keyboard.ipa Payload
+
+      - name: Upload Keyboard.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-ios-ipa
+          path: iosApp/build/Keyboard.ipa
+          retention-days: 7
