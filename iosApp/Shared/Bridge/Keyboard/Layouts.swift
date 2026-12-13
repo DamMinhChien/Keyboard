@@ -8,14 +8,10 @@ extension Key {
         case let l as KeyLetter:
             let ch = Character(UnicodeScalar(l.char_) ?? " ")
             let hint: Character? = {
-                switch l.hint {
-                case let h as KotlinChar:
-                    return Character(UnicodeScalar(h.value))
-                case let h as NSNumber:
-                    return Character(UnicodeScalar(h.uint16Value))
-                default:
-                    return nil
+                if let h = l.hint as? NSNumber {
+                    return Character(UnicodeScalar(h.uint16Value) ?? " ")
                 }
+                return nil
             }()
             self = .letter(ch, hint: hint)
         case is KeyShift:
