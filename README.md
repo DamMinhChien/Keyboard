@@ -45,7 +45,7 @@ Không quảng cáo, không tài khoản, không thu thập nội dung bạn gõ
 
 **Tiện ích**
 - Emoji có tìm kiếm, nhãn dán và GIF "Của tôi".
-- Bảng tạm có ghim, thời gian lưu tùy chọn, mã hóa AES-256-GCM ngay trên máy.
+- Bảng tạm có ghim, thời gian lưu tùy chọn, mã hóa AES-256-GCM ngay trên máy, tự động nhận diện ảnh chụp màn hình (screenshot).
 - Gõ vuốt và gợi ý từ tiếng Anh, nhập giọng nói qua dịch vụ của hệ thống.
 - Âm thanh, rung, bong bóng phóng to phím, cách hai lần thành dấu chấm, tự viết hoa.
 - Kiểm tra cập nhật ngay trong ứng dụng (xem [Cập nhật](#cập-nhật)).
@@ -119,7 +119,7 @@ adb shell ime set com.damminhchien.keyboard/.ime.KeyboardService
 | `core/` | Logic thuần Kotlin Multiplatform: Telex/VNI, kiểm tra âm tiết, bố cục phím, cài đặt, theme, clipboard, kiểm tra phiên bản. Có unit test. |
 | `shared/` | Giao diện Compose dùng chung: bàn phím, panel emoji, màn hình cài đặt. |
 | `androidApp/` | Ứng dụng Android: `InputMethodService`, Activity, quyền, kiểm tra cập nhật. |
-| `iosApp/` | Bản iOS đang dở. |
+| `iosApp/` | Bàn phím iOS (Swift/SwiftUI + KMP Bridge), xem [hướng dẫn triển khai iOS](iosApp/README.md). |
 
 ### Ký bản release
 
