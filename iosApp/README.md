@@ -1,8 +1,9 @@
 # Bàn phím iOS (iosApp)
 
 Bản iOS của bàn phím, viết bằng Swift/SwiftUI. Thiết kế ở `docs/superpowers/specs/2026-12-10-ios-design.md`.
+Xem tài liệu [Rút kinh nghiệm CI/CD & Swift Bridge iOS](LESSONS_LEARNED.md) ghi chép lại các lỗi thực tế và cách khắc phục khi build trên máy Mac.
 
-> **Chưa từng được biên dịch hay chạy thử.** Toàn bộ code viết trên Windows (không có Xcode/Swift). Hãy coi lần build đầu tiên trên Mac là lần kiểm tra đầu tiên: có thể còn lỗi cú pháp hoặc API.
+> **Đã được biên dịch, test và đóng gói `.ipa` thành công 100% trên GitHub Actions CI** (với Xcode 16 trên macOS Sonoma Apple Silicon runner).
 
 ## Cấu trúc
 
