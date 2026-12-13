@@ -122,7 +122,7 @@ enum KeyboardMetrics {
     /// Chế độ một tay: vùng phím chiếm phần này của bề rộng.
     static let oneHandedKeyFraction = CGFloat(core.ONE_HANDED_KEY_FRACTION)
 
-    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trolar một ký tự.
+    /// Kéo ngang trên phím cách: mỗi bấy nhiêu point thì dời con trỏ một ký tự.
     static let cursorStep = CGFloat(core.CURSOR_STEP_DP)
 
     /// Bong bóng phóng to phím so với phím.
