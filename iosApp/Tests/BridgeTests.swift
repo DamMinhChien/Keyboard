@@ -60,6 +60,21 @@ final class BridgeTests: XCTestCase {
         XCTAssertEqual(s.toggledLanguage()?.inputMode, .english)
     }
 
+    func testQuickTileLabelsReflectCurrentSettings() {
+        var settings = KeyboardSettings()
+        settings.layout = .azerty
+        settings.inputMode = .english
+        settings.oneHandedMode = .right
+        settings.keyboardHeightPercent = 110
+
+        XCTAssertEqual(QuickTileLabels.label(for: "THEME", settings: settings), "Chủ đề")
+        XCTAssertEqual(QuickTileLabels.label(for: "LAYOUT", settings: settings), "Bố cục: AZERTY")
+        XCTAssertEqual(QuickTileLabels.label(for: "LANGUAGE", settings: settings), "Ngôn ngữ: English")
+        XCTAssertEqual(QuickTileLabels.label(for: "ONE_HANDED", settings: settings), "Một tay: Phải")
+        XCTAssertEqual(QuickTileLabels.label(for: "HEIGHT", settings: settings), "Chiều cao: 110%")
+        XCTAssertNil(QuickTileLabels.label(for: "MORE", settings: settings))
+    }
+
     func testLayoutsLetterRowsAndGlobe() {
         let rows = Layouts.letters(.qwerty, nextKeyboard: true)
         XCTAssertEqual(rows.count, 4)
