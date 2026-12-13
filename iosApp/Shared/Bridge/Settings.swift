@@ -80,15 +80,14 @@ struct KeyboardSettings: Equatable {
     /// Các khoá kiểu số nguyên trong `dictionary`.
     private static let intKeys: Set<String> = ["keyboardHeightPercent"]
 
-    /// Dựng bản Kotlin từ `dictionary` (hoặc dữ liệu đọc từ UserDefaults). Ép kiểu rõ ràng bằng KotlinInt/KotlinBoolean:
-    /// NSNumber trần có thể thành Long bên Kotlin và bị `as? Int` loại. Kotlin tự chỉnh giá trị sai về mặc định.
+    /// Dựng bản Kotlin từ `dictionary` (hoặc dữ liệu đọc từ UserDefaults).
     static func core(from stored: [String: Any]) -> KeyboardCore.KeyboardSettings {
         var m: [String: Any] = [:]
         for (key, value) in stored {
             if let s = value as? String {
                 m[key] = s
             } else if let n = value as? NSNumber {
-                m[key] = intKeys.contains(key) ? KotlinInt(int: n.int32Value) : KotlinBoolean(bool: n.boolValue)
+                m[key] = intKeys.contains(key) ? n.int32Value : n.boolValue
             }
         }
         return KeyboardSettingsKt.settingsFromMap(m: m)

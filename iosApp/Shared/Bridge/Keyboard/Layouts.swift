@@ -82,7 +82,7 @@ struct KeyboardState: Equatable {
         KeyboardCore.KeyboardState(
             shift: shift.core,
             page: page.core,
-            lastShiftTapAt: lastShiftTapAt.map { KotlinLong(longLong: Int64($0)) }
+            lastShiftTapAt: lastShiftTapAt.map { NSNumber(value: Int64($0)) }
         )
     }
 

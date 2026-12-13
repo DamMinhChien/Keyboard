@@ -56,11 +56,10 @@ struct KeyboardTheme: Equatable, Identifiable {
     let accentColors: [UInt32]
 
     init(core c: KeyboardCore.KeyboardTheme) {
-        func argb(_ n: KotlinLong) -> UInt32 { UInt32(truncatingIfNeeded: n.int64Value) }
         id = c.id
         name = c.name
         categories = Set(c.categories.compactMap { ThemeCategory(rawValue: $0.name) })
-        backgroundColors = c.backgroundColors.map(argb)
+        backgroundColors = c.backgroundColors.compactMap { ($0 as? NSNumber)?.uint32Value }
         keyColor = UInt32(truncatingIfNeeded: c.keyColor)
         keyPressedColor = UInt32(truncatingIfNeeded: c.keyPressedColor)
         keyTextColor = UInt32(truncatingIfNeeded: c.keyTextColor)
@@ -68,7 +67,7 @@ struct KeyboardTheme: Equatable, Identifiable {
         toolbarIconColor = UInt32(truncatingIfNeeded: c.toolbarIconColor)
         keyShape = KeyShape(rawValue: c.keyShape.name) ?? .rounded
         effect = KeyEffect(rawValue: c.effect.name) ?? .none
-        accentColors = c.accentColors.map(argb)
+        accentColors = c.accentColors.compactMap { ($0 as? NSNumber)?.uint32Value }
     }
 
     /// Màu nhấn của theme cho trạng thái đang bật/đang chọn.
