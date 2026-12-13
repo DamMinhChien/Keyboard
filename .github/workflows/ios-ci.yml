@@ -50,8 +50,7 @@ jobs:
           xcodebuild test \
             -project iosApp/Keyboard.xcodeproj \
             -scheme Keyboard \
-            -destination "id=$DEVICE_ID" \
-            -quiet || (xcodebuild test -project iosApp/Keyboard.xcodeproj -scheme Keyboard -destination "id=$DEVICE_ID" 2>&1 | grep -C 3 "error:" && exit 1)
+            -destination "id=$DEVICE_ID"
 
       - name: Archive iOS App
         run: |
