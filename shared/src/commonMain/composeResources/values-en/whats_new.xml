@@ -33,4 +33,5 @@
     <string name="whats_new_1_0_9_1">Added a media permission grant row in Clipboard Settings for screenshot auto-detection.</string>
     <string name="whats_new_1_0_9_2">Optimized screenshot detection for Samsung, Xiaomi, OPPO, Vivo, and Pixel devices.</string>
     <string name="whats_new_1_1_0_1">Redesigned bottom navigation bar to be flat and clean, removing the protruding hump.</string>
+    <string name="whats_new_1_1_1_1">Made the outer bottom navigation bar 100% transparent so scrolling content is see-through around the hump.</string>
 </resources>

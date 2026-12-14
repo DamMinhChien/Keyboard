@@ -35,4 +35,5 @@
     <string name="whats_new_1_0_9_1">Bổ sung nút cấp quyền đọc ảnh trong Cài đặt Bảng tạm để tự động nhận diện ảnh chụp màn hình.</string>
     <string name="whats_new_1_0_9_2">Tối ưu nhận diện ảnh chụp màn hình trên điện thoại Samsung, Xiaomi, OPPO, Vivo và Pixel.</string>
     <string name="whats_new_1_1_0_1">Thanh điều hướng dưới cùng của ứng dụng được làm phẳng gọn gàng, bỏ phần gò nhô lên.</string>
+    <string name="whats_new_1_1_1_1">Tối ưu thanh điều hướng dưới cùng trong suốt 100% hai bên gò nhô để danh sách cài đặt cuộn nhìn xuyên qua.</string>
 </resources>
