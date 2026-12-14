@@ -8,6 +8,8 @@ import com.damminhchien.keyboard.update.UpdateResult
 data class AppActions(
     val micGranted: Boolean = false,
     val onRequestMic: () -> Unit = {},
+    val mediaGranted: Boolean = false,
+    val onRequestMedia: () -> Unit = {},
     /** Mở bộ chọn ảnh của hệ thống; gọi lại với tên tệp ảnh đã chép vào app, hoặc null nếu hủy hay lỗi. */
     val pickBackgroundImage: ((String?) -> Unit) -> Unit = { it(null) },
     /** Phiên bản đang chạy, ví dụ "1.0.0". */

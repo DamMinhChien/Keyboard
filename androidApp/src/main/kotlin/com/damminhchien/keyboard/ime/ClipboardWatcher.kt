@@ -206,6 +206,8 @@ class ClipboardWatcher(
             MediaStore.Images.Media.DATE_ADDED,
             MediaStore.Images.Media.MIME_TYPE,
             MediaStore.Images.Media.DISPLAY_NAME,
+            MediaStore.Images.Media.DATA,
+            "relative_path",
         )
         try {
             val cursor = context.contentResolver.query(
@@ -221,6 +223,13 @@ class ClipboardWatcher(
         }
     }
 
+    private fun isScreenshot(name: String, path: String, rel: String): Boolean {
+        val n = name.lowercase(Locale.ROOT)
+        val p = path.lowercase(Locale.ROOT)
+        val r = rel.lowercase(Locale.ROOT)
+        return "screenshot" in n || "screenshot" in p || "screenshot" in r || "screenshots" in r
+    }
+
     private fun processScreenshotCursor(cursor: android.database.Cursor) {
         if (!cursor.moveToFirst()) return
         val idIdx = cursor.getColumnIndex(MediaStore.Images.Media._ID)
@@ -228,13 +237,18 @@ class ClipboardWatcher(
         if (idIdx < 0 || dateIdx < 0) return
         val mimeIdx = cursor.getColumnIndex(MediaStore.Images.Media.MIME_TYPE)
         val nameIdx = cursor.getColumnIndex(MediaStore.Images.Media.DISPLAY_NAME)
+        val pathIdx = cursor.getColumnIndex(MediaStore.Images.Media.DATA)
+        val relIdx = cursor.getColumnIndex("relative_path")
+
         val id = cursor.getLong(idIdx)
         val dateAdded = cursor.getLong(dateIdx)
         val mime = if (mimeIdx >= 0) cursor.getString(mimeIdx) ?: "image/png" else "image/png"
         val displayName = if (nameIdx >= 0) cursor.getString(nameIdx) ?: "" else ""
+        val dataPath = if (pathIdx >= 0) cursor.getString(pathIdx) ?: "" else ""
+        val relativePath = if (relIdx >= 0) cursor.getString(relIdx) ?: "" else ""
 
         val nowSec = clock() / 1000
-        if (nowSec - dateAdded <= MAX_SCREENSHOT_AGE_SEC && "screenshot" in displayName.lowercase(Locale.ROOT)) {
+        if (nowSec - dateAdded <= MAX_SCREENSHOT_AGE_SEC && isScreenshot(displayName, dataPath, relativePath)) {
             val contentUri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
             copyImage(contentUri, mime)
         }

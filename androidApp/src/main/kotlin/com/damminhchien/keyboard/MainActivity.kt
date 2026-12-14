@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
@@ -35,6 +36,7 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     private var imeStatus by mutableStateOf(ImeStatus(enabled = false, selected = false))
     private var micGranted by mutableStateOf(false)
+    private var mediaGranted by mutableStateOf(false)
 
     /** Bản mới do lần tự kiểm tra tìm thấy, chờ người dùng xem. */
     private var availableUpdate by mutableStateOf<ReleaseInfo?>(null)
@@ -48,6 +50,10 @@ class MainActivity : ComponentActivity() {
 
     private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micGranted = granted
+    }
+
+    private val mediaPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        mediaGranted = granted
     }
 
     private val updateNotifications = UpdateNotificationSync(this)
@@ -80,7 +86,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        refreshMicGranted()
+        refreshPermissions()
         whatsNewVersion = appVersion.takeIf { whatsNewStore.shouldShow(it) }
         // Dọn ảnh nền của các lần chọn đã bỏ (không còn được theme tự tạo dùng).
         val inUse = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
@@ -104,6 +110,8 @@ class MainActivity : ComponentActivity() {
                 appActions = AppActions(
                     micGranted = micGranted,
                     onRequestMic = { requestMic() },
+                    mediaGranted = mediaGranted,
+                    onRequestMedia = { requestMedia() },
                     pickBackgroundImage = { onPicked ->
                         pendingBackgroundPick = onPicked
                         pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -148,7 +156,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         refreshImeStatus()
-        refreshMicGranted()
+        refreshPermissions()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -170,8 +178,23 @@ class MainActivity : ComponentActivity() {
         micPermission.launch(Manifest.permission.RECORD_AUDIO)
     }
 
-    private fun refreshMicGranted() {
+    private fun requestMedia() {
+        val perm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Manifest.permission.READ_MEDIA_IMAGES
+        } else {
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        mediaPermission.launch(perm)
+    }
+
+    private fun refreshPermissions() {
         micGranted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        val mediaPerm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Manifest.permission.READ_MEDIA_IMAGES
+        } else {
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        mediaGranted = checkSelfPermission(mediaPerm) == PackageManager.PERMISSION_GRANTED
     }
 
     private fun refreshImeStatus() {
