@@ -1,26 +1,23 @@
 package com.damminhchien.keyboard.ui.app
 
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
@@ -39,32 +36,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.Tab
@@ -84,10 +66,13 @@ import keyboard.shared.generated.resources.nav_settings
 import keyboard.shared.generated.resources.nav_themes
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import kotlin.math.roundToInt
 
 /** Khóa tab Cài đặt, trùng `AppIntents.TAB_SETTINGS` bên androidApp. */
 private const val TAB_SETTINGS_KEY = "settings"
+private val NAV_BAR_HEIGHT = 60.dp
+private val NAV_SHADOW_ELEVATION = 8.dp
+private val NAV_CORNER_RADIUS = 12.dp
+private const val SELECTED_BG_ALPHA = 0.16f
 
 private object HomeTab : Tab {
     override val options: TabOptions
@@ -213,71 +198,56 @@ fun AppScaffold(
     }
 }
 
-private val NavHump = 26.dp
-private val NavHeight = 92.dp
-private val NavCircle = 56.dp
-private val NavHumpHalfWidth = 46.dp
-private val NavCorner = 18.dp
-
-/** Mép trên của thanh có một gò tròn nhô lên quanh mục đang chọn; [centerX] (px) là tâm gò, trượt theo mục chọn. */
-private class HumpShape(private val centerX: Float) : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val h = with(density) { NavHump.toPx() }
-        val r = with(density) { NavCorner.toPx() }
-        val w = with(density) { NavHumpHalfWidth.toPx() }
-        val cx = centerX.coerceIn(r + w, size.width - r - w)
-        val path = Path().apply {
-            moveTo(0f, size.height)
-            lineTo(0f, h + r)
-            arcTo(Rect(0f, h, 2 * r, h + 2 * r), 180f, 90f, false)
-            lineTo(cx - w, h)
-            cubicTo(cx - w * 0.5f, h, cx - w * 0.62f, 0f, cx, 0f)
-            cubicTo(cx + w * 0.62f, 0f, cx + w * 0.5f, h, cx + w, h)
-            lineTo(size.width - r, h)
-            arcTo(Rect(size.width - 2 * r, h, size.width, h + 2 * r), 270f, 90f, false)
-            lineTo(size.width, size.height)
-            close()
-        }
-        return Outline.Generic(path)
-    }
-}
-
-/** Thanh dưới hình học: gò tròn trượt tới mục đang chọn, vòng tròn viền sáng nằm trong gò, nhãn chữ dưới icon. */
+/** Thanh điều hướng dưới phẳng, gọn gàng, mép trên phẳng, hiển thị icon + nhãn cho từng tab. */
 @Composable
 private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val density = LocalDensity.current
-    var widthPx by remember { mutableFloatStateOf(0f) }
-    val index = tabs.indexOf(current).coerceAtLeast(0)
-    val fraction by animateFloatAsState((index + 0.5f) / tabs.size, tween(340, easing = FastOutSlowInEasing), label = "navHump")
-    val minCenter = with(density) { (NavCorner + NavHumpHalfWidth).toPx() }
-    val centerX = if (widthPx <= 0f) 0f else (fraction * widthPx).coerceIn(minCenter, widthPx - minCenter)
-    val ring = remember {
-        Brush.sweepGradient(Palette.brandRing)
-    }
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    Box(Modifier.fillMaxWidth().height(NavHeight + bottomInset).onSizeChanged { widthPx = it.width.toFloat() }) {
-        Surface(
-            modifier = Modifier.matchParentSize(),
-            shape = HumpShape(centerX),
-            color = navSurface(colors),
-        ) {}
-        Row(Modifier.matchParentSize().padding(top = NavHump, bottom = bottomInset)) {
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = navSurface(colors),
+        shadowElevation = NAV_SHADOW_ELEVATION,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = bottomInset, top = Spacing.xs, start = Spacing.md, end = Spacing.md)
+                .height(NAV_BAR_HEIGHT),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             tabs.forEach { tab ->
                 val selected = tab == current
-                val tint by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "navTint")
+                val tint by animateColorAsState(
+                    if (selected) colors.primary else colors.onSurfaceVariant,
+                    label = "navTint",
+                )
+                val bgAlpha by animateFloatAsState(
+                    if (selected) SELECTED_BG_ALPHA else 0f,
+                    label = "navBgAlpha",
+                )
+
                 Column(
-                    Modifier
+                    modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) }),
+                        .clip(RoundedCornerShape(NAV_CORNER_RADIUS))
+                        .background(colors.primary.copy(alpha = bgAlpha))
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            onClick = { onSelect(tab) },
+                        )
+                        .padding(vertical = Spacing.xs),
                     horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                 ) {
-                    Spacer(Modifier.height(Spacing.lg))
-                    // Mục đang chọn: icon nằm trong vòng tròn nổi, chỗ này chừa trống.
-                    Box(Modifier.size(IconSize.xxl), contentAlignment = Alignment.Center) {
-                        if (!selected) Icon(iconOf(tab, false), contentDescription = null, tint = tint)
-                    }
+                    Icon(
+                        iconOf(tab, selected),
+                        contentDescription = null,
+                        tint = tint,
+                        modifier = Modifier.size(IconSize.xl),
+                    )
                     Text(
                         tab.options.title,
                         color = tint,
@@ -289,45 +259,12 @@ private fun BottomNav(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
                 }
             }
         }
-        if (widthPx > 0f) {
-            Box(
-                Modifier
-                    .offset { IntOffset((centerX - NavCircle.toPx() / 2f).roundToInt(), Spacing.xs.roundToPx()) }
-                    .size(NavCircle)
-                    .drawBehind { drawRainbowGlow(ring) }
-                    .background(navSurface(colors), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Crossfade(current, label = "navIcon") { t ->
-                    Icon(iconOf(t, true), contentDescription = t.options.title, tint = colors.primary)
-                }
-            }
-        }
-    }
-}
-
-private val NavGlowWidth = 12.dp
-private const val GLOW_STEPS = 12
-private const val GLOW_MAX_ALPHA = 0.6f
-
-/** Quầng sáng cầu vồng mềm quanh vòng tròn: các vành mảnh xếp ngoài vòng, càng xa càng nhạt. */
-private fun DrawScope.drawRainbowGlow(brush: Brush) {
-    val step = NavGlowWidth.toPx() / GLOW_STEPS
-    val inner = size.minDimension / 2f
-    repeat(GLOW_STEPS) { i ->
-        val fade = 1f - i / GLOW_STEPS.toFloat()
-        drawCircle(
-            brush = brush,
-            radius = inner + step * (i + 0.5f),
-            style = Stroke(width = step),
-            alpha = GLOW_MAX_ALPHA * fade * fade,
-        )
     }
 }
 
 private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
 
-/** Nền sáng thì thanh trắng hẳn để gò nổi rõ trên nền; nền tối dùng bề mặt nâng. */
+/** Nền sáng thì thanh trắng hẳn; nền tối dùng bề mặt nâng. */
 private fun navSurface(colors: ColorScheme): Color = if (colors.background.luminance() > LIGHT_BACKGROUND_LUMINANCE) {
     Palette.navSurfaceLight
 } else {
