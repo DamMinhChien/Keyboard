@@ -40,7 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -193,8 +193,10 @@ fun AppScaffold(
             val tabs = remember { listOf(HomeTab, FontsTab, SettingsTab) }
             // Mỗi tab dựng một lần (khi mở lần đầu) rồi giữ nguyên: chuyển tab chỉ đổi tab hiển thị,
             // không dựng lại lưới thumbnail nặng nên không giật. Tab ẩn có kích thước 0: không vẽ, không nhận chạm.
-            val visited = remember { mutableStateListOf<String>() }
-            if (navigator.current.key !in visited) visited.add(navigator.current.key)
+            var visited by remember { mutableStateOf(setOf(navigator.current.key)) }
+            if (navigator.current.key !in visited) {
+                visited = visited + navigator.current.key
+            }
             // Chỉ chừa padding bên dưới bằng phần thanh bar thấp (NavHeight - NavHump) để nội dung cuộn xuống
             // nhìn thấy xuyên qua khoảng trong suốt 2 bên của gò nhô lên.
             val bottomPadding = (padding.calculateBottomPadding() - NavHump).coerceAtLeast(0.dp)
