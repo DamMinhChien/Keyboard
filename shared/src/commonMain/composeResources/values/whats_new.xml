@@ -32,4 +32,6 @@
     <string name="whats_new_1_0_8_1">Tự động nhận diện và lưu ảnh chụp màn hình vào Bảng tạm.</string>
     <string name="whats_new_1_0_8_2">Cập nhật biểu tượng ứng dụng và màn hình khởi động với lá phong 5 thùy.</string>
     <string name="whats_new_1_0_8_3">Hỗ trợ đóng gói và tự động kiểm thử cho hệ điều hành iOS qua GitHub Actions.</string>
+    <string name="whats_new_1_0_9_1">Bổ sung nút cấp quyền đọc ảnh trong Cài đặt Bảng tạm để tự động nhận diện ảnh chụp màn hình.</string>
+    <string name="whats_new_1_0_9_2">Tối ưu nhận diện ảnh chụp màn hình trên điện thoại Samsung, Xiaomi, OPPO, Vivo và Pixel.</string>
 </resources>

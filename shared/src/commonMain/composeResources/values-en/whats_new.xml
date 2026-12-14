@@ -30,4 +30,6 @@
     <string name="whats_new_1_0_8_1">Automatically detect and save screenshots into Clipboard history.</string>
     <string name="whats_new_1_0_8_2">Updated app launcher icon and splash screen with a 5-lobed maple leaf.</string>
     <string name="whats_new_1_0_8_3">Added automated build, testing, and IPA packaging workflow for iOS on GitHub Actions.</string>
+    <string name="whats_new_1_0_9_1">Added a media permission grant row in Clipboard Settings for screenshot auto-detection.</string>
+    <string name="whats_new_1_0_9_2">Optimized screenshot detection for Samsung, Xiaomi, OPPO, Vivo, and Pixel devices.</string>
 </resources>
