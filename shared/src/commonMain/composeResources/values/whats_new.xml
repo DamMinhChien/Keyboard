@@ -34,4 +34,5 @@
     <string name="whats_new_1_0_8_3">Hỗ trợ đóng gói và tự động kiểm thử cho hệ điều hành iOS qua GitHub Actions.</string>
     <string name="whats_new_1_0_9_1">Bổ sung nút cấp quyền đọc ảnh trong Cài đặt Bảng tạm để tự động nhận diện ảnh chụp màn hình.</string>
     <string name="whats_new_1_0_9_2">Tối ưu nhận diện ảnh chụp màn hình trên điện thoại Samsung, Xiaomi, OPPO, Vivo và Pixel.</string>
+    <string name="whats_new_1_1_0_1">Thanh điều hướng dưới cùng của ứng dụng được làm phẳng gọn gàng, bỏ phần gò nhô lên.</string>
 </resources>
