@@ -262,6 +262,13 @@ class VietImeTest {
         }
     }
 
+    @Test fun telex_retypeToneToCorrectMistake() {
+        // Gõ nhầm "thoiwj" (thợi), gõ thêm "f" để sửa thành "thời"
+        assertEquals("thợi", Telex.telexToVietnamese("thoiwj"))
+        assertEquals("thời", Telex.telexToVietnamese("thoiwjf"))
+        assertEquals("thời", simulateTyping(InputMode.TELEX, "thoiwjf"))
+    }
+
     private val vietToTelexMap: Map<String, String> by lazy {
         readCsv("telex_all_syllables.csv")
             .groupBy({ it.second.trim() }, { it.first.trim() })
