@@ -13,7 +13,7 @@ androidx-exifinterface = "1.4.2"
 androidx-work = "2.12.0"
 androidx-lifecycle = "2.11.0"
 coil = "3.1.0"
-detekt = "2.0.0-alpha.7"
+detekt = "2.0.0-alpha.8"
 composeMultiplatform = "1.13.0"
 # Bộ icon extended của Compose Multiplatform dừng ở 1.7.3, không theo phiên bản Compose.
 composeMaterialIcons = "1.7.3"
