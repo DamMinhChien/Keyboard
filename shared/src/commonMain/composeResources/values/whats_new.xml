@@ -36,4 +36,6 @@
     <string name="whats_new_1_0_9_2">Tối ưu nhận diện ảnh chụp màn hình trên điện thoại Samsung, Xiaomi, OPPO, Vivo và Pixel.</string>
     <string name="whats_new_1_1_0_1">Thanh điều hướng dưới cùng của ứng dụng được làm phẳng gọn gàng, bỏ phần gò nhô lên.</string>
     <string name="whats_new_1_1_1_1">Tối ưu thanh điều hướng dưới cùng trong suốt 100% hai bên gò nhô để danh sách cài đặt cuộn nhìn xuyên qua.</string>
+    <string name="whats_new_1_1_2_1">Lưu Bảng tạm không giới hạn số lượng mục chữ và ảnh.</string>
+    <string name="whats_new_1_1_2_2">Tự động nhận diện và đưa ảnh chụp màn hình vào Bảng tạm tức thì ngay khi vừa chụp.</string>
 </resources>

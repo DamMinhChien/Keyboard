@@ -34,4 +34,6 @@
     <string name="whats_new_1_0_9_2">Optimized screenshot detection for Samsung, Xiaomi, OPPO, Vivo, and Pixel devices.</string>
     <string name="whats_new_1_1_0_1">Redesigned bottom navigation bar to be flat and clean, removing the protruding hump.</string>
     <string name="whats_new_1_1_1_1">Made the outer bottom navigation bar 100% transparent so scrolling content is see-through around the hump.</string>
+    <string name="whats_new_1_1_2_1">Unlimited clipboard storage for text and image items.</string>
+    <string name="whats_new_1_1_2_2">Instant real-time screenshot auto-detection into Clipboard.</string>
 </resources>
