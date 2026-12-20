@@ -3,17 +3,15 @@ package com.damminhchien.keyboard.clipboard
 /**
  * Lịch sử bảng tạm, bất biến: mỗi thao tác trả bản mới.
  * Bất biến thứ tự: [items] = nhóm đã ghim (ghim gần nhất đứng đầu) rồi tới nhóm thường (mới nhất đứng đầu).
- * Nhóm thường giữ tối đa [maxUnpinned] mục; mục đã ghim không bao giờ bị cắt bớt.
- * Ảnh: nhóm thường giữ tối đa [maxImages] ảnh (bỏ ảnh thường cũ nhất); ảnh đã ghim luôn được giữ
- * và không chiếm chỗ của ảnh thường, tương tự mục chữ.
+ * Nhóm thường lưu không giới hạn số lượng mục; mục đã ghim luôn được giữ.
  * Danh tính mục là [ClipItem.key]: chữ với mục chữ, URI với mục ảnh.
  * Các hàm đổi trạng thái không tự xóa tệp ảnh: service dùng [imageUrisNotIn] để biết tệp nào mất khỏi lịch sử.
  */
 data class ClipboardHistory(
     val items: List<ClipItem> = emptyList(),
-    val maxUnpinned: Int = 20,
+    val maxUnpinned: Int = Int.MAX_VALUE,
     val maxLength: Int = 2000,
-    val maxImages: Int = 10,
+    val maxImages: Int = Int.MAX_VALUE,
 ) {
 
     /** Chữ của các mục chữ đã ghim, theo thứ tự hiển thị. */
@@ -81,12 +79,17 @@ data class ClipboardHistory(
 
     private fun trim(list: List<ClipItem>): List<ClipItem> {
         val pinnedGroup = list.filter { it.pinned }
-        val imageBudget = maxImages.coerceAtLeast(0)
-        var imagesSeen = 0
         val unpinnedGroup = list.filter { !it.pinned }
-            .filter { !it.isImage || (++imagesSeen <= imageBudget) }
-            .take(maxUnpinned.coerceAtLeast(0))
-        return pinnedGroup + unpinnedGroup
+        val finalUnpinned = if (maxUnpinned == Int.MAX_VALUE && maxImages == Int.MAX_VALUE) {
+            unpinnedGroup
+        } else {
+            val imageBudget = maxImages.coerceAtLeast(0)
+            var imagesSeen = 0
+            unpinnedGroup
+                .filter { !it.isImage || (++imagesSeen <= imageBudget) }
+                .take(maxUnpinned.coerceAtLeast(0))
+        }
+        return pinnedGroup + finalUnpinned
     }
 
     companion object {

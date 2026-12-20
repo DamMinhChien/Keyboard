@@ -1,11 +1,7 @@
 {
   "mcpServers": {
     "codegraphcontext": {
-      "command": "cgc",
-      "args": [
-        "mcp",
-        "start"
-      ]
+      "serverUrl": "http://localhost:3000/mcp/codegraphcontext"
     }
   }
 }

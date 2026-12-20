@@ -25,6 +25,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import kotlin.math.abs
 
 /**
  * Theo dõi clipboard hệ thống và giữ lịch sử bảng tạm (chữ và ảnh).
@@ -172,6 +173,9 @@ class ClipboardWatcher(
         if (screenshotObserver != null) return
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean, uri: Uri?) {
+                if (uri != null) {
+                    processDirectUri(uri)
+                }
                 checkRecentScreenshot()
             }
         }
@@ -184,6 +188,26 @@ class ClipboardWatcher(
             screenshotObserver = observer
         } catch (_: Exception) {
             // Thiết bị không hỗ trợ hoặc từ chối ContentObserver
+        }
+    }
+
+    private fun processDirectUri(uri: Uri) {
+        val s = store.settings.value
+        if (!s.clipboardHistory || !s.clipboardImages) return
+        val projection = arrayOf(
+            MediaStore.Images.Media._ID,
+            MediaStore.Images.Media.DATE_ADDED,
+            MediaStore.Images.Media.DATE_TAKEN,
+            MediaStore.Images.Media.MIME_TYPE,
+            MediaStore.Images.Media.DISPLAY_NAME,
+            MediaStore.Images.Media.DATA,
+            "relative_path",
+        )
+        try {
+            val cursor = context.contentResolver.query(uri, projection, null, null, null) ?: return
+            cursor.use(::processScreenshotCursor)
+        } catch (_: Exception) {
+            // Lỗi khi truy vấn URI trực tiếp
         }
     }
 
@@ -204,6 +228,7 @@ class ClipboardWatcher(
         val projection = arrayOf(
             MediaStore.Images.Media._ID,
             MediaStore.Images.Media.DATE_ADDED,
+            MediaStore.Images.Media.DATE_TAKEN,
             MediaStore.Images.Media.MIME_TYPE,
             MediaStore.Images.Media.DISPLAY_NAME,
             MediaStore.Images.Media.DATA,
@@ -227,28 +252,41 @@ class ClipboardWatcher(
         val n = name.lowercase(Locale.ROOT)
         val p = path.lowercase(Locale.ROOT)
         val r = rel.lowercase(Locale.ROOT)
-        return "screenshot" in n || "screenshot" in p || "screenshot" in r || "screenshots" in r
+        return "screenshot" in n || "screenshot" in p || "screenshot" in r ||
+            "screenshots" in r || "screencapture" in r || "screen_capture" in r ||
+            "screen" in n || "screen" in r || "anh_man_hinh" in n || "anhmanhinh" in n
+    }
+
+    private fun getEffectiveDateSec(cursor: android.database.Cursor, dateIdx: Int, takenIdx: Int): Long {
+        val dateAddedSec = if (dateIdx >= 0) cursor.getLong(dateIdx) else 0L
+        val dateTakenSec = if (takenIdx >= 0) cursor.getLong(takenIdx) / 1000 else 0L
+        return if (dateAddedSec > 0) dateAddedSec else dateTakenSec
     }
 
     private fun processScreenshotCursor(cursor: android.database.Cursor) {
         if (!cursor.moveToFirst()) return
         val idIdx = cursor.getColumnIndex(MediaStore.Images.Media._ID)
         val dateIdx = cursor.getColumnIndex(MediaStore.Images.Media.DATE_ADDED)
-        if (idIdx < 0 || dateIdx < 0) return
+        val takenIdx = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
+        if (idIdx < 0) return
+
         val mimeIdx = cursor.getColumnIndex(MediaStore.Images.Media.MIME_TYPE)
         val nameIdx = cursor.getColumnIndex(MediaStore.Images.Media.DISPLAY_NAME)
         val pathIdx = cursor.getColumnIndex(MediaStore.Images.Media.DATA)
         val relIdx = cursor.getColumnIndex("relative_path")
 
         val id = cursor.getLong(idIdx)
-        val dateAdded = cursor.getLong(dateIdx)
+        val effectiveDateSec = getEffectiveDateSec(cursor, dateIdx, takenIdx)
+
         val mime = if (mimeIdx >= 0) cursor.getString(mimeIdx) ?: "image/png" else "image/png"
         val displayName = if (nameIdx >= 0) cursor.getString(nameIdx) ?: "" else ""
         val dataPath = if (pathIdx >= 0) cursor.getString(pathIdx) ?: "" else ""
         val relativePath = if (relIdx >= 0) cursor.getString(relIdx) ?: "" else ""
 
         val nowSec = clock() / 1000
-        if (nowSec - dateAdded <= MAX_SCREENSHOT_AGE_SEC && isScreenshot(displayName, dataPath, relativePath)) {
+        val ageSec = if (effectiveDateSec > 0) abs(nowSec - effectiveDateSec) else 0L
+
+        if (ageSec <= MAX_SCREENSHOT_AGE_SEC && isScreenshot(displayName, dataPath, relativePath)) {
             val contentUri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
             copyImage(contentUri, mime)
         }
@@ -276,7 +314,7 @@ class ClipboardWatcher(
 
     private companion object {
         const val SWEEP_INTERVAL_MS = 60_000L
-        const val MAX_SCREENSHOT_AGE_SEC = 15L
+        const val MAX_SCREENSHOT_AGE_SEC = 600L
 
         /** Giá trị của `ClipDescription.EXTRA_IS_SENSITIVE` (API 33), dùng chuỗi để chạy được mọi phiên bản. */
         const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
