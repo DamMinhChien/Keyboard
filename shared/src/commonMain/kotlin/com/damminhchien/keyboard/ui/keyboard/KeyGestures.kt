@@ -14,10 +14,15 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+
+private val DEFAULT_LONG_PRESS_DURATION = 400.milliseconds
 
 /**
- * Chạm thường: [onTap] khi nhả trước [longPressMillis]. Giữ đủ lâu thì gọi [onLongPressArmed] (để đổi bong bóng),
+ * Chạm thường: [onTap] khi nhả trước [longPressDuration]. Giữ đủ lâu thì gọi [onLongPressArmed] (để đổi bong bóng),
  * rồi [onLongPress] ngay ([commitOnRelease] = false) hoặc khi thả tay ([commitOnRelease] = true, kéo ra ngoài phím thì huỷ).
  * [onLongPress] null nghĩa là phím không có giữ lâu.
  */
@@ -25,7 +30,7 @@ internal suspend fun PointerInputScope.detectKeyTap(
     onPressedChange: (Boolean) -> Unit,
     onTap: () -> Unit,
     onLongPress: (() -> Unit)?,
-    longPressMillis: Long = 400L,
+    longPressDuration: Duration = DEFAULT_LONG_PRESS_DURATION,
     commitOnRelease: Boolean = false,
     onLongPressArmed: () -> Unit = {},
 ) {
@@ -42,7 +47,7 @@ internal suspend fun PointerInputScope.detectKeyTap(
             } else {
                 var finished = false
                 var up: PointerInputChange? = null
-                withTimeoutOrNull(longPressMillis) {
+                withTimeoutOrNull(longPressDuration.inWholeMilliseconds) {
                     up = waitForUpOrCancellation()
                     finished = true
                 }
@@ -84,7 +89,7 @@ internal suspend fun PointerInputScope.detectBackspaceHold(
                 val repeater = launch {
                     var i = 0
                     while (isActive) {
-                        delay(BackspaceRepeat.delayMillis(i))
+                        delay(BackspaceRepeat.delayDuration(i))
                         when (BackspaceRepeat.unitFor(i)) {
                             BackspaceRepeat.Unit.CHAR -> onBackspace()
                             BackspaceRepeat.Unit.WORD -> onDeleteWord()

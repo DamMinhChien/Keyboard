@@ -7,8 +7,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
-/** Thông báo ngắn hiện trong bảng đang mở, tự tắt sau [DURATION_MS]. Chạy trên [scope] (luồng chính). */
+/** Thông báo ngắn hiện trong bảng đang mở, tự tắt sau [DURATION]. Chạy trên [scope] (luồng chính). */
 internal class NoticeBoard(private val scope: CoroutineScope) {
     var text by mutableStateOf<String?>(null)
         private set
@@ -19,7 +20,7 @@ internal class NoticeBoard(private val scope: CoroutineScope) {
         text = message
         dismissJob?.cancel()
         dismissJob = scope.launch {
-            delay(DURATION_MS)
+            delay(DURATION)
             text = null
         }
     }
@@ -29,6 +30,6 @@ internal class NoticeBoard(private val scope: CoroutineScope) {
     }
 
     private companion object {
-        const val DURATION_MS = 4000L
+        val DURATION = 4.seconds
     }
 }

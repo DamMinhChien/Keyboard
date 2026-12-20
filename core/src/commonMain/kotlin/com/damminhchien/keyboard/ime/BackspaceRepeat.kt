@@ -1,17 +1,24 @@
 package com.damminhchien.keyboard.ime
 
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+
 /** Nhịp xoá lặp khi giữ Backspace: lúc đầu xoá từng ký tự, giữ lâu thì xoá cả từ. */
 object BackspaceRepeat {
     enum class Unit { CHAR, WORD }
 
     const val FIRST_DELAY_MS = 400L
     const val REPEAT_DELAY_MS = 50L
+    val FIRST_DELAY = 400.milliseconds
+    val REPEAT_DELAY = 50.milliseconds
 
     /** Từ lần lặp thứ này (đếm từ 0) trở đi xoá theo từ. */
     const val WORD_AFTER_REPEATS = 10
 
     /** Chờ bao lâu trước lần lặp thứ [repeatIndex] (đếm từ 0). */
     fun delayMillis(repeatIndex: Int): Long = if (repeatIndex <= 0) FIRST_DELAY_MS else REPEAT_DELAY_MS
+
+    fun delayDuration(repeatIndex: Int): Duration = if (repeatIndex <= 0) FIRST_DELAY else REPEAT_DELAY
 
     fun unitFor(repeatIndex: Int): Unit = if (repeatIndex >= WORD_AFTER_REPEATS) Unit.WORD else Unit.CHAR
 }

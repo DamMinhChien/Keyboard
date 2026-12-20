@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Theo dõi clipboard hệ thống và giữ lịch sử bảng tạm (chữ và ảnh).
@@ -85,7 +86,7 @@ class ClipboardWatcher(
         sweepJob = scope.launch {
             while (isActive) {
                 sweep()
-                delay(SWEEP_INTERVAL_MS)
+                delay(SWEEP_INTERVAL)
             }
         }
     }
@@ -313,7 +314,7 @@ class ClipboardWatcher(
     }
 
     private companion object {
-        const val SWEEP_INTERVAL_MS = 60_000L
+        val SWEEP_INTERVAL = 1.minutes
         const val MAX_SCREENSHOT_AGE_SEC = 600L
 
         /** Giá trị của `ClipDescription.EXTRA_IS_SENSITIVE` (API 33), dùng chuỗi để chạy được mọi phiên bản. */

@@ -63,6 +63,7 @@ import keyboard.shared.generated.resources.kb_enter_next
 import keyboard.shared.generated.resources.kb_enter_search
 import keyboard.shared.generated.resources.kb_enter_send
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun KeyBody(
@@ -155,7 +156,7 @@ private fun RowScope.KeyCell(
                         } else {
                             null
                         },
-                        longPressMillis = ui.settings.longPressMillis.toLong(),
+                        longPressDuration = ui.settings.longPressMillis.milliseconds,
                         // Mọi phím giữ (ký tự phụ, dấu phẩy mở emoji, quả địa cầu) đều theo cùng một cài đặt.
                         commitOnRelease = ui.settings.longPressOnRelease,
                         // Giữ đủ lâu thì bong bóng đổi sang ký tự sẽ được nhập thay vì ký tự gốc.
