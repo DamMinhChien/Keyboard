@@ -91,6 +91,14 @@ class SyllableCheckTest {
         listOf("class", "office", "offer", "different", "coffee", "Before").forEach { assertEquals(it, typed(it)) }
     }
 
+    @Test fun tuTiengAnhCoChuDoiGiuNguyen() {
+        listOf("error", "errors", "mirror", "arrow", "Error").forEach { assertEquals(it, typed(it)) }
+        // Cách gõ hủy dấu quen tay vẫn dùng được.
+        assertEquals("error", typed("errror"))
+        assertEquals("server", typed("serrver"))
+        assertEquals("user", typed("usser"))
+    }
+
     @Test fun tuRaAmTietThatVanBoDau() {
         assertEquals("ò", typed("of"))
         assertEquals("of", typed("off"))
