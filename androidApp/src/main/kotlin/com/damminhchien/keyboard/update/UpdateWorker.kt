@@ -15,7 +15,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     override suspend fun doWork(): Result {
         val version = applicationContext.packageManager
             .getPackageInfo(applicationContext.packageName, 0).versionName.orEmpty()
-        val result = UpdateChecker(applicationContext, version).check(System.currentTimeMillis())
+        val result = UpdateChecker(version).check()
         if (result is UpdateResult.Available) UpdateNotifier(applicationContext).notifyIfNew(result.release)
         // Lỗi mạng tạm thời không cần thử lại ngay; lần định kỳ sau sẽ hỏi tiếp.
         return Result.success()

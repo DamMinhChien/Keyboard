@@ -87,7 +87,7 @@ SHA-256 fingerprint of the signing certificate (the same for every release):
 
 ### Updates
 
-When you open the app it asks GitHub Releases whether a newer version exists (at most once a day),
+When you open the app it asks GitHub Releases whether a newer version exists,
 or you can tap **Settings, Updates, Check for updates**. If there is a new version, a dialog shows the notes and a **Download** button.
 Turn off the automatic check in the same section. If you also turn on **Notify me when a new version is out** (off by default),
 the app additionally checks in the background about every 12 hours and shows a notification. The keyboard itself never uses the network; only the app part calls

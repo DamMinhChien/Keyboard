@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
 
     /** Bản mới do lần tự kiểm tra tìm thấy, chờ người dùng xem. */
     private var availableUpdate by mutableStateOf<ReleaseInfo?>(null)
-    private val updateChecker by lazy { UpdateChecker(this, appVersion) }
+    private val updateChecker by lazy { UpdateChecker(appVersion) }
     private val appVersion: String
         get() = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
 
@@ -117,7 +117,7 @@ class MainActivity : ComponentActivity() {
                         pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     },
                     appVersion = appVersion,
-                    checkUpdate = { updateChecker.check(System.currentTimeMillis()) },
+                    checkUpdate = { updateChecker.check() },
                     availableUpdate = availableUpdate,
                     onDismissUpdate = { availableUpdate = null },
                     whatsNewVersion = whatsNewVersion,
@@ -131,16 +131,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Tự hỏi GitHub nếu người dùng chưa tắt và đã quá một ngày kể từ lần trước. */
+    /** Tự hỏi GitHub mỗi lần mở app, trừ khi người dùng đã tắt. */
     private fun autoCheckUpdate() {
         val store = org.koin.core.context.GlobalContext.get().get<com.damminhchien.keyboard.settings.SettingsStore>()
-        if (!store.settings.value.autoCheckUpdate || !updateChecker.isAutoCheckDue(System.currentTimeMillis())) return
-        checkUpdateNow()
+        if (store.settings.value.autoCheckUpdate) checkUpdateNow()
     }
 
     private fun checkUpdateNow() {
         lifecycleScope.launch {
-            val result = updateChecker.check(System.currentTimeMillis())
+            val result = updateChecker.check()
             if (result is UpdateResult.Available) {
                 availableUpdate = result.release
             }

@@ -87,7 +87,7 @@ Mã băm SHA-256 của chứng chỉ ký (khớp với mọi bản phát hành):
 
 ### Cập nhật
 
-Ứng dụng tự hỏi GitHub Releases xem có bản mới không khi bạn mở app (tối đa mỗi ngày một lần),
+Ứng dụng tự hỏi GitHub Releases xem có bản mới không khi bạn mở app,
 hoặc bấm **Cài đặt, Cập nhật, Kiểm tra cập nhật**. Có bản mới thì hộp thoại hiện ghi chú và nút **Tải về**.
 Tắt kiểm tra tự động ở cùng mục. Bật thêm **Thông báo khi có bản mới** (mặc định tắt) thì ứng dụng còn
 kiểm tra ngầm khoảng 12 giờ một lần và báo bằng thông báo. Bàn phím không bao giờ dùng mạng; chỉ phần ứng dụng gọi
