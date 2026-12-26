@@ -1,8 +1,12 @@
 package com.damminhchien.keyboard.ime
 
+import com.damminhchien.keyboard.vietime.ENGLISH_KEPT_AS_TYPED
 import com.damminhchien.keyboard.vietime.Telex
 import com.damminhchien.keyboard.vietime.VNI
 import com.damminhchien.keyboard.vietime.isPlausibleSyllable
+
+private fun isKeptEnglish(mode: InputMode, s: String) =
+    mode == InputMode.TELEX && s.lowercase() in ENGLISH_KEPT_AS_TYPED
 
 /** Giữ chuỗi phím thô của từ đang gõ và cho ra dạng đã bỏ dấu. */
 class Composer(var mode: InputMode) {
@@ -10,7 +14,10 @@ class Composer(var mode: InputMode) {
 
     val isComposing: Boolean get() = raw.isNotEmpty()
 
-    val display: String get() = displayOf(raw.toString())
+    /** Đã xóa lùi trong một từ tiếng Anh được giữ nguyên: phần còn lại vẫn là chữ thường. */
+    private var literal = false
+
+    val display: String get() = if (literal) raw.toString() else displayOf(raw.toString())
 
     /** Bật thì từ không phải âm tiết tiếng Việt ("android", "text") được giữ nguyên chữ đã gõ, không bỏ dấu. */
     var strict: Boolean = true
@@ -25,6 +32,7 @@ class Composer(var mode: InputMode) {
 
     private fun displayOf(s: String): String {
         if (s.isEmpty()) return ""
+        if (strict && isKeptEnglish(mode, s)) return s
         val undo = toneUndoIndex(s)
         // Đã hủy dấu thì phần gõ sau là chữ thường: "serrver" -> "server", không bỏ dấu lại.
         if (undo >= 0) return convert(s.substring(0, undo + 1)) + s.substring(undo + 1)
@@ -69,6 +77,11 @@ class Composer(var mode: InputMode) {
     fun backspace(): Boolean {
         if (raw.isEmpty()) return false
         val current = display
+        if (literal || (strict && isKeptEnglish(mode, raw.toString()))) {
+            raw.deleteAt(raw.length - 1)
+            literal = raw.isNotEmpty()
+            return true
+        }
         val target = current.dropLast(1)
         val original = raw.toString()
         for (i in original.indices.reversed()) {
@@ -104,7 +117,7 @@ class Composer(var mode: InputMode) {
 
     /** Thay cả từ đang ghép (gợi ý, gõ vuốt). Chỉ dùng cho tiếng Anh, nơi chữ hiển thị chính là chuỗi thô. */
     fun setText(text: String) {
-        raw.setLength(0)
+        clear()
         raw.append(text)
     }
 
@@ -112,6 +125,7 @@ class Composer(var mode: InputMode) {
 
     fun clear() {
         raw.clear()
+        literal = false
     }
 
     private fun Char.isAsciiLetter() = this in 'a'..'z' || this in 'A'..'Z'

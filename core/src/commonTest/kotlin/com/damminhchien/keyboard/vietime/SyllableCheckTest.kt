@@ -87,6 +87,24 @@ class SyllableCheckTest {
         assertEquals("serve", c.display)
     }
 
+    @Test fun tuTiengAnhThongDungGiuNguyen() {
+        listOf("class", "office", "offer", "different", "coffee", "Before").forEach { assertEquals(it, typed(it)) }
+    }
+
+    @Test fun tuRaAmTietThatVanBoDau() {
+        assertEquals("ò", typed("of"))
+        assertEquals("of", typed("off"))
+        assertEquals("thí", typed("this"))
+    }
+
+    @Test fun xoaLuiTuTiengAnhChiMatMotChu() {
+        val c = Composer(InputMode.TELEX).also { c -> "office".forEach(c::append) }
+        assertTrue(c.backspace())
+        assertEquals("offic", c.display)
+        c.append('e')
+        assertEquals("office", c.display)
+    }
+
     @Test fun baLanPhimDauChoRaHaiChuGiongNhau() = assertEquals("pass", typed("passs"))
 
     @Test fun lapPhimKhiChuaCoDauHienRaThiGiuNguyenChuDaGo() {
