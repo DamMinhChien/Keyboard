@@ -38,4 +38,6 @@
     <string name="whats_new_1_1_1_1">Tối ưu thanh điều hướng dưới cùng trong suốt 100% hai bên gò nhô để danh sách cài đặt cuộn nhìn xuyên qua.</string>
     <string name="whats_new_1_1_2_1">Lưu Bảng tạm không giới hạn số lượng mục chữ và ảnh.</string>
     <string name="whats_new_1_1_2_2">Tự động nhận diện và đưa ảnh chụp màn hình vào Bảng tạm tức thì ngay khi vừa chụp.</string>
+    <string name="whats_new_1_1_3_1">Gõ Telex giữ nguyên nhiều từ tiếng Anh thông dụng như error, office, different thay vì làm mất chữ hoặc bỏ dấu sai.</string>
+    <string name="whats_new_1_1_3_2">Gõ lặp phím dấu để hủy dấu rồi gõ tiếp không còn bị bỏ dấu lại, ví dụ serrver ra server.</string>
 </resources>

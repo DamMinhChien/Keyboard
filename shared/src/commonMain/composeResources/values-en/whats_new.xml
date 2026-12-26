@@ -36,4 +36,6 @@
     <string name="whats_new_1_1_1_1">Made the outer bottom navigation bar 100% transparent so scrolling content is see-through around the hump.</string>
     <string name="whats_new_1_1_2_1">Unlimited clipboard storage for text and image items.</string>
     <string name="whats_new_1_1_2_2">Instant real-time screenshot auto-detection into Clipboard.</string>
+    <string name="whats_new_1_1_3_1">Telex keeps many common English words such as error, office and different instead of dropping letters or adding stray marks.</string>
+    <string name="whats_new_1_1_3_2">After doubling a tone key to undo a mark, the rest of the word stays as typed, so serrver gives server.</string>
 </resources>
