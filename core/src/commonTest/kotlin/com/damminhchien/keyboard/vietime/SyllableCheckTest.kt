@@ -74,6 +74,19 @@ class SyllableCheckTest {
         assertEquals("push", typed("push"))
     }
 
+    @Test fun goServerLienHoacHuyDauDeuRaServer() {
+        assertEquals("server", typed("server"))
+        assertEquals("server", typed("serrver"))
+        assertEquals("Server", typed("Serrver"))
+        assertEquals("server", typed("serrver", strict = false))
+    }
+
+    @Test fun xoaLuiSauKhiHuyDau() {
+        val c = Composer(InputMode.TELEX).also { c -> "serrver".forEach(c::append) }
+        assertTrue(c.backspace())
+        assertEquals("serve", c.display)
+    }
+
     @Test fun baLanPhimDauChoRaHaiChuGiongNhau() = assertEquals("pass", typed("passs"))
 
     @Test fun lapPhimKhiChuaCoDauHienRaThiGiuNguyenChuDaGo() {

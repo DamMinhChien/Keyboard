@@ -25,27 +25,29 @@ class Composer(var mode: InputMode) {
 
     private fun displayOf(s: String): String {
         if (s.isEmpty()) return ""
+        val undo = toneUndoIndex(s)
+        // Đã hủy dấu thì phần gõ sau là chữ thường: "serrver" -> "server", không bỏ dấu lại.
+        if (undo >= 0) return convert(s.substring(0, undo + 1)) + s.substring(undo + 1)
         val converted = convert(s)
-        return if (!strict || isPlausibleSyllable(converted) || undidTone(s)) converted else s
+        return if (!strict || isPlausibleSyllable(converted)) converted else s
     }
 
     /**
-     * True nếu trong [s] có lần gõ lặp phím dấu để hủy dấu của một âm tiết đang hợp lệ: "pus" hiện "pú",
-     * gõ thêm `s` thì hủy dấu thành "pus", rồi gõ `h` ra "push". Khi đó chữ hiển thị là chữ đã hủy dấu,
-     * không phải chuỗi thô (nếu không sẽ ra "puss", "pussh"). Lặp phím mà trước đó chưa hề hiện dấu
-     * ("class", "stress") thì không tính: những từ này vẫn giữ nguyên chữ đã gõ.
+     * Vị trí lần gõ lặp phím dấu đầu tiên để hủy dấu của một âm tiết đang hợp lệ, -1 nếu không có: "pus" hiện "pú",
+     * gõ thêm `s` thì hủy dấu thành "pus", rồi gõ `h` ra "push" (không phải "puss", "pussh"). Lặp phím mà trước đó
+     * chưa hề hiện dấu ("class", "stress") thì không tính: những từ này vẫn giữ nguyên chữ đã gõ.
      */
-    private fun undidTone(s: String): Boolean {
-        if (mode != InputMode.TELEX) return false
-        return s.indices.any { j ->
+    private fun toneUndoIndex(s: String): Int {
+        if (mode != InputMode.TELEX) return -1
+        return s.indices.firstOrNull { j ->
             val key = s[j].lowercaseChar()
-            if (key !in Telex.TONES) return@any false
+            if (key !in Telex.TONES) return@firstOrNull false
             val before = s.substring(0, j)
             val firstVowel = before.indexOfFirst { it.lowercaseChar() in VOWEL_LETTERS }
             val earlier = if (firstVowel < 0) 0 else before.drop(firstVowel).count { it.lowercaseChar() == key }
             val shown = convert(before)
             earlier == 1 && shown != before && isPlausibleSyllable(shown)
-        }
+        } ?: -1
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
