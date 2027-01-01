@@ -8,6 +8,23 @@ import com.damminhchien.keyboard.vietime.isPlausibleSyllable
 private fun isKeptEnglish(mode: InputMode, s: String) =
     mode == InputMode.TELEX && s.lowercase() in ENGLISH_KEPT_AS_TYPED
 
+private const val VOWEL_LETTERS = "aeiouy"
+
+private const val CIRCUMFLEX_KEYS = "aeo"
+
+/** [key] gõ sau [before] có phải là lần lặp dùng để hủy dấu không. */
+private fun isUndoKey(before: String, key: Char): Boolean = when {
+    // Phím thanh và `w`: một lần đã ra dấu, lần thứ hai hủy.
+    key in Telex.TONES || key == 'w' -> {
+        val firstVowel = before.indexOfFirst { it.lowercaseChar() in VOWEL_LETTERS }
+        val earlier = if (firstVowel < 0) 0 else before.drop(firstVowel).count { it.lowercaseChar() == key }
+        earlier == 1
+    }
+    // â, ê, ô: hai lần liền mới ra mũ, lần thứ ba liền đó hủy.
+    key in CIRCUMFLEX_KEYS -> before.length >= 2 && before.takeLast(2).all { it.lowercaseChar() == key }
+    else -> false
+}
+
 /** Giữ chuỗi phím thô của từ đang gõ và cho ra dạng đã bỏ dấu. */
 class Composer(var mode: InputMode) {
     private val raw = StringBuilder()
@@ -55,19 +72,6 @@ class Composer(var mode: InputMode) {
             val shown = convert(before)
             shown != before && isPlausibleSyllable(shown)
         } ?: -1
-    }
-
-    /** [key] gõ sau [before] có phải là lần lặp dùng để hủy dấu không. */
-    private fun isUndoKey(before: String, key: Char): Boolean = when {
-        // Phím thanh và `w`: một lần đã ra dấu, lần thứ hai hủy.
-        key in Telex.TONES || key == 'w' -> {
-            val firstVowel = before.indexOfFirst { it.lowercaseChar() in VOWEL_LETTERS }
-            val earlier = if (firstVowel < 0) 0 else before.drop(firstVowel).count { it.lowercaseChar() == key }
-            earlier == 1
-        }
-        // â, ê, ô: hai lần liền mới ra mũ, lần thứ ba liền đó hủy.
-        key in CIRCUMFLEX_KEYS -> before.length >= 2 && before.takeLast(2).all { it.lowercaseChar() == key }
-        else -> false
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
@@ -141,9 +145,4 @@ class Composer(var mode: InputMode) {
     }
 
     private fun Char.isAsciiLetter() = this in 'a'..'z' || this in 'A'..'Z'
-
-    private companion object {
-        const val VOWEL_LETTERS = "aeiouy"
-        const val CIRCUMFLEX_KEYS = "aeo"
-    }
 }
