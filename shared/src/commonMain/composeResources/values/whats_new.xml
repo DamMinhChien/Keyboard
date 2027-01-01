@@ -41,4 +41,5 @@
     <string name="whats_new_1_1_3_1">Gõ Telex giữ nguyên nhiều từ tiếng Anh thông dụng như error, office, different thay vì làm mất chữ hoặc bỏ dấu sai.</string>
     <string name="whats_new_1_1_3_2">Gõ lặp phím dấu để hủy dấu rồi gõ tiếp không còn bị bỏ dấu lại, ví dụ serrver ra server.</string>
     <string name="whats_new_1_1_4_1">Mở ứng dụng là kiểm tra bản mới ngay, không còn giới hạn một lần mỗi ngày.</string>
+    <string name="whats_new_1_1_5_1">Gõ thêm một phím để bỏ mũ hoặc móc rồi gõ tiếp không còn bị giữ lại đủ ba chữ, ví dụ gooogle ra google.</string>
 </resources>

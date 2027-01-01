@@ -39,4 +39,5 @@
     <string name="whats_new_1_1_3_1">Telex keeps many common English words such as error, office and different instead of dropping letters or adding stray marks.</string>
     <string name="whats_new_1_1_3_2">After doubling a tone key to undo a mark, the rest of the word stays as typed, so serrver gives server.</string>
     <string name="whats_new_1_1_4_1">The app now checks for a new version every time you open it, not just once a day.</string>
+    <string name="whats_new_1_1_5_1">After typing a letter again to undo a Vietnamese mark, the extra letter no longer stays, so gooogle gives google.</string>
 </resources>
