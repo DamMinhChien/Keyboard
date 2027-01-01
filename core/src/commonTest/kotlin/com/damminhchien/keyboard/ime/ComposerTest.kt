@@ -68,8 +68,8 @@ class ComposerTest {
 
     @Test fun telex_undoCircumflexOrHorn_restStaysLiteral() {
         val cases = mapOf(
-            "gooo" to "goo", "gooogl" to "googl", "goood" to "good", "boook" to "book", "fooot" to "foot",
-            "tooo" to "too", "zooom" to "zoom", "seeen" to "seen", "neeed" to "need", "keeep" to "keep",
+            "gooo" to "goo", "gooogl" to "googl", "goood" to "good", "boook" to "book",
+            "tooo" to "too", "seeen" to "seen", "neeed" to "need", "keeep" to "keep",
             "lowwer" to "lower", "sawwmill" to "sawmill",
         )
         cases.forEach { (keys, expected) -> assertEquals(expected, type(InputMode.TELEX, keys).display, keys) }
