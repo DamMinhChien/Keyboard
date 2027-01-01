@@ -33,29 +33,41 @@ class Composer(var mode: InputMode) {
     private fun displayOf(s: String): String {
         if (s.isEmpty()) return ""
         if (strict && isKeptEnglish(mode, s)) return s
-        val undo = toneUndoIndex(s)
-        // Đã hủy dấu thì phần gõ sau là chữ thường: "serrver" -> "server", không bỏ dấu lại.
+        val undo = undoIndex(s)
+        // Đã hủy dấu thì phần gõ sau là chữ thường: "serrver" -> "server", "gooogle" -> "google".
         if (undo >= 0) return convert(s.substring(0, undo + 1)) + s.substring(undo + 1)
         val converted = convert(s)
         return if (!strict || isPlausibleSyllable(converted)) converted else s
     }
 
     /**
-     * Vị trí lần gõ lặp phím dấu đầu tiên để hủy dấu của một âm tiết đang hợp lệ, -1 nếu không có: "pus" hiện "pú",
-     * gõ thêm `s` thì hủy dấu thành "pus", rồi gõ `h` ra "push" (không phải "puss", "pussh"). Lặp phím mà trước đó
+     * Vị trí lần gõ lặp phím đầu tiên để hủy dấu của một âm tiết đang hợp lệ, -1 nếu không có: "pus" hiện "pú",
+     * gõ thêm `s` thì hủy dấu thành "pus", rồi gõ `h` ra "push" (không phải "puss", "pussh"). Tương tự với mũ và móc:
+     * "goo" hiện "gô", gõ thêm `o` thành "goo", rồi "gle" ra "google" (không phải "gooogle"). Lặp phím mà trước đó
      * chưa hề hiện dấu ("class", "stress") thì không tính: những từ này vẫn giữ nguyên chữ đã gõ.
      */
-    private fun toneUndoIndex(s: String): Int {
+    private fun undoIndex(s: String): Int {
         if (mode != InputMode.TELEX) return -1
         return s.indices.firstOrNull { j ->
             val key = s[j].lowercaseChar()
-            if (key !in Telex.TONES) return@firstOrNull false
             val before = s.substring(0, j)
+            if (!isUndoKey(before, key)) return@firstOrNull false
+            val shown = convert(before)
+            shown != before && isPlausibleSyllable(shown)
+        } ?: -1
+    }
+
+    /** [key] gõ sau [before] có phải là lần lặp dùng để hủy dấu không. */
+    private fun isUndoKey(before: String, key: Char): Boolean = when {
+        // Phím thanh và `w`: một lần đã ra dấu, lần thứ hai hủy.
+        key in Telex.TONES || key == 'w' -> {
             val firstVowel = before.indexOfFirst { it.lowercaseChar() in VOWEL_LETTERS }
             val earlier = if (firstVowel < 0) 0 else before.drop(firstVowel).count { it.lowercaseChar() == key }
-            val shown = convert(before)
-            earlier == 1 && shown != before && isPlausibleSyllable(shown)
-        } ?: -1
+            earlier == 1
+        }
+        // â, ê, ô: hai lần liền mới ra mũ, lần thứ ba liền đó hủy.
+        key in CIRCUMFLEX_KEYS -> before.length >= 2 && before.takeLast(2).all { it.lowercaseChar() == key }
+        else -> false
     }
 
     fun accepts(c: Char): Boolean = when (mode) {
@@ -132,5 +144,6 @@ class Composer(var mode: InputMode) {
 
     private companion object {
         const val VOWEL_LETTERS = "aeiouy"
+        const val CIRCUMFLEX_KEYS = "aeo"
     }
 }

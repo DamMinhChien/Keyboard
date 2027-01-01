@@ -59,6 +59,28 @@ class ComposerTest {
     private fun type(mode: InputMode, text: String): Composer =
         Composer(mode).also { c -> text.forEach { c.append(it) } }
 
+    @Test fun telex_google_typedPlainOrWithUndo_displaysGoogle() {
+        listOf("google", "gooogle", "Google", "Gooogle", "GOOOGLE").forEach { keys ->
+            val expected = keys.replace("ooo", "oo").replace("OOO", "OO")
+            assertEquals(expected, type(InputMode.TELEX, keys).display, keys)
+        }
+    }
+
+    @Test fun telex_undoCircumflexOrHorn_restStaysLiteral() {
+        val cases = mapOf(
+            "gooo" to "goo", "gooogl" to "googl", "goood" to "good", "boook" to "book", "fooot" to "foot",
+            "tooo" to "too", "zooom" to "zoom", "seeen" to "seen", "neeed" to "need", "keeep" to "keep",
+            "lowwer" to "lower", "sawwmill" to "sawmill",
+        )
+        cases.forEach { (keys, expected) -> assertEquals(expected, type(InputMode.TELEX, keys).display, keys) }
+    }
+
+    @Test fun backspace_afterCircumflexUndo_removesOneLetter() {
+        val c = type(InputMode.TELEX, "gooogle")
+        assertTrue(c.backspace())
+        assertEquals("googl", c.display)
+    }
+
     @Test fun telex_cas_displaysCa_acute() = assertEquals("cá", type(InputMode.TELEX, "cas").display)
 
     @Test fun telex_Did_displaysDi_withCapital() = assertEquals("Đi", type(InputMode.TELEX, "Did").display)
